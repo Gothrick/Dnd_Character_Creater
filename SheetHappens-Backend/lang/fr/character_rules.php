@@ -1,0 +1,52 @@
+<?php
+
+/**
+ * Messages de violation de règles de création de personnage renvoyés par
+ * CharacterRuleValidator, affichés dans la langue fixée par
+ * SetLocaleFromUser (UserPreference::language de l'utilisateur authentifié,
+ * ou config('app.locale') à défaut).
+ */
+return [
+    'character_limit_reached' => 'Vous avez déjà atteint la limite de :limit personnages.',
+    'name_required' => 'Le nom du personnage est requis.',
+    'subrace_required' => 'Une sous-race doit être choisie pour cette race.',
+    'subrace_mismatch' => 'Cette sous-race ne correspond pas à la race sélectionnée.',
+    'draconic_ancestry_required' => 'Une ascendance draconique doit être choisie.',
+    'high_elf_cantrip_required' => 'Un sort mineur de magicien doit être choisi.',
+    'high_elf_cantrip_invalid' => "Ce sort n'est pas un sort mineur de magicien valide.",
+    'half_elf_ability_choice_count' => 'Choisissez exactement :count caractéristiques différentes.',
+    'half_elf_ability_choice_conflict' => "Ce bonus ne peut pas s'appliquer à une caractéristique qui a déjà un bonus racial fixe.",
+    'fighting_style_required' => 'Un style de combat doit être choisi.',
+    'subclass_required_at_level_one' => 'Une sous-classe doit être choisie au niveau 1 pour cette classe.',
+    'subclass_not_available_at_creation' => "Cette sous-classe n'est pas proposée à la création.",
+    'subclass_not_at_level_one' => 'Cette classe ne choisit pas de sous-classe au niveau 1.',
+    'ability_score_method_invalid' => "La méthode de génération des caractéristiques n'est pas valide.",
+    'abilities_count_invalid' => 'Les 6 caractéristiques doivent être renseignées exactement une fois.',
+    'standard_array_mismatch' => 'Le tableau standard (15, 14, 13, 12, 10, 8) doit être utilisé une fois chacun.',
+    'point_buy_score_out_of_range' => 'En achat de points, chaque score doit être compris entre 8 et 15.',
+    'point_buy_pool_exceeded' => "L'achat de points dépasse le total de :pool points.",
+    'manual_scores_unverifiable' => 'Les scores saisis manuellement ne peuvent pas être vérifiés par rapport à une méthode de génération.',
+    'key_ability_score_low' => 'La caractéristique clé de cette classe fait partie des scores les plus bas du personnage.',
+    'race_skill_choice_count' => 'La race doit accorder exactement :count compétence(s) au choix.',
+    'race_skill_choice_not_allowed' => 'Cette race ne donne aucune compétence au choix.',
+    'class_skill_choice_count' => 'La classe doit accorder exactement :count compétence(s) au choix.',
+    'class_skill_not_in_list' => 'Une compétence choisie ne fait pas partie de la liste de la classe.',
+    'background_skill_count' => "L'historique doit accorder exactement 2 compétences.",
+    'background_skill_must_keep' => "Une compétence de l'historique qui n'est pas dupliquée doit être conservée.",
+    'background_skill_replace_duplicate' => "Remplacez chaque compétence de l'historique déjà obtenue par une autre compétence.",
+    'background_skill_replacement_conflict' => 'La compétence de remplacement doit être différente de toutes les compétences déjà obtenues.',
+    'skill_duplicate' => 'Une même compétence ne peut pas être obtenue deux fois.',
+    'expertise_not_allowed' => "Cette classe n'accorde pas d'expertise.",
+    'expertise_requires_proficiency' => "L'expertise ne peut s'appliquer qu'à une compétence maîtrisée.",
+    'expertise_choice_count' => "L'expertise doit être répartie sur exactement :count choix.",
+    'expertise_tool_invalid' => "L'expertise sur un outil n'est possible qu'avec les outils de voleur.",
+    'language_choice_count' => 'Le personnage doit choisir exactement :count langue(s) supplémentaire(s).',
+    'language_choice_conflict' => 'Une langue au choix doit être différente des langues déjà connues.',
+    'tool_choice_count' => "L'historique nécessite exactement :count outil(s) au choix.",
+    'tool_category_mismatch' => "L'outil choisi ne correspond pas à la catégorie requise par l'historique.",
+    'cantrip_choice_count' => 'Cette classe doit choisir exactement :count sort(s) mineur(s).',
+    'spellbook_choice_count' => 'Cette classe doit choisir exactement :count sort(s) de niveau 1 pour son grimoire.',
+    'cantrip_invalid' => "Un sort choisi n'est pas un sort mineur de la liste de cette classe.",
+    'spellbook_spell_invalid' => "Un sort choisi n'est pas un sort de niveau 1 de la liste de cette classe.",
+    'weapon_not_proficient' => "Non maîtrisé avec : :weapons. Elles peuvent quand même être utilisées, mais sans le bonus de maîtrise aux jets d'attaque.",
+];

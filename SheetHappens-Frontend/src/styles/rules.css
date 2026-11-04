@@ -1,0 +1,178 @@
+/* ---------- rules guide ---------- */
+.rules-page {
+  @apply pb-4;
+}
+.rules-hero {
+  @apply relative flex items-center justify-between gap-8 overflow-hidden rounded-md;
+  padding: 42px 48px;
+  margin: -8px 0 38px;
+  color: var(--on-accent);
+  background:
+    radial-gradient(circle at 82% 30%, rgba(var(--gold-rgb), 0.38), transparent 26%),
+    linear-gradient(120deg, var(--header-from), var(--header-to));
+  box-shadow: 0 18px 32px -24px rgba(20, 10, 0, 0.6);
+}
+.rules-hero h1 {
+  @apply mt-2 text-[34px] text-on-accent;
+  max-width: 620px;
+}
+.rules-hero p {
+  @apply mt-3 max-w-[650px] text-[15px];
+  color: rgba(255, 255, 255, 0.78);
+}
+.rules-hero .eyebrow {
+  color: var(--gold-bright);
+}
+.rules-hero-die {
+  @apply flex shrink-0 flex-col items-center justify-center rounded-md border-2 border-gold-bright font-display;
+  width: 108px;
+  height: 108px;
+  transform: rotate(8deg);
+  color: var(--gold-bright);
+  background: rgba(0, 0, 0, 0.18);
+}
+.rules-hero-die span {
+  @apply font-mono text-[18px] leading-none;
+}
+.rules-hero-die strong {
+  @apply text-[38px] leading-none;
+}
+.rules-layout {
+  @apply grid items-start gap-10;
+  grid-template-columns: 190px minmax(0, 1fr);
+}
+.rules-toc {
+  @apply sticky top-[86px];
+}
+.rules-toc-title,
+.rules-section-kicker {
+  @apply font-mono text-[10.5px] font-semibold tracking-[0.13em] uppercase text-crimson-text;
+}
+.rules-toc nav {
+  @apply mt-3 flex flex-col gap-1 border-l border-line;
+}
+.rules-toc a {
+  @apply flex items-center gap-2.5 border-l-2 border-transparent py-1.5 pl-3 text-[12px] text-mist transition-colors;
+  margin-left: -1px;
+}
+.rules-toc a span {
+  @apply font-mono text-[10px] text-gold-text;
+}
+.rules-toc a:hover {
+  @apply border-crimson text-ivory;
+}
+.rules-content {
+  @apply min-w-0;
+}
+.rules-intro {
+  @apply mb-12;
+  border-top: 3px solid var(--gold);
+}
+.rules-intro h2,
+.rules-next h2 {
+  @apply mt-2 text-[24px];
+}
+.rules-intro p,
+.rules-next p {
+  @apply mt-2 max-w-[720px] text-[14px];
+}
+.rules-pill-row {
+  @apply mt-5 flex flex-wrap gap-2;
+}
+.rules-pill {
+  @apply rounded-full border border-line bg-ink px-3 py-1 font-mono text-[11px] text-gold-text;
+}
+.rules-section {
+  @apply scroll-mt-24 mb-14;
+}
+.rules-section-heading {
+  @apply flex items-start gap-3;
+}
+.rules-section h2 {
+  @apply mt-1 text-[25px];
+}
+.rules-lead {
+  @apply mt-3 max-w-[760px] text-[14px];
+}
+.rules-card-grid {
+  @apply mt-5 grid gap-3;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rules-card {
+  @apply flex flex-col gap-2;
+  padding: 18px;
+}
+.rules-card-icon {
+  @apply flex items-center justify-center rounded-sm bg-ink-3 font-mono text-[11px] font-bold text-crimson-text;
+  width: 34px;
+  height: 34px;
+}
+.rules-card h3,
+.rules-steps h3 {
+  @apply text-[15px];
+}
+.rules-card p,
+.rules-steps p {
+  @apply text-[12.5px];
+}
+.rules-steps {
+  @apply mt-5 grid gap-2;
+  counter-reset: none;
+}
+.rules-steps li {
+  @apply flex items-start gap-3 rounded-sm border border-line-soft bg-ink-2 p-3;
+}
+.rules-steps li > span {
+  @apply flex shrink-0 items-center justify-center rounded-full bg-sage text-[11px] font-bold text-on-accent;
+  width: 25px;
+  height: 25px;
+}
+.rules-steps h3 {
+  @apply mb-0.5;
+}
+.rules-next {
+  @apply flex items-center justify-between gap-7;
+  border-color: var(--gold);
+  background: linear-gradient(115deg, var(--ink-2), var(--ink-3));
+}
+.rules-next-actions {
+  @apply flex shrink-0 flex-col items-center gap-3;
+}
+.rules-source {
+  @apply text-center font-mono text-[10.5px] text-crimson-text underline decoration-line;
+}
+.rules-source:hover {
+  @apply text-crimson;
+}
+@media (max-width: 800px) {
+  .rules-layout {
+    grid-template-columns: 1fr;
+  }
+  .rules-toc {
+    @apply static;
+  }
+  .rules-toc nav {
+    @apply grid grid-cols-2 gap-x-3;
+  }
+  .rules-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .rules-hero {
+    @apply items-start;
+    padding: 30px 24px;
+  }
+  .rules-hero h1 {
+    @apply text-[28px];
+  }
+  .rules-hero-die {
+    display: none;
+  }
+  .rules-next {
+    @apply flex-col items-start;
+  }
+  .rules-next-actions {
+    @apply items-start;
+  }
+}

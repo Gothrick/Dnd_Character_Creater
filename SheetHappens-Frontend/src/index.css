@@ -1,0 +1,16 @@
+@import 'tailwindcss';
+
+/* Styles are split by concern and composed with Tailwind's @apply rather
+   than kept as one large stylesheet — see src/styles/ for each file. */
+@import './styles/tokens.css';
+@import './styles/buttons.css';
+@import './styles/layout.css';
+@import './styles/landing.css';
+@import './styles/sheet-shared.css';
+@import './styles/auth.css';
+@import './styles/dashboard.css';
+@import './styles/create.css';
+@import './styles/preview.css';
+@import './styles/sample-sheet.css';
+@import './styles/settings.css';
+@import './styles/rules.css';

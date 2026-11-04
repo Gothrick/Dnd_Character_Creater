@@ -1,0 +1,114 @@
+/* ---------- settings (from #page-profile in the mock-up) ---------- */
+.settings-grid {
+  @apply grid gap-[18px] items-start;
+  grid-template-columns: 1fr 1fr;
+}
+.settings-column {
+  @apply flex flex-col gap-[18px];
+}
+@media (max-width: 800px) {
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-head {
+  @apply flex items-center gap-4 mb-5;
+}
+.profile-avatar {
+  @apply flex items-center justify-center shrink-0 rounded-md font-display font-bold text-[22px] text-on-accent;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(160deg, var(--sage-bright), var(--crimson-dim));
+}
+.profile-name {
+  @apply font-display text-[17px] font-semibold;
+}
+.profile-sub {
+  @apply text-[12.5px] text-mist;
+}
+.settings-status {
+  @apply block mt-3 text-[12.5px] text-sage-text;
+}
+.card-note {
+  @apply text-[12.5px] mb-3.5;
+}
+.block-title-row {
+  @apply flex items-center justify-between gap-3;
+}
+.block-title-row .block-title {
+  @apply mb-3.5;
+}
+
+/* Theme picker — rendered but greyed out until the theme switcher ships. */
+.swatch-picker {
+  @apply grid grid-cols-2 gap-3;
+}
+.swatch-opt {
+  @apply flex items-center gap-3 text-left bg-ink-2 border-[1.5px] border-line rounded-md;
+  padding: 12px;
+}
+.swatch-opt.active {
+  @apply border-crimson;
+  background: rgba(var(--crimson-rgb), 0.08);
+}
+.swatch-opt:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+.swatch-dots {
+  @apply flex gap-1;
+}
+.swatch-dots i {
+  @apply block rounded-[5px];
+  width: 16px;
+  height: 16px;
+}
+.swatch-name {
+  @apply block text-[12.5px] font-semibold text-ivory;
+}
+.swatch-sub {
+  @apply block text-[11px] text-mist;
+}
+
+.slot-bar-row {
+  @apply flex items-center gap-2.5 mt-1.5;
+}
+.slot-pips {
+  @apply flex gap-[5px];
+}
+.slot-pips i {
+  @apply block rounded-[3px] bg-line-soft;
+  width: 20px;
+  height: 8px;
+}
+.slot-pips i.filled {
+  @apply bg-sage;
+}
+.slot-count {
+  @apply font-mono text-xs text-mist;
+}
+
+.danger-zone {
+  border-color: rgba(var(--crimson-rgb), 0.4);
+}
+/* The edit character page's danger zone sits under its form, spaced like
+   the stacked cards in Settings' columns. */
+.edit-character-page > .card + .card {
+  margin-top: 18px;
+}
+.danger-zone .block-title {
+  @apply text-crimson-text;
+}
+.danger-zone-actions {
+  @apply flex gap-2.5 flex-wrap;
+}
+.btn-danger {
+  @apply bg-transparent border-crimson-dim text-crimson-text;
+}
+.btn-danger:hover {
+  @apply border-crimson;
+  background: rgba(var(--crimson-rgb), 0.1);
+}
+.btn-danger:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}

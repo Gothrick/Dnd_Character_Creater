@@ -1,0 +1,122 @@
+/* Design tokens + base element resets.
+   Fonts/radii are static Tailwind theme values. Colors are different: they
+   are meant to support a runtime light/dark palette later, so each
+   Tailwind color token below just aliases a plain custom property rather
+   than a literal value — the documented Tailwind v4 pattern for runtime/
+   JS-driven theming, where the utility classes (bg-ink, text-crimson-text,
+   …) stay static at build time while the actual color values can change
+   live in the browser later. */
+@theme {
+  --font-display: 'Cinzel', serif;
+  --font-wordmark: 'Cinzel Decorative', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-on-accent: var(--on-accent);
+
+  --color-crimson: var(--crimson);
+  --color-crimson-bright: var(--crimson-bright);
+  --color-crimson-dim: var(--crimson-dim);
+  --color-crimson-text: var(--crimson-text);
+
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-dim: var(--gold-dim);
+  --color-gold-text: var(--gold-text);
+
+  --color-sage: var(--sage);
+  --color-sage-bright: var(--sage-bright);
+  --color-sage-dim: var(--sage-dim);
+  --color-sage-text: var(--sage-text);
+
+  --color-header-from: var(--header-from);
+  --color-header-to: var(--header-to);
+}
+
+:root {
+  --ink: #f4ecd8;
+  --ink-2: #fffcf3;
+  --ink-3: #f1e4c4;
+  --line: #d8c79c;
+  --line-soft: #e4d7b8;
+
+  --ivory: #2b1d12;
+  --paper: #4a3b29;
+  --mist: #8a7a5e;
+  --on-accent: #fbf1e0;
+
+  --crimson: #a8342a;
+  --crimson-bright: #c7453a;
+  --crimson-dim: #7c231b;
+  --crimson-rgb: 168, 52, 42;
+  --crimson-text: #8a2420;
+
+  --gold: #b5892b;
+  --gold-bright: #d4a72c;
+  --gold-dim: #8a6a16;
+  --gold-rgb: 181, 137, 43;
+  --gold-text: #8a6a16;
+
+  --sage: #4b6b4e;
+  --sage-bright: #5c7a5e;
+  --sage-dim: #37503a;
+  --sage-rgb: 75, 107, 78;
+  --sage-text: #37503a;
+
+  --header-from: #5c1a16;
+  --header-to: #a8342a;
+}
+
+body {
+  @apply relative m-0 bg-ink text-ivory antialiased font-body;
+  font-size: 15px;
+  line-height: 1.55;
+}
+/* A woven-fiber crosshatch + two soft corner glows instead of a flat page
+   color, applied app-wide. Built entirely from the active theme's own rgb
+   tokens (no image, no package) so it stays correct if the app ever gets
+   a runtime theme switch later. */
+body::before {
+  content: '';
+  @apply fixed inset-0 pointer-events-none;
+  z-index: -2;
+  background:
+    repeating-linear-gradient(115deg, rgba(var(--crimson-rgb), 0.035) 0px, transparent 1.5px, transparent 5px),
+    repeating-linear-gradient(25deg, rgba(var(--gold-rgb), 0.035) 0px, transparent 1.5px, transparent 5px),
+    radial-gradient(60% 45% at 12% 8%, rgba(var(--crimson-rgb), 0.08), transparent 70%),
+    radial-gradient(55% 40% at 88% 95%, rgba(var(--gold-rgb), 0.08), transparent 70%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  @apply font-display font-semibold tracking-[0.01em] m-0 text-ivory;
+}
+p {
+  @apply m-0 text-mist;
+}
+a {
+  @apply text-inherit no-underline;
+}
+button {
+  @apply cursor-pointer;
+}
+:focus-visible {
+  @apply outline outline-2 outline-crimson outline-offset-2;
+}
+
+.eyebrow {
+  @apply font-mono text-[11px] tracking-[0.14em] uppercase text-crimson-text;
+}

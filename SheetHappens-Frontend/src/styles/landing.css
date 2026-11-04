@@ -1,0 +1,169 @@
+/* ---------- landing page ---------- */
+/* The hero band cancels .main-inner's own 40px top padding with a negative
+   margin so its red background sits flush against the navbar's bottom
+   edge, instead of leaving a strip of beige page background between them.
+   It also bleeds to the viewport edges (margin-inline trick) — a full
+   width band, not a floating card — and stops right after the hook text,
+   with no entrance animation (a transform-animated ancestor here made the
+   full-bleed edge paint with a visible seam for the first frame or two). */
+.hero-banner {
+  @apply relative text-center;
+  padding: 56px 32px 44px;
+  margin-top: -40px;
+  margin-bottom: 56px;
+  margin-inline: calc(50% - 50vw);
+  background:
+    radial-gradient(480px 320px at 22% 15%, rgba(255, 255, 255, 0.1), transparent 70%),
+    linear-gradient(160deg, var(--header-to), var(--header-from));
+}
+.hero-inner {
+  @apply relative max-w-[720px] mx-auto;
+}
+.hero-banner .eyebrow {
+  @apply inline-block mb-4;
+  color: var(--gold-bright);
+}
+.hero-banner h1 {
+  @apply font-wordmark tracking-[0.01em];
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.06;
+  color: #fbf1e0;
+}
+.hero-banner h1 em {
+  @apply not-italic bg-clip-text text-transparent;
+  background-image: linear-gradient(120deg, var(--gold-bright), #fbf1e0);
+}
+.hero-sub {
+  @apply mx-auto mt-5 max-w-[500px] text-[15.5px];
+  color: #d9c9ae;
+}
+.hero-cta {
+  @apply flex gap-3 justify-center mt-[30px] flex-wrap;
+}
+.hero-cta .btn {
+  @apply text-sm;
+  padding: 12px 24px;
+}
+.hero-cta .btn-ghost {
+  color: #f1e6cc;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.hero-cta .btn-ghost:hover {
+  @apply border-white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.class-strip {
+  @apply flex justify-center gap-2.5 mt-11 flex-wrap relative;
+}
+.class-chip {
+  @apply inline-flex items-center rounded-full text-xs font-medium;
+  padding: 8px 15px;
+  color: #d9c9ae;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.class-chip:hover {
+  @apply -translate-y-0.5 text-white border-white;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.section {
+  @apply max-w-[1080px] mx-auto;
+  padding: 0 0 64px;
+}
+.section-head {
+  @apply max-w-[560px] mb-8;
+}
+.section-head .eyebrow {
+  @apply mb-3 block;
+}
+.section-head h2 {
+  @apply text-[26px] mb-3;
+}
+.section-head p {
+  @apply text-[14.5px];
+}
+
+.feature-grid {
+  @apply grid gap-3.5;
+  grid-template-columns: repeat(4, 1fr);
+}
+.feature-card {
+  @apply transition-transform duration-200;
+  padding: 20px;
+}
+.feature-card:hover {
+  @apply -translate-y-[3px] border-gold-dim;
+}
+.feature-card .ico {
+  @apply flex items-center justify-center rounded-[9px] mb-3.5 text-base transition-transform duration-200;
+  width: 36px;
+  height: 36px;
+}
+.feature-card:hover .ico {
+  @apply scale-110 -rotate-[4deg];
+}
+.feature-card h3 {
+  @apply text-[15px] mb-[7px];
+}
+.feature-card p {
+  @apply text-[12.5px];
+}
+.ico-crimson {
+  @apply text-crimson-text;
+  background: rgba(var(--crimson-rgb), 0.12);
+}
+.ico-gold {
+  @apply text-gold-text;
+  background: rgba(var(--gold-rgb), 0.14);
+}
+.ico-sage {
+  @apply text-sage-text;
+  background: rgba(var(--sage-rgb), 0.14);
+}
+
+.preview-split {
+  @apply grid gap-11 items-center;
+  grid-template-columns: 1fr 1.1fr;
+}
+.preview-split .copy h2 {
+  @apply text-2xl mb-3.5;
+}
+.preview-split .copy p {
+  @apply text-sm mb-3;
+}
+.preview-split .copy ul {
+  @apply list-none p-0 mt-5 flex flex-col gap-[11px];
+}
+.preview-split .copy li {
+  @apply text-[13px] text-paper;
+}
+.preview-split .copy li::before {
+  content: '✓ ';
+  color: var(--sage-text);
+  font-weight: 700;
+}
+
+.land-footer {
+  @apply flex items-center justify-between flex-wrap gap-3 max-w-[1080px] mx-auto border-t border-line-soft;
+  padding: 26px 0 10px;
+}
+.land-footer span {
+  @apply text-xs text-mist;
+}
+
+@media (max-width: 900px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .preview-split {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,43 @@
+/* ---------- auth pages (login / signup) ---------- */
+.auth-page {
+  @apply relative min-h-screen flex flex-col items-center gap-7;
+  padding: 48px 20px;
+  background: radial-gradient(480px 320px at 50% 0%, rgba(var(--crimson-rgb), 0.08), transparent 70%), var(--ink);
+}
+.auth-back {
+  @apply self-start text-[13px] font-medium text-mist transition-colors duration-150;
+}
+.auth-back:hover {
+  @apply text-crimson-text;
+}
+.auth-brand {
+  @apply flex items-center gap-2.5 font-display font-bold text-[17px] text-ivory;
+}
+.auth-card {
+  @apply w-full max-w-[400px];
+}
+.auth-card h1 {
+  @apply text-[22px] mb-2;
+}
+.auth-card > p {
+  @apply text-[13.5px] mb-6;
+}
+.auth-card form {
+  @apply mt-2;
+}
+.auth-switch {
+  @apply mt-5 text-[13px] text-center;
+}
+.auth-switch a {
+  @apply text-crimson-text font-semibold;
+}
+.auth-error {
+  @apply rounded-sm text-crimson-text text-[13px] mb-[18px];
+  background: rgba(var(--crimson-rgb), 0.1);
+  border: 1px solid rgba(var(--crimson-rgb), 0.4);
+  padding: 10px 12px;
+}
+.auth-loading {
+  @apply text-center text-mist;
+  padding: 60px 20px;
+}

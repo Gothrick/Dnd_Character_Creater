@@ -1,0 +1,58 @@
+/* ---------- dashboard ---------- */
+.slots-tag {
+  @apply font-mono text-[12.5px] text-mist;
+}
+.char-grid {
+  @apply grid gap-4;
+  grid-template-columns: repeat(3, 1fr);
+}
+/* Playing-card look shared with the sample-characters cards: the inner
+   elements reuse the .preview-card-* classes from preview.css. */
+.char-card {
+  @apply flex flex-col relative bg-ink-2 border-2 border-gold rounded-md overflow-hidden no-underline;
+  min-height: 300px;
+  padding: 0;
+  box-shadow: 0 22px 40px -20px rgba(20, 10, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+/* Inner frame line — a playing-card border-within-a-border. */
+.char-card::after {
+  content: '';
+  @apply absolute rounded-[5px] pointer-events-none;
+  inset: 7px;
+  border: 1px solid var(--line-soft);
+  opacity: 0.6;
+  z-index: 2;
+}
+.char-card:hover {
+  @apply -translate-y-1;
+}
+.char-card.empty {
+  @apply flex flex-col items-center justify-center gap-[9px] text-center text-mist bg-transparent shadow-none;
+  min-height: 300px;
+  border: 1px dashed var(--line);
+  border-radius: 6px;
+  padding: 24px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.char-card.empty::after {
+  display: none;
+}
+.char-card.empty:hover {
+  @apply text-ivory transform-none;
+  border-color: var(--gold-dim);
+  box-shadow: none;
+}
+.char-card.empty span {
+  @apply text-[12.5px] font-medium;
+}
+@media (max-width: 900px) {
+  .char-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .char-grid {
+    grid-template-columns: 1fr;
+  }
+}

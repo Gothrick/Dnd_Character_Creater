@@ -1,0 +1,136 @@
+/* ---------- sample characters: pokemon-select-style carousel ---------- */
+.preview-page {
+  @apply relative pb-5;
+}
+.preview-carousel {
+  /* Extra top margin: the center card lifts and scales up, so it needs
+     clearance from the page-head text above or it visually clips into it.
+     (Adjacent margins collapse to the larger one, not the sum, so this has
+     to clear .page-head's own 28px margin-bottom on its own.)
+
+     overflow-x is "clip" rather than "hidden" deliberately: pairing
+     overflow-x:hidden with the default overflow-y:visible makes browsers
+     silently upgrade overflow-y to "auto" (CSS's overflow-pairing rule),
+     which *does* clip — cutting off the lifted center card's top and every
+     card's box-shadow. "clip" doesn't participate in that pairing, so the
+     horizontal clip (needed so side cards can't cause mobile page-scroll)
+     stays independent of the vertical axis, which stays genuinely visible. */
+  @apply relative flex items-center justify-center gap-2;
+  margin: 64px 0 18px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.preview-carousel-track {
+  /* Cards are position:absolute inside this track so their slot (left /
+     center / right) can be expressed as a plain transform — see
+     .preview-card below — which is what lets switching slots animate as
+     a real slide instead of an instant flex-order jump. */
+  @apply relative flex-1 max-w-[900px];
+  height: 460px;
+}
+.preview-arrow {
+  @apply relative z-10 flex items-center justify-center shrink-0 rounded-full border border-line bg-ink-2 text-ivory text-[22px] leading-none;
+  width: 40px;
+  height: 40px;
+  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.preview-arrow:hover {
+  @apply scale-105 border-crimson text-crimson-text;
+}
+
+/* Each card reads its slot's position/scale/tilt from CSS custom
+   properties set inline per-card (see PreviewCharactersPage.jsx). Because
+   the whole transform lives in one CSS property, changing those variables
+   when `selected` changes lets the browser tween smoothly between the old
+   and new transform — a genuine slide across the track. */
+.preview-card {
+  @apply appearance-none text-left cursor-pointer border-2 border-line rounded-md bg-ink-2 p-0 overflow-hidden flex flex-col;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 236px;
+  height: 440px;
+  font-family: inherit;
+  transform: translate(calc(-50% + var(--slot-x, 0px) * var(--slot-dir, 0)), var(--slot-y, 0px))
+    scale(var(--slot-scale, 1)) rotate(var(--slot-rotate, 0deg));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.3s ease,
+    border-color 0.2s ease;
+}
+/* Inner frame line — a playing-card border-within-a-border. */
+.preview-card::after {
+  content: '';
+  @apply absolute rounded-[5px] pointer-events-none;
+  inset: 7px;
+  border: 1px solid var(--line-soft);
+  opacity: 0.6;
+  z-index: 2;
+}
+.preview-card-center {
+  @apply border-gold;
+  box-shadow: 0 22px 40px -20px rgba(20, 10, 0, 0.45);
+}
+.preview-card-left,
+.preview-card-right {
+  @apply opacity-[0.6] shadow-none;
+}
+.preview-card:hover {
+  @apply opacity-100;
+  transform: translate(calc(-50% + var(--slot-x, 0px) * var(--slot-dir, 0)), calc(var(--slot-y, 0px) - 8px))
+    scale(calc(var(--slot-scale, 1) * 1.035)) rotate(var(--slot-rotate, 0deg));
+}
+
+.preview-card-art-bg {
+  @apply absolute inset-0 w-full h-full;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.4;
+}
+.preview-card-scrim {
+  @apply absolute inset-0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 30%, var(--ink-2) 78%);
+}
+.preview-card-sigil {
+  @apply absolute font-mono text-[11px] tracking-[0.06em] rounded-full z-[1];
+  top: 14px;
+  right: 16px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 8px;
+}
+.preview-card-portrait {
+  @apply relative z-[1] flex items-center justify-center rounded-full font-display font-bold text-[17px] text-on-accent mb-2.5;
+  width: 48px;
+  height: 48px;
+  margin-top: -34px;
+  border: 3px solid var(--ink-2);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+}
+.preview-card-body {
+  @apply relative z-[1] flex flex-col;
+  margin-top: auto;
+  padding: 0 18px 20px;
+}
+.preview-card-name {
+  @apply font-display text-base font-bold mb-0.5;
+}
+.preview-card-meta {
+  @apply text-xs text-mist mb-3;
+}
+.preview-card-pills {
+  @apply flex gap-1.5 mb-3;
+}
+.preview-card-cta {
+  @apply mt-3.5 font-mono text-[11.5px] font-semibold text-crimson-text text-center;
+}
+.preview-hint {
+  @apply relative text-center text-[12.5px];
+}
+@media (max-width: 760px) {
+  .preview-carousel-track {
+    height: 400px;
+  }
+  .preview-card {
+    width: 190px;
+    height: 380px;
+  }
+}

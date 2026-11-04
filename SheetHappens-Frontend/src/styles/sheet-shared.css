@@ -1,0 +1,64 @@
+/* Illustrated character-sheet building blocks used by the landing page's
+   "at the table" preview card. */
+.sheet-doc {
+  @apply rounded-[10px];
+  padding: 6px;
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(var(--crimson-rgb), 0.16), transparent 55%),
+    radial-gradient(110% 90% at 105% 110%, rgba(var(--gold-rgb), 0.16), transparent 55%),
+    linear-gradient(155deg, var(--ink-3), var(--ink-2));
+}
+.sheet-doc-frame {
+  @apply relative rounded-lg;
+  border: 2px solid var(--mist);
+  padding: 20px;
+}
+.sheet-id-row {
+  @apply flex items-center gap-[26px] flex-wrap justify-center mb-3.5;
+}
+.sheet-portrait-seal {
+  @apply flex items-center justify-center shrink-0 rounded-full font-display font-extrabold text-xl text-on-accent;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle at 35% 28%, var(--gold-bright), var(--gold) 62%, var(--gold-dim) 100%);
+  border: 3px solid var(--mist);
+}
+.sheet-id-text {
+  @apply flex flex-col gap-2.5 items-start;
+}
+.sheet-id-meta {
+  @apply font-mono text-[12.5px] text-mist;
+}
+.banner {
+  @apply relative inline-flex items-center justify-center font-display font-bold text-[13px] tracking-[0.03em] text-on-accent;
+  padding: 9px 30px;
+}
+.banner-gold {
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  clip-path: polygon(0% 50%, 6% 0%, 94% 0%, 100% 50%, 94% 100%, 6% 100%);
+}
+.ring-row {
+  /* Top margin (not bottom, on whatever hp bar sits above) so this works
+     whether that section above renders 1 row or 2 (the full sample
+     sheet's hit-dice/death-saves row) — see .vitals-mini-row. */
+  @apply flex items-center justify-center gap-2 flex-wrap;
+  margin-top: 24px;
+}
+.ability-ring {
+  @apply flex flex-col items-center justify-center shrink-0 rounded-full;
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle at 50% 32%, var(--ink-2), var(--ink-3));
+  border: 3px solid var(--gold);
+  box-shadow: 0 0 0 2px var(--mist), inset 0 2px 5px rgba(0, 0, 0, 0.12);
+}
+.ability-ring .abbr {
+  @apply font-mono text-[9.5px] tracking-[0.08em] font-bold text-crimson-text;
+}
+.ability-ring .score {
+  @apply font-display text-base font-bold text-ivory;
+  line-height: 1.15;
+}
+.ability-ring .mod {
+  @apply font-mono text-[10.5px] text-mist;
+}

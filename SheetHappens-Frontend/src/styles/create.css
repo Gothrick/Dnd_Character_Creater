@@ -1,0 +1,419 @@
+/* ---------- character creation wizard ---------- */
+/* Ported from .wizard-layout / .step-rail / .option-card / .points-banner /
+   .ability-list / .skill-check-list / .review-grid in the mock-up
+   (design/maquette/html/sheet-happens.html), driven by real API data
+   instead of the mock-up's inline RACES/CLASSES arrays. */
+
+.wizard-layout {
+  @apply grid items-start gap-7;
+  grid-template-columns: 200px 1fr;
+}
+.wizard-body {
+  min-height: 420px;
+}
+.wizard-step-title {
+  @apply text-base mb-1;
+}
+.wizard-step-hint {
+  @apply text-[13px] mb-4.5;
+}
+.wizard-foot {
+  @apply flex justify-between items-center;
+  margin-top: 28px;
+}
+.wizard-hint {
+  @apply text-[12.5px] text-mist;
+}
+.wizard-substep {
+  @apply mt-6 pt-5;
+  border-top: 1px dashed var(--line-soft);
+}
+.wizard-substep-title {
+  @apply text-[15px] mb-1;
+}
+.wizard-name-field {
+  @apply mt-4.5;
+  max-width: 360px;
+}
+@media (max-width: 800px) {
+  .wizard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- step rail ---------- */
+.step-rail {
+  @apply flex flex-col gap-0.5 sticky;
+  top: 78px;
+}
+.step-rail-item {
+  @apply flex items-center gap-2.75 rounded-md text-[13.5px] font-semibold text-mist;
+  padding: 10px 12px;
+  border-left: 3px solid transparent;
+}
+.step-rail-num {
+  @apply flex items-center justify-center shrink-0 rounded-full font-mono text-[11px] text-mist;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--line);
+}
+.step-rail-item.done {
+  @apply text-sage-text;
+}
+.step-rail-item.done .step-rail-num {
+  @apply text-sage-text;
+  border-color: var(--sage);
+  background: rgba(var(--sage-rgb), 0.15);
+}
+.step-rail-item.current {
+  @apply text-ivory;
+  border-left-color: var(--crimson);
+  background: rgba(var(--crimson-rgb), 0.07);
+}
+.step-rail-item.current .step-rail-num {
+  @apply text-crimson-text;
+  border-color: var(--crimson);
+  background: rgba(var(--crimson-rgb), 0.15);
+}
+@media (max-width: 800px) {
+  .step-rail {
+    @apply flex-row overflow-x-auto static gap-1.5 pb-1;
+  }
+  .step-rail-item {
+    @apply shrink-0 border-b-[3px];
+    border-left: none;
+  }
+  .step-rail-item.current {
+    border-bottom-color: var(--crimson);
+  }
+}
+
+/* ---------- option cards (species / class / subclass) ---------- */
+.option-grid {
+  @apply grid gap-3.5;
+  grid-template-columns: repeat(3, 1fr);
+}
+.option-card {
+  @apply flex h-full w-full appearance-none text-left cursor-pointer border border-line rounded-md bg-ink-2 p-0 overflow-hidden;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.option-grid > .dnd-tooltip-anchor {
+  @apply relative h-full;
+}
+.option-grid > .dnd-tooltip-anchor:hover,
+.option-grid > .dnd-tooltip-anchor:focus-visible {
+  z-index: 110;
+}
+.option-card:hover {
+  box-shadow: 0 1px 2px rgba(20, 10, 0, 0.05), 0 14px 26px -18px rgba(20, 10, 0, 0.4);
+}
+.option-card.selected {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 1px var(--crimson);
+}
+.option-card-body {
+  @apply flex flex-1 flex-col;
+  padding: 16px;
+}
+.option-top {
+  @apply flex items-center gap-2.75 mb-2.75;
+}
+.sigil {
+  @apply flex items-center justify-center shrink-0 rounded-full font-display font-bold text-[13px] text-ivory bg-ink-3;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--line);
+}
+.option-name {
+  @apply font-display text-[14.5px] font-semibold;
+}
+.option-sub {
+  @apply text-[11px] text-mist;
+}
+.option-desc {
+  @apply text-[12.5px] text-paper mb-2.75;
+}
+.option-tags {
+  @apply mt-auto flex gap-1.5 flex-wrap;
+}
+@media (max-width: 900px) {
+  .option-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .option-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- ability score generation method switcher ---------- */
+.method-switcher {
+  @apply flex gap-1.5 flex-wrap mb-4.5;
+}
+.method-switcher-tab {
+  @apply rounded-full border border-line bg-transparent text-[13px] font-semibold text-mist;
+  padding: 8px 16px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.method-switcher-tab:hover {
+  @apply border-gold-dim text-ivory;
+}
+.method-switcher-tab.active {
+  @apply text-on-accent;
+  border-color: var(--crimson);
+  background: linear-gradient(180deg, var(--crimson-bright), var(--crimson));
+}
+
+/* ---------- point buy / manual / pool assignment ---------- */
+.points-banner {
+  @apply flex items-center justify-between rounded-md border border-line bg-ink-3;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+.points-banner b {
+  @apply font-mono text-[22px] text-gold-text;
+}
+.points-banner .lbl {
+  @apply text-xs text-mist;
+}
+.ability-list {
+  @apply flex flex-col gap-2.5;
+}
+.ability-row {
+  @apply grid items-center gap-4 rounded-md bg-ink-2 border border-line;
+  grid-template-columns: 150px 1fr auto 110px;
+  padding: 14px 16px;
+}
+.ability-name {
+  @apply font-display text-[14.5px] font-semibold;
+}
+.ability-name small {
+  @apply block font-body text-[11.5px] text-mist font-normal;
+  margin-top: 2px;
+}
+.stepper-ctrl {
+  @apply flex items-center justify-center gap-3.5;
+}
+.stepper-ctrl button {
+  @apply flex items-center justify-center rounded-full border border-line bg-ink-3 text-ivory text-base leading-none;
+  width: 29px;
+  height: 29px;
+}
+.stepper-ctrl button:hover:not(:disabled) {
+  @apply border-crimson text-crimson-text;
+}
+.stepper-ctrl button:disabled {
+  @apply opacity-30 cursor-not-allowed;
+}
+.stepper-ctrl .val {
+  @apply font-mono text-[19px] font-semibold text-center;
+  min-width: 22px;
+}
+.ability-manual-input {
+  max-width: 90px;
+}
+.ability-total {
+  @apply flex items-center justify-end gap-2.5;
+}
+.ability-total .mod {
+  @apply font-mono text-[13px] text-mist;
+}
+@media (max-width: 640px) {
+  .ability-row {
+    @apply grid-cols-1 gap-2 text-left;
+  }
+  .ability-total {
+    @apply justify-start;
+  }
+}
+
+/* ---------- dice roll ---------- */
+.dice-roll-panel {
+  @apply flex flex-col gap-4;
+}
+.dice-roll-stage {
+  @apply relative w-full rounded-md overflow-hidden bg-ink-3 border border-line;
+  height: 280px;
+}
+.dice-roll-stage canvas {
+  @apply w-full h-full;
+}
+.dice-roll-controls {
+  @apply flex items-center gap-3 flex-wrap;
+}
+
+/* ---------- skill proficiencies ---------- */
+.skill-check-list {
+  @apply grid gap-2.5;
+  grid-template-columns: repeat(2, 1fr);
+}
+.skill-check {
+  @apply flex items-center gap-3 rounded-md border border-line bg-ink-2 text-left w-full;
+  padding: 13px 16px;
+}
+.skill-check:hover:not(.disabled) {
+  @apply border-line-soft bg-ink-3;
+}
+.skill-check.checked {
+  border-color: var(--sage);
+  background: rgba(var(--sage-rgb), 0.09);
+}
+.skill-check .box {
+  @apply flex items-center justify-center shrink-0 rounded;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line);
+}
+.skill-check.checked .box {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.skill-check .box svg {
+  @apply hidden text-white;
+  width: 12px;
+  height: 12px;
+}
+.skill-check.checked .box svg {
+  @apply block;
+}
+.skill-check .name {
+  @apply text-[13.5px] font-medium;
+}
+.skill-check.disabled {
+  @apply opacity-40 cursor-not-allowed;
+}
+@media (max-width: 600px) {
+  .skill-check-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- level-up spell choices, one group per spell level ---------- */
+.spell-level-group + .spell-level-group {
+  margin-top: 14px;
+}
+
+/* ---------- weapons ---------- */
+.weapon-select-list {
+  @apply flex flex-col gap-4;
+}
+.weapon-category-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.08em] text-crimson-text;
+  margin: 0 0 8px;
+}
+.weapon-row {
+  @apply flex items-center justify-between gap-4 rounded-md border border-line bg-ink-2;
+  padding: 10px 16px;
+  margin-bottom: 8px;
+}
+.weapon-row.carried {
+  border-color: var(--sage);
+  background: rgba(var(--sage-rgb), 0.09);
+}
+/* Fixed red (see .not-proficient-pill in sample-sheet.css). */
+.weapon-row.not-proficient {
+  border-color: #c7453a;
+}
+.weapon-row.not-proficient.carried {
+  background: rgba(199, 69, 58, 0.1);
+}
+.weapon-carry-btn {
+  @apply flex w-full items-center gap-3 text-left flex-1;
+}
+.weapon-carry-btn .box {
+  @apply flex items-center justify-center shrink-0 rounded;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--line);
+}
+.weapon-row.carried .weapon-carry-btn .box {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+.weapon-carry-btn .box svg {
+  @apply hidden text-white;
+  width: 12px;
+  height: 12px;
+}
+.weapon-row.carried .weapon-carry-btn .box svg {
+  @apply block;
+}
+.weapon-name-block {
+  @apply flex flex-col;
+}
+.weapon-name {
+  @apply text-[13.5px] font-medium;
+}
+.weapon-meta {
+  @apply text-[11.5px] text-mist;
+}
+.weapon-row-controls {
+  @apply flex items-center gap-4 shrink-0;
+}
+.weapon-equip-toggle {
+  @apply flex items-center gap-1.5 text-[12.5px] text-mist;
+}
+@media (max-width: 600px) {
+  .weapon-row {
+    @apply flex-col items-start;
+  }
+  .weapon-row-controls {
+    @apply w-full justify-between;
+  }
+}
+
+/* ---------- review ---------- */
+.review-identity-card {
+  @apply flex items-center gap-4;
+  margin-bottom: 16px;
+}
+.review-portrait {
+  width: 56px;
+  height: 56px;
+  font-size: 20px;
+}
+.review-name {
+  @apply font-display text-lg font-semibold;
+}
+.review-meta {
+  @apply text-[13px] text-mist;
+}
+.review-grid {
+  @apply grid gap-4.5;
+  grid-template-columns: 1.1fr 1fr;
+}
+.review-row {
+  @apply flex justify-between text-[13px];
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.review-row:last-child {
+  border-bottom: none;
+}
+.review-grid .dnd-tooltip-anchor {
+  @apply block w-full;
+}
+.review-grid .dnd-tooltip-anchor:last-child .review-row {
+  border-bottom: none;
+}
+.review-row span:first-child {
+  @apply text-mist;
+}
+.review-row span:last-child {
+  @apply font-medium;
+}
+.review-value-list {
+  @apply flex flex-wrap justify-end gap-1.5;
+}
+.review-value-item {
+  @apply inline-block;
+}
+@media (max-width: 800px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.block-title {
+  @apply text-[13px] font-display font-semibold mb-3.5;
+}

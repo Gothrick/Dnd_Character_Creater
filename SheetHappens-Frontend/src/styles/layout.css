@@ -1,0 +1,177 @@
+/* ---------- top bar ---------- */
+/* The header is always a dark crimson banner regardless of anything else on
+   the page, so it uses hardcoded near-white text rather than page tokens. */
+.topbar {
+  @apply sticky top-0 z-[100] flex items-center gap-7;
+  padding: 0 28px;
+  height: 62px;
+  background: linear-gradient(120deg, var(--header-from), var(--header-to));
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.4);
+}
+.topbar-brand {
+  @apply flex items-center gap-2.5 cursor-pointer shrink-0;
+}
+.brand-mark {
+  @apply flex items-center justify-center shrink-0 rounded-full text-on-accent font-wordmark font-bold text-sm;
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold-dim) 65%, var(--crimson-dim) 100%);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+}
+.brand-text {
+  @apply flex flex-col leading-[1.1];
+}
+.brand-text b {
+  @apply font-display text-[15px] font-bold;
+  color: #fbf1e0;
+}
+.brand-text span {
+  @apply font-mono text-[9.5px] tracking-[0.12em] uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.topbar-nav {
+  @apply flex items-center gap-1 flex-1;
+}
+.topbar-nav-link {
+  @apply flex items-center gap-[7px] bg-transparent border-none rounded-md text-[13.5px] font-semibold;
+  padding: 9px 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+.topbar-nav-link:hover {
+  @apply text-white;
+  background: rgba(255, 255, 255, 0.1);
+}
+.topbar-nav-link.active {
+  @apply text-white;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.topbar-right {
+  @apply flex items-center gap-2.5 shrink-0;
+}
+.topbar .btn-ghost {
+  @apply text-white;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+.topbar .btn-ghost:hover {
+  @apply border-white;
+  background: rgba(255, 255, 255, 0.12);
+}
+.topbar-avatar {
+  @apply flex items-center justify-center shrink-0 rounded-full font-display font-bold text-[13px] text-on-accent;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(160deg, var(--sage-bright), var(--sage-dim));
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+/* The avatar links to /settings — highlight it like an active nav link. */
+.topbar-avatar:hover,
+.topbar-avatar.active {
+  @apply border-white;
+}
+@media (max-width: 760px) {
+  .topbar-nav {
+    @apply hidden;
+  }
+  .topbar {
+    @apply gap-3;
+    padding: 0 16px;
+  }
+}
+
+.app-main {
+  min-height: calc(100vh - 62px);
+}
+.main-inner {
+  @apply max-w-[1080px] mx-auto;
+  padding: 40px 32px 90px;
+}
+.page-head {
+  @apply flex items-end justify-between gap-5 mb-7 flex-wrap;
+}
+.page-head h1 {
+  @apply text-[26px] mb-1.5;
+}
+.page-head p {
+  @apply text-[13.5px];
+}
+.page-head-actions {
+  @apply flex items-center gap-3.5;
+}
+
+/* ---------- card ---------- */
+/* Shadow kept deliberately light — cards should read as flat surfaces on
+   the page, not as "floating islands" stacked on top of it. */
+.card {
+  @apply relative bg-ink-2 border border-line rounded-md transition-shadow duration-200;
+  padding: 22px;
+  box-shadow: 0 1px 2px rgba(20, 10, 0, 0.04);
+}
+
+/* ---------- page load / route transitions ---------- */
+/* Opacity only — no transform. A transform here (this wraps the whole
+   page, including the landing page's full-bleed .hero-banner) makes the
+   browser promote this element to its own compositing layer, and the hero
+   band's viewport-relative negative margins would paint with a visible
+   seam/white bar at the edge for the first frame or two of that layer's
+   animation. */
+.page-transition {
+  animation: page-fade-in 0.35s ease both;
+}
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+}
+
+/* ---------- form fields (shared by login/signup, later dashboard/profile) ---------- */
+.field {
+  @apply mb-4;
+}
+.field label {
+  @apply block text-[11.5px] text-mist mb-1.5 uppercase tracking-[0.06em];
+}
+.field-input {
+  @apply w-full bg-ink border border-line rounded-sm text-ivory text-[13.5px] font-body;
+  padding: 10px 12px;
+}
+.field-input:focus {
+  @apply border-crimson outline-none;
+}
+.field-error {
+  @apply block mt-1.5 text-xs text-crimson-text;
+}
+
+.password-field-wrap {
+  @apply relative;
+}
+.password-field-wrap .field-input {
+  padding-right: 40px;
+}
+.password-toggle {
+  @apply absolute flex items-center justify-center rounded-md bg-transparent border-none text-mist;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.password-toggle:hover {
+  @apply text-ivory;
+  background: rgba(0, 0, 0, 0.05);
+}
+.password-toggle svg {
+  width: 18px;
+  height: 18px;
+}

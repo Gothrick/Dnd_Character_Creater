@@ -1,0 +1,51 @@
+/* ---------- buttons ---------- */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-sm text-sm font-semibold border border-transparent whitespace-nowrap;
+  padding: 11px 22px;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:active {
+  @apply translate-y-px;
+}
+.btn-primary {
+  @apply text-on-accent;
+  background: linear-gradient(180deg, var(--crimson-bright), var(--crimson));
+  box-shadow: 0 0 0 1px rgba(var(--crimson-rgb), 0.4), 0 8px 16px -8px rgba(var(--crimson-rgb), 0.55);
+}
+.btn-primary:hover {
+  @apply brightness-110;
+}
+.btn-primary:disabled {
+  @apply opacity-50 cursor-not-allowed shadow-none;
+}
+.btn-ghost {
+  @apply bg-transparent border-line text-ivory;
+}
+.btn-ghost:hover {
+  @apply border-gold-dim;
+  background: rgba(var(--gold-rgb), 0.08);
+}
+.btn-sm {
+  @apply text-[13px];
+  padding: 7px 14px;
+}
+.btn-block {
+  @apply w-full;
+}
+
+/* ---------- badges / pills ---------- */
+.pill {
+  @apply inline-flex items-center gap-[5px] font-mono text-[11.5px] font-medium rounded-full border border-line text-paper;
+  padding: 3px 9px;
+  background: rgba(0, 0, 0, 0.02);
+}
+.pill-gold {
+  @apply text-gold-text;
+  border-color: rgba(var(--gold-rgb), 0.4);
+  background: rgba(var(--gold-rgb), 0.12);
+}
+.pill-crimson {
+  @apply text-crimson-text;
+  border-color: rgba(var(--crimson-rgb), 0.4);
+  background: rgba(var(--crimson-rgb), 0.12);
+}

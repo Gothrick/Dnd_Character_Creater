@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheet Happens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cinzel+Decorative:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* page / card surfaces \u2014 swapped live by the theme picker */
+  --ink:      #F4ECD8;   /* page background   */
+  --ink-2:    #FFFCF3;   /* card background    */
+  --ink-3:    #F1E4C4;   /* card alt / hover   */
+  --line:     #D8C79C;   /* borders            */
+  --line-soft:#E4D7B8;
+
+  --ivory:    #2B1D12;   /* primary text        */
+  --paper:    #4A3B29;   /* secondary text      */
+  --paper-2:  #4A3B29;
+  --mist:     #8A7A5E;   /* muted text          */
+  --on-accent:#FBF1E0;   /* text on solid accent fills */
+
+  /* brand accents \u2014 exactly two hues per theme: crimson = primary, gold = secondary.
+     "sage" always mirrors gold at runtime (see applyTheme) so nothing ever introduces
+     a third, off-palette color. */
+  --crimson:        #A8342A;
+  --crimson-bright: #C7453A;
+  --crimson-dim:    #7C231B;
+  --crimson-rgb:    168,52,42;
+  --crimson-text:   #8A2420;   /* legible on both card + page bg */
+
+  --gold:        #B5892B;
+  --gold-bright: #D4A72C;
+  --gold-dim:    #8A6A16;
+  --gold-rgb:    181,137,43;
+  --gold-text:   #8A6A16;
+
+  --sage:        #4B6B4E;
+  --sage-bright: #5C7A5E;
+  --sage-dim:    #37503A;
+  --sage-rgb:    75,107,78;
+  --sage-text:   #37503A;
+
+  /* persistent top bar \u2014 always a dark banner, like the sites this borrows from */
+  --header-from: #5C1A16;
+  --header-to:   #A8342A;
+
+  --font-display: 'Cinzel', serif;
+  --font-wordmark:'Cinzel Decorative', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-s: 4px;
+  --radius-m: 8px;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  transition:background .2s ease, color .2s ease;
+}
+h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; letter-spacing:.01em; margin:0; color:var(--ivory); }
+p{ margin:0; color:var(--mist); }
+a{ color:inherit; }
+button{ font-family:inherit; cursor:pointer; }
+::selection{ background:rgba(var(--crimson-rgb),.3); color:var(--ivory); }
+:focus-visible{ outline:2px solid var(--crimson); outline-offset:2px; }
+
+.eyebrow{ font-family:var(--font-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--crimson-text); }
+
+/* ---------- buttons ---------- */
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 22px; border-radius:var(--radius-s); font-size:14px; font-weight:600; border:1px solid transparent; transition:transform .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease; white-space:nowrap; }
+.btn:active{ transform:translateY(1px); }
+.btn-primary{ background:linear-gradient(180deg,var(--crimson-bright),var(--crimson)); color:var(--on-accent); box-shadow:0 0 0 1px rgba(var(--crimson-rgb),.4), 0 8px 16px -8px rgba(var(--crimson-rgb),.55); }
+.btn-primary:hover{ filter:brightness(1.08); }
+.btn-primary:disabled{ opacity:.4; cursor:not-allowed; box-shadow:none; }
+.btn-ghost{ background:transparent; border-color:var(--line); color:var(--ivory); }
+.btn-ghost:hover{ border-color:var(--gold-dim); background:rgba(var(--gold-rgb),.08); }
+.btn-danger{ background:transparent; border-color:var(--crimson-dim); color:var(--crimson-text); }
+.btn-danger:hover{ background:rgba(var(--crimson-rgb),.1); border-color:var(--crimson); }
+.btn-sm{ padding:7px 14px; font-size:13px; }
+.btn-block{ width:100%; }
+
+/* ---------- clean card (no corner brackets \u2014 restrained, D&D-Beyond-style) ---------- */
+.card{ position:relative; background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius-m); padding:22px; box-shadow:0 1px 2px rgba(20,10,0,.04), 0 10px 24px -18px rgba(20,10,0,.35); }
+.card-tight{ padding:16px; }
+.sheet-panel{ position:relative; background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius-m); padding:22px; box-shadow:0 1px 2px rgba(20,10,0,.04), 0 10px 24px -18px rgba(20,10,0,.35); }
+.sheet-panel .bracket{ display:none; }
+
+/* ---------- badges / pills (theme-reactive, no baked-in hue) ---------- */
+.pill{ display:inline-flex; align-items:center; gap:5px; font-family:var(--font-mono); font-size:11.5px; font-weight:500; padding:3px 9px; border-radius:100px; border:1px solid var(--line); color:var(--paper-2); background:rgba(0,0,0,.02); }
+.pill-gold{ border-color:rgba(var(--gold-rgb),.4); color:var(--gold-text); background:rgba(var(--gold-rgb),.12); }
+.pill-sage{ border-color:rgba(var(--sage-rgb),.4); color:var(--sage-text); background:rgba(var(--sage-rgb),.12); }
+.pill-crimson{ border-color:rgba(var(--crimson-rgb),.4); color:var(--crimson-text); background:rgba(var(--crimson-rgb),.12); }
+
+/* ---------- persistent top bar (site-wide, like the reference sites) ---------- */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  display:flex; align-items:center; gap:28px;
+  padding:0 28px; height:62px;
+  background:linear-gradient(120deg,var(--header-from),var(--header-to));
+  border-bottom:1px solid rgba(0,0,0,.25);
+  box-shadow:0 4px 16px -8px rgba(0,0,0,.4);
+}
+.topbar-brand{ display:flex; align-items:center; gap:10px; cursor:pointer; flex-shrink:0; }
+.brand-mark{
+  width:34px; height:34px; border-radius:50%; flex-shrink:0;
+  background:radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold-dim) 65%, var(--crimson-dim) 100%);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--on-accent); font-family:var(--font-wordmark); font-weight:700; font-size:14px;
+  box-shadow:0 0 0 2px rgba(255,255,255,.15);
+}
+.brand-text{ display:flex; flex-direction:column; line-height:1.1; }
+.brand-text b{ font-family:var(--font-display); font-size:15px; font-weight:700; color:#FBF1E0; }
+.brand-text span{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:.12em; color:rgba(255,255,255,.65); text-transform:uppercase; }
+
+.topbar-nav{ display:flex; align-items:center; gap:4px; flex:1; }
+.topbar-nav button{
+  display:flex; align-items:center; gap:7px;
+  background:transparent; border:none; border-radius:6px;
+  padding:9px 13px; font-size:13.5px; font-weight:600; color:rgba(255,255,255,.75);
+}
+.topbar-nav button svg{ width:15px; height:15px; opacity:.85; }
+.topbar-nav button:hover{ background:rgba(255,255,255,.1); color:#fff; }
+.topbar-nav button.active{ background:rgba(0,0,0,.22); color:#fff; }
+
+.topbar-right{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.topbar .btn-ghost{ border-color:rgba(255,255,255,.35); color:#fff; }
+.topbar .btn-ghost:hover{ background:rgba(255,255,255,.12); border-color:#fff; }
+.topbar-avatar{
+  width:32px; height:32px; border-radius:50%; flex-shrink:0; cursor:pointer;
+  background:linear-gradient(160deg,var(--sage-bright),var(--sage-dim));
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--on-accent);
+  border:2px solid rgba(255,255,255,.3);
+}
+@media (max-width:760px){
+  .topbar-nav{ display:none; }
+  .topbar{ gap:12px; padding:0 16px; }
+}
+
+.mobile-nav{ display:none; }
+@media (max-width:760px){
+  .mobile-nav{
+    display:flex; position:fixed; bottom:0; left:0; right:0; z-index:40;
+    background:var(--ink-2); border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom)); justify-content:space-around;
+  }
+  .mobile-nav button{ background:none; border:none; color:var(--mist); display:flex; flex-direction:column; align-items:center; gap:3px; font-size:10px; font-family:var(--font-body); padding:6px 8px; border-radius:8px; }
+  .mobile-nav button svg{ width:19px; height:19px; }
+  .mobile-nav button.active{ color:var(--crimson); }
+  body{ padding-bottom:58px; }
+}
+
+.app-main{ min-height:calc(100vh - 62px); }
+.main-inner{ max-width:1080px; margin:0 auto; padding:40px 32px 90px; }
+.page-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:28px; flex-wrap:wrap; }
+.page-head h1{ font-size:26px; margin-bottom:6px; }
+.page-head p{ font-size:13.5px; }
+
+.page{ display:none; }
+.page.active{ display:block; animation:fadeIn .3s ease; }
+@keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+/* ---------- landing page (lives on the same light page background as the rest of the app now) ---------- */
+.hero-banner{
+  position:relative; overflow:hidden;
+  border-radius:14px;
+  padding:64px 32px;
+  text-align:center;
+  background:
+    radial-gradient(480px 320px at 22% 15%, rgba(255,255,255,.10), transparent 70%),
+    linear-gradient(160deg,var(--header-to),var(--header-from));
+  color:#F1E6CC;
+  margin-bottom:56px;
+}
+.hero-inner{ position:relative; max-width:720px; margin:0 auto; }
+.hero-banner .eyebrow{ display:inline-block; margin-bottom:16px; color:var(--gold-bright); }
+.hero-banner h1{ font-family:var(--font-wordmark); font-size:clamp(36px,6vw,60px); line-height:1.06; letter-spacing:.01em; color:#FBF1E0; }
+.hero-banner h1 em{ font-style:normal; background:linear-gradient(120deg,var(--gold-bright),#FBF1E0); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero-sub{ margin:20px auto 0; max-width:500px; font-size:15.5px; color:#D9C9AE; }
+.hero-cta{ display:flex; gap:12px; justify-content:center; margin-top:30px; flex-wrap:wrap; }
+.hero-cta .btn{ padding:12px 24px; font-size:14px; }
+.hero-cta .btn-primary{ box-shadow:0 0 0 1px rgba(0,0,0,.2), 0 8px 16px -8px rgba(0,0,0,.5); }
+.hero-cta .btn-ghost{ border-color:rgba(255,255,255,.3); color:#F1E6CC; }
+.hero-cta .btn-ghost:hover{ background:rgba(255,255,255,.08); border-color:#fff; }
+
+.class-strip{ display:flex; justify-content:center; gap:10px; margin-top:44px; flex-wrap:wrap; position:relative; }
+.class-chip{ display:flex; align-items:center; gap:8px; padding:8px 15px 8px 9px; border:1px solid rgba(255,255,255,.16); border-radius:100px; background:rgba(255,255,255,.04); font-size:12px; color:#D9C9AE; font-weight:500; }
+.class-chip .glyph{ width:23px; height:23px; border-radius:100px; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.08); }
+.class-chip .glyph svg{ width:13px; height:13px; }
+
+.section{ max-width:1080px; margin:0 auto; padding:0 0 64px; }
+.section-head{ max-width:560px; margin-bottom:32px; }
+.section-head .eyebrow{ margin-bottom:12px; display:block; }
+.section-head h2{ font-size:26px; margin-bottom:12px; }
+.section-head p{ font-size:14.5px; }
+
+.feature-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.feature-card{ padding:20px; }
+.feature-card .ico{ width:36px; height:36px; border-radius:9px; display:flex; align-items:center; justify-content:center; margin-bottom:14px; }
+.feature-card .ico svg{ width:18px; height:18px; }
+.feature-card h3{ font-size:15px; margin-bottom:7px; }
+.feature-card p{ font-size:12.5px; }
+.ico-crimson{ background:rgba(var(--crimson-rgb),.12); color:var(--crimson-text); }
+.ico-gold{ background:rgba(var(--gold-rgb),.14); color:var(--gold-text); }
+.ico-sage{ background:rgba(var(--sage-rgb),.14); color:var(--sage-text); }
+
+.preview-split{ display:grid; grid-template-columns:1fr 1.1fr; gap:44px; align-items:center; }
+.preview-split .copy h2{ font-size:24px; margin-bottom:14px; }
+.preview-split .copy p{ font-size:14px; margin-bottom:12px; }
+.preview-split .copy ul{ list-style:none; padding:0; margin:20px 0 0; display:flex; flex-direction:column; gap:11px; }
+.preview-split .copy li{ display:flex; gap:9px; font-size:13px; color:var(--paper); align-items:flex-start; }
+.preview-split .copy li svg{ width:15px; height:15px; color:var(--sage-text); flex-shrink:0; margin-top:2px; }
+
+.land-footer{ border-top:1px solid var(--line-soft); padding:26px 0 10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; max-width:1080px; margin:0 auto; }
+.land-footer span{ font-size:12px; color:var(--mist); }
+
+@media (max-width:900px){ .feature-grid{ grid-template-columns:repeat(2,1fr); } .preview-split{ grid-template-columns:1fr; } }
+@media (max-width:560px){ .feature-grid{ grid-template-columns:1fr; } }
+
+/* ---------- dashboard ---------- */
+.slots-tag{ font-family:var(--font-mono); font-size:12.5px; color:var(--mist); }
+.char-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.char-card{ cursor:pointer; transition:border-color .15s ease, transform .15s ease, box-shadow .15s ease; overflow:hidden; padding:0; }
+.char-card:hover{ transform:translateY(-2px); box-shadow:0 1px 2px rgba(20,10,0,.05), 0 16px 30px -18px rgba(20,10,0,.45); }
+.char-card-art{ height:64px; display:flex; align-items:center; padding:0 18px; gap:12px; }
+.char-portrait{ width:44px; height:44px; border-radius:9px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--on-accent); }
+.char-card-body{ padding:14px 18px 18px; }
+.char-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+.char-name{ font-size:15px; font-weight:600; font-family:var(--font-display); margin-bottom:2px; color:#fff; }
+.char-meta{ font-size:11.5px; color:rgba(255,255,255,.75); }
+.hp-row{ margin-top:14px; }
+.hp-row-top{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11px; color:var(--paper); margin-bottom:5px; }
+.hp-track{ height:7px; border-radius:100px; background:var(--ink-3); border:1px solid var(--line-soft); overflow:hidden; }
+.hp-fill{ height:100%; border-radius:100px; background:linear-gradient(90deg,var(--sage-dim),var(--sage-bright)); }
+.hp-fill.warn{ background:linear-gradient(90deg,var(--crimson-dim),var(--crimson-bright)); }
+.char-tags{ display:flex; gap:6px; margin-top:13px; flex-wrap:wrap; }
+
+.char-card.empty{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:9px; min-height:190px; border-style:dashed; color:var(--mist); background:transparent; box-shadow:none; }
+.char-card.empty svg{ width:21px; height:21px; }
+.char-card.empty span{ font-size:12.5px; font-weight:500; }
+
+@media (max-width:900px){ .char-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px){ .char-grid{ grid-template-columns:1fr; } }
+
+/* ---------- wizard: left rail of steps (D&D Beyond builder pattern) ---------- */
+.wizard-layout{ display:grid; grid-template-columns:200px 1fr; gap:28px; align-items:start; }
+@media (max-width:800px){ .wizard-layout{ grid-template-columns:1fr; } }
+.step-rail{ display:flex; flex-direction:column; gap:2px; position:sticky; top:78px; }
+.step-rail-item{ display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:7px; border-left:3px solid transparent; font-size:13.5px; font-weight:600; color:var(--mist); }
+.step-rail-num{ width:22px; height:22px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:11px; border:1.5px solid var(--line); color:var(--mist); }
+.step-rail-item.done{ color:var(--sage-text); }
+.step-rail-item.done .step-rail-num{ border-color:var(--sage); background:rgba(var(--sage-rgb),.15); color:var(--sage-text); }
+.step-rail-item.current{ color:var(--ivory); border-left-color:var(--crimson); background:rgba(var(--crimson-rgb),.07); }
+.step-rail-item.current .step-rail-num{ border-color:var(--crimson); background:rgba(var(--crimson-rgb),.15); color:var(--crimson-text); }
+@media (max-width:800px){ .step-rail{ flex-direction:row; overflow-x:auto; position:static; gap:6px; padding-bottom:4px; } .step-rail-item{ flex-shrink:0; border-left:none; border-bottom:3px solid transparent; } .step-rail-item.current{ border-bottom-color:var(--crimson); } }
+
+.wizard-body{ min-height:420px; }
+.wizard-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:28px; }
+.wizard-hint{ font-size:12.5px; color:var(--mist); }
+
+.option-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+.option-card{ cursor:pointer; padding:0; overflow:hidden; transition:border-color .15s, box-shadow .15s; }
+.option-card:hover{ box-shadow:0 1px 2px rgba(20,10,0,.05), 0 14px 26px -18px rgba(20,10,0,.4); }
+.option-card.selected{ border-color:var(--crimson); box-shadow:0 0 0 1px var(--crimson); }
+.option-card-art{ height:8px; background:linear-gradient(90deg,var(--line),var(--line)); }
+.option-card.selected .option-card-art{ background:linear-gradient(90deg,var(--crimson),var(--gold)); }
+.option-card-body{ padding:16px; }
+.option-top{ display:flex; align-items:center; gap:11px; margin-bottom:11px; }
+.sigil{ width:36px; height:36px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:13px; border:1.5px solid var(--line); color:var(--ivory); background:var(--ink-3); }
+.option-name{ font-family:var(--font-display); font-size:14.5px; font-weight:600; }
+.option-sub{ font-size:11px; color:var(--mist); }
+.option-desc{ font-size:12.5px; color:var(--paper); margin-bottom:11px; }
+.option-tags{ display:flex; gap:6px; flex-wrap:wrap; }
+@media (max-width:900px){ .option-grid{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px){ .option-grid{ grid-template-columns:1fr; } }
+
+.points-banner{ display:flex; align-items:center; justify-content:space-between; padding:14px 18px; margin-bottom:20px; border:1px solid var(--line); border-radius:var(--radius-m); background:var(--ink-3); }
+.points-banner b{ font-family:var(--font-mono); font-size:22px; color:var(--gold-text); }
+.points-banner .lbl{ font-size:12px; color:var(--mist); }
+.ability-list{ display:flex; flex-direction:column; gap:10px; }
+.ability-row{ display:grid; grid-template-columns: 150px 1fr auto 110px; align-items:center; gap:16px; padding:14px 16px; }
+.ability-name{ font-family:var(--font-display); font-size:14.5px; font-weight:600; }
+.ability-name small{ display:block; font-family:var(--font-body); font-size:11.5px; color:var(--mist); font-weight:400; margin-top:2px; }
+.stepper-ctrl{ display:flex; align-items:center; justify-content:center; gap:14px; }
+.stepper-ctrl button{ width:29px; height:29px; border-radius:100px; border:1px solid var(--line); background:var(--ink-3); color:var(--ivory); display:flex; align-items:center; justify-content:center; font-size:16px; line-height:1; }
+.stepper-ctrl button:hover:not(:disabled){ border-color:var(--crimson); color:var(--crimson-text); }
+.stepper-ctrl button:disabled{ opacity:.3; cursor:not-allowed; }
+.stepper-ctrl .val{ font-family:var(--font-mono); font-size:19px; font-weight:600; min-width:22px; text-align:center; }
+.ability-bonus{ font-family:var(--font-mono); font-size:12px; color:var(--sage-text); text-align:center; }
+.ability-total{ display:flex; align-items:center; justify-content:flex-end; gap:10px; }
+.ability-total .score{ font-family:var(--font-mono); font-size:24px; font-weight:700; color:var(--ivory); }
+.ability-total .mod{ font-family:var(--font-mono); font-size:13px; color:var(--mist); }
+@media (max-width:640px){ .ability-row{ grid-template-columns:1fr; gap:8px; text-align:left; } .ability-total{ justify-content:flex-start; } }
+
+.skill-check-list{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.skill-check{ display:flex; align-items:center; gap:12px; padding:13px 16px; border:1px solid var(--line); border-radius:var(--radius-m); cursor:pointer; background:var(--ink-2); }
+.skill-check:hover{ border-color:var(--line-soft); background:var(--ink-3); }
+.skill-check.checked{ border-color:var(--sage); background:rgba(var(--sage-rgb),.09); }
+.skill-check .box{ width:18px; height:18px; border-radius:4px; flex-shrink:0; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; }
+.skill-check.checked .box{ background:var(--sage); border-color:var(--sage); }
+.skill-check .box svg{ width:12px; height:12px; color:#fff; display:none; }
+.skill-check.checked .box svg{ display:block; }
+.skill-check .name{ font-size:13.5px; font-weight:500; }
+.skill-check.disabled{ opacity:.4; cursor:not-allowed; }
+@media (max-width:600px){ .skill-check-list{ grid-template-columns:1fr; } }
+
+.review-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:18px; }
+.review-row{ display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--line-soft); font-size:13px; }
+.review-row:last-child{ border-bottom:none; }
+.review-row span:first-child{ color:var(--mist); }
+.review-row span:last-child{ font-weight:500; }
+@media (max-width:800px){ .review-grid{ grid-template-columns:1fr; } }
+
+/* ============================================================================
+   CHARACTER SHEET \u2014 illustrated like a real sheet, but built entirely from
+   the SAME live theme variables as the rest of the app, so it is exactly as
+   theme-reactive as everything else: no fixed palette, nothing borrowed
+   from another theme's hues.
+   ============================================================================ */
+.sheet-doc{
+  color:var(--ivory);
+  background:
+    radial-gradient(120% 90% at 8% -10%, rgba(var(--crimson-rgb),.16), transparent 55%),
+    radial-gradient(110% 90% at 105% 110%, rgba(var(--gold-rgb),.16), transparent 55%),
+    linear-gradient(155deg, var(--ink-3), var(--ink-2));
+  border-radius:10px; padding:4px;
+}
+.sheet-doc-frame{ position:relative; border:2px solid var(--mist); border-radius:8px; padding:34px 30px; }
+.sheet-doc-frame::after{ content:""; position:absolute; inset:7px; border:1px solid var(--mist); opacity:.4; border-radius:5px; pointer-events:none; }
+.flourish{ position:absolute; width:58px; height:58px; color:var(--mist); opacity:.55; pointer-events:none; z-index:1; }
+.flourish.tl{ top:10px; left:10px; } .flourish.tr{ top:10px; right:10px; transform:scaleX(-1); }
+.flourish.bl{ bottom:10px; left:10px; transform:scaleY(-1); } .flourish.br{ bottom:10px; right:10px; transform:scale(-1,-1); }
+
+.banner{ position:relative; display:inline-flex; align-items:center; justify-content:center; padding:9px 30px; font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:.03em; color:var(--on-accent); }
+.banner-gold{ background:linear-gradient(180deg,var(--gold-bright),var(--gold)); clip-path:polygon(0% 50%,6% 0%,94% 0%,100% 50%,94% 100%,6% 100%); }
+.banner-gold::before{ content:""; position:absolute; inset:-3px; z-index:-1; background:var(--mist); clip-path:polygon(0% 50%,6% 0%,94% 0%,100% 50%,94% 100%,6% 100%); }
+.banner-name{ font-size:24px; padding:12px 44px; }
+
+.sheet-id-row{ display:flex; align-items:center; gap:26px; flex-wrap:wrap; justify-content:center; margin-bottom:8px; position:relative; z-index:2; }
+.sheet-portrait-seal{ width:90px; height:90px; border-radius:50%; flex-shrink:0; background:radial-gradient(circle at 35% 28%, var(--gold-bright), var(--gold) 62%, var(--gold-dim) 100%); border:3px solid var(--mist); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:30px; color:var(--on-accent); box-shadow:0 4px 10px rgba(0,0,0,.25); }
+.sheet-id-text{ display:flex; flex-direction:column; gap:10px; align-items:flex-start; }
+.sheet-id-meta{ font-family:var(--font-mono); font-size:12.5px; color:var(--mist); text-align:left; }
+.sheet-id-tags{ display:flex; gap:8px; flex-wrap:wrap; }
+.sd-pill{ font-family:var(--font-mono); font-size:11px; padding:3px 10px; border-radius:100px; border:1px solid var(--line); color:var(--ivory); background:var(--ink-3); }
+.sd-pill.crimson{ border-color:var(--crimson); color:var(--crimson-text); background:rgba(var(--crimson-rgb),.12); }
+.sd-pill.sage{ border-color:var(--gold); color:var(--gold-text); background:rgba(var(--gold-rgb),.12); }
+
+.hp-parchment-label{ display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:11.5px; color:var(--mist); margin-bottom:6px; }
+.hp-parchment-track{ height:14px; border-radius:3px; background:var(--ink-3); border:1.5px solid var(--line); overflow:hidden; }
+.hp-parchment-fill{ height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold-bright)); }
+.hp-parchment-fill.warn{ background:linear-gradient(90deg,var(--crimson-dim),var(--crimson-bright)); }
+
+.vitals-row{ display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin:26px 0; }
+.seal-ac{ width:82px; height:82px; border-radius:50%; flex-shrink:0; background:radial-gradient(circle at 35% 28%, var(--crimson-bright), var(--crimson) 60%, var(--crimson-dim) 100%); border:3px solid var(--gold); box-shadow:0 0 0 2px var(--mist), 0 4px 10px rgba(0,0,0,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--on-accent); }
+.seal-ac .num{ font-family:var(--font-display); font-size:25px; font-weight:800; line-height:1; }
+.seal-ac .lbl{ font-family:var(--font-mono); font-size:8.5px; letter-spacing:.1em; text-transform:uppercase; opacity:.9; margin-top:2px; }
+.scroll-tag{ background:var(--ink-3); border:1.5px solid var(--line); border-radius:6px; padding:9px 16px; text-align:center; min-width:78px; }
+.scroll-tag .num{ font-family:var(--font-mono); font-weight:700; font-size:17px; color:var(--ivory); }
+.scroll-tag .lbl{ font-family:var(--font-mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--mist); }
+
+.ring-row{ display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:28px; }
+.ability-ring{ width:74px; height:74px; border-radius:50%; flex-shrink:0; background:radial-gradient(circle at 50% 32%, var(--ink-2), var(--ink-3)); border:3px solid var(--gold); box-shadow:0 0 0 2px var(--mist), inset 0 2px 5px rgba(0,0,0,.12); display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.ability-ring .abbr{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; color:var(--crimson-text); font-weight:700; }
+.ability-ring .score{ font-family:var(--font-display); font-size:21px; font-weight:700; line-height:1.15; color:var(--ivory); }
+.ability-ring .mod{ font-family:var(--font-mono); font-size:10.5px; color:var(--mist); }
+
+.sheet-lower-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; position:relative; z-index:2; }
+@media (max-width:820px){ .sheet-lower-grid{ grid-template-columns:1fr; } }
+.ledger{ background:var(--ink-2); border:1.5px solid var(--line); border-radius:6px; padding:16px 18px 16px 24px; position:relative; margin-bottom:18px; }
+.ledger::before{ content:""; position:absolute; left:0; top:2px; bottom:2px; width:9px; border-radius:6px 0 0 6px; background:linear-gradient(180deg,var(--crimson-bright),var(--crimson)); }
+.ledger.gold::before, .ledger.sage::before{ background:linear-gradient(180deg,var(--gold-bright),var(--gold)); }
+.ledger-title{ font-family:var(--font-display); font-weight:700; font-size:14px; margin:0 0 12px; color:var(--ivory); display:flex; align-items:center; gap:8px; }
+.ledger-title svg{ width:15px; height:15px; color:var(--crimson-text); }
+.ledger.gold .ledger-title svg, .ledger.sage .ledger-title svg{ color:var(--gold-text); }
+.skill-line{ display:flex; align-items:center; gap:10px; padding:6px 2px; font-size:13px; border-bottom:1px dashed var(--line-soft); }
+.skill-line:last-child{ border-bottom:none; }
+.skill-dot{ width:8px; height:8px; border-radius:50%; background:var(--line); flex-shrink:0; }
+.skill-line.prof .skill-dot{ background:var(--crimson); box-shadow:0 0 0 3px rgba(var(--crimson-rgb),.16); }
+.skill-line .sname{ flex:1; color:var(--mist); }
+.skill-line.prof .sname{ color:var(--ivory); font-weight:600; }
+.skill-line .sval{ font-family:var(--font-mono); font-size:12px; color:var(--mist); }
+.feature-item{ padding:9px 2px; border-bottom:1px dashed var(--line-soft); }
+.feature-item:last-child{ border-bottom:none; }
+.feature-item .fname{ font-family:var(--font-display); font-weight:700; font-size:13px; color:var(--ivory); margin-bottom:2px; }
+.feature-item .fdesc{ font-size:12px; color:var(--mist); }
+.inv-item{ display:flex; justify-content:space-between; padding:7px 2px; border-bottom:1px dashed var(--line-soft); font-size:13px; }
+.inv-item:last-child{ border-bottom:none; }
+.inv-item .iname{ color:var(--ivory); }
+.inv-item .iqty{ font-family:var(--font-mono); color:var(--mist); font-size:12px; }
+.sheet-toolbar{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; flex-wrap:wrap; }
+
+/* ---------- profile ---------- */
+.profile-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+@media (max-width:800px){ .profile-grid{ grid-template-columns:1fr; } }
+.profile-head{ display:flex; align-items:center; gap:16px; margin-bottom:20px; }
+.profile-avatar{ width:60px; height:60px; border-radius:14px; background:linear-gradient(160deg,var(--sage-bright),var(--crimson-dim)); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:22px; color:var(--on-accent); }
+.field{ margin-bottom:16px; }
+.field label{ display:block; font-size:11.5px; color:var(--mist); margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em; }
+.field-input{ width:100%; padding:10px 12px; background:var(--ink); border:1px solid var(--line); border-radius:var(--radius-s); color:var(--ivory); font-size:13.5px; font-family:var(--font-body); }
+.field-input:focus{ border-color:var(--crimson); }
+
+.swatch-picker{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+.swatch-opt{ padding:12px; cursor:pointer; border:1.5px solid var(--line); border-radius:var(--radius-m); display:flex; align-items:center; gap:12px; background:var(--ink-2); }
+.swatch-opt.active{ border-color:var(--crimson); background:rgba(var(--crimson-rgb),.08); }
+.swatch-dots{ display:flex; gap:4px; }
+.swatch-dots i{ width:16px; height:16px; border-radius:5px; display:block; }
+.swatch-opt .sname{ font-size:12.5px; font-weight:600; }
+.swatch-opt .ssub{ font-size:11px; color:var(--mist); }
+
+.slot-bar-row{ display:flex; align-items:center; gap:10px; margin-top:6px; }
+.slot-pips{ display:flex; gap:5px; }
+.slot-pips i{ width:20px; height:8px; border-radius:3px; background:var(--line-soft); display:block; }
+.slot-pips i.filled{ background:var(--sage); }
+
+.danger-zone{ border-color:rgba(var(--crimson-rgb),.4); }
+.danger-zone .block-title{ color:var(--crimson-text); }
+.danger-zone .block-title svg{ color:var(--crimson); }
+.block-title{ font-size:13px; font-family:var(--font-display); font-weight:600; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+.block-title svg{ width:15px; height:15px; color:var(--crimson); }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-brand" onclick="goTo('landing')">
+    <div class="brand-mark">SH</div>
+    <div class="brand-text"><b>Sheet Happens</b><span>Character Builder</span></div>
+  </div>
+  <nav class="topbar-nav">
+    <button data-nav="landing" onclick="goTo('landing')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+      Home
+    </button>
+    <button data-nav="dashboard" onclick="goTo('dashboard')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+      Dashboard
+    </button>
+    <button data-nav="create" onclick="goTo('create')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      New character
+    </button>
+    <button data-nav="sheet" onclick="goTo('sheet')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6M10 8h2"/></svg>
+      Character sheet
+    </button>
+  </nav>
+  <div class="topbar-right">
+    <button class="btn btn-primary btn-sm" onclick="goTo('create')">New character</button>
+    <div class="topbar-avatar" onclick="goTo('profile')" title="Profile">R</div>
+  </div>
+</header>
+
+<main class="app-main">
+
+  <!-- ============================================================ LANDING ============================================================ -->
+  <div id="page-landing" class="page active">
+    <div class="main-inner" style="padding-top:32px;">
+      <section class="hero-banner">
+        <div class="hero-inner">
+          <span class="eyebrow">D&amp;D 5E &middot; LEVELS 1&ndash;5</span>
+          <h1>Build a hero, not<br>a headache. <em>Sheet Happens.</em></h1>
+          <p class="hero-sub">Pick a race and class, spend your points, and watch every bonus, hit die and saving throw fill itself in — no rulebook required.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" onclick="goTo('create')">Begin your legend</button>
+            <button class="btn btn-ghost" onclick="goTo('dashboard')">View sample characters</button>
+          </div>
+        </div>
+        <div class="class-strip">
+          <div class="class-chip"><span class="glyph" style="color:#F1E6CC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20L14 10M14 10l3-6 3 3-6 3M14 10l-3-3"/></svg></span>Barbarian</div>
+          <div class="class-chip"><span class="glyph" style="color:var(--gold-bright)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M7 12h10"/></svg></span>Cleric</div>
+          <div class="class-chip"><span class="glyph" style="color:#F1E6CC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L17 7M17 7h-4M17 7v4"/><path d="M4 20l2-2"/></svg></span>Fighter</div>
+          <div class="class-chip"><span class="glyph" style="color:var(--gold-bright)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6M12 3l3 3M12 3L9 6"/><circle cx="12" cy="16" r="5"/></svg></span>Wizard</div>
+          <div class="class-chip"><span class="glyph" style="color:#F1E6CC"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v8M12 10L7 22M12 10l5 12"/></svg></span>Rogue</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <span class="eyebrow">WHY IT WORKS</span>
+          <h2>Every rule, applied the moment you choose.</h2>
+          <p>Sheet Happens follows the Player's Handbook step by step so your character is always legal — from ability scores to level 5.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="card feature-card">
+            <div class="ico ico-crimson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 20l-5 1 1-5L16 5l4 4L9 20z"/><path d="M13 6l4 4"/></svg></div>
+            <h3>Guided creation</h3>
+            <p>A five-step flow walks you from species to skills, one clear decision at a time.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="ico ico-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3M13 12h3M8 16h3M13 16h3"/></svg></div>
+            <h3>Rules applied automatically</h3>
+            <p>Racial bonuses, hit points and starting proficiencies fill themselves in as you choose.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="ico ico-sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M12 5l-5 5M12 5l5 5"/><path d="M5 19h14"/></svg></div>
+            <h3>Level-up companion</h3>
+            <p>Take your hero from level 1 to 5 with new features and choices explained as they unlock.</p>
+          </div>
+          <div class="card feature-card">
+            <div class="ico ico-crimson"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>Play anywhere</h3>
+            <p>Pull up a full sheet on your laptop before session zero or on your phone at the table.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="preview-split">
+          <div class="copy">
+            <span class="eyebrow">AT THE TABLE</span>
+            <h2>A sheet that looks like the one you'd bring to the table.</h2>
+            <p>Ability scores, saving throws, skills and features are laid out like an illustrated character sheet, not a spreadsheet — clear at a glance, in depth when you need it.</p>
+            <ul>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Point-buy ability scores with live totals</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Racial traits and class features, explained in plain terms</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Up to five saved characters per account</li>
+            </ul>
+          </div>
+          <div class="sheet-doc" style="padding:6px;">
+            <div class="sheet-doc-frame" style="padding:20px;">
+              <svg class="flourish tl" viewBox="0 0 64 64" fill="none"><path d="M6 6 C 6 22, 12 30, 28 30 C 16 30, 8 36, 8 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12 C16 16 20 16 24 12" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/></svg>
+              <svg class="flourish tr" viewBox="0 0 64 64" fill="none"><path d="M6 6 C 6 22, 12 30, 28 30 C 16 30, 8 36, 8 50" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 12 C16 16 20 16 24 12" stroke="currentColor" stroke-width="1.4"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/></svg>
+              <div class="sheet-id-row" style="margin-bottom:14px;">
+                <div class="sheet-portrait-seal" style="width:60px;height:60px;font-size:20px;">KD</div>
+                <div class="sheet-id-text">
+                  <span class="banner banner-gold">Kaelith Duskwhisper</span>
+                  <div class="sheet-id-meta">Half-Elf Rogue &nbsp;·&nbsp; Level 4</div>
+                </div>
+              </div>
+              <div class="ring-row" style="gap:8px;margin-bottom:0;">
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">STR</div><div class="score" style="font-size:16px;">10</div><div class="mod">+0</div></div>
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">DEX</div><div class="score" style="font-size:16px;">17</div><div class="mod">+3</div></div>
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">CON</div><div class="score" style="font-size:16px;">13</div><div class="mod">+1</div></div>
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">INT</div><div class="score" style="font-size:16px;">12</div><div class="mod">+1</div></div>
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">WIS</div><div class="score" style="font-size:16px;">11</div><div class="mod">+0</div></div>
+                <div class="ability-ring" style="width:56px;height:56px;"><div class="abbr">CHA</div><div class="score" style="font-size:16px;">15</div><div class="mod">+2</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="land-footer">
+        <span>Sheet Happens — a companion for Player's Handbook (5th edition) characters.</span>
+        <span>Cégep project · 420-5B6-ST</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================================================ DASHBOARD ============================================================ -->
+  <div id="page-dashboard" class="page">
+    <div class="main-inner">
+      <div class="page-head">
+        <div>
+          <h1>Your characters</h1>
+          <p>Pick one up where you left off, or roll up someone new.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <span class="slots-tag" id="slots-tag">3 of 5 slots used</span>
+          <button class="btn btn-primary" onclick="goTo('create')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            New character
+          </button>
+        </div>
+      </div>
+      <div class="char-grid" id="char-grid"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ CREATE CHARACTER (WIZARD) ============================================================ -->
+  <div id="page-create" class="page">
+    <div class="main-inner">
+      <div class="page-head">
+        <div>
+          <h1>Create a character</h1>
+          <p>Five steps, every rule applied for you.</p>
+        </div>
+      </div>
+
+      <div class="wizard-layout">
+        <div class="step-rail" id="stepper"></div>
+
+        <div>
+          <div class="wizard-body">
+            <section class="wizard-step" data-step="1">
+              <h3 style="font-size:16px;margin-bottom:4px;">Choose a species</h3>
+              <p style="font-size:13px;margin-bottom:18px;">Your species sets ability bonuses, size, speed and a few innate traits.</p>
+              <div class="option-grid" id="species-grid"></div>
+            </section>
+
+            <section class="wizard-step" data-step="2" hidden>
+              <h3 style="font-size:16px;margin-bottom:4px;">Choose a class</h3>
+              <p style="font-size:13px;margin-bottom:18px;">Your class decides your hit die, saving throws and starting features.</p>
+              <div class="option-grid" id="class-grid"></div>
+            </section>
+
+            <section class="wizard-step" data-step="3" hidden>
+              <h3 style="font-size:16px;margin-bottom:4px;">Assign ability scores</h3>
+              <p style="font-size:13px;margin-bottom:18px;">Spend your point pool — scores from 8 to 15, higher scores cost more.</p>
+              <div class="points-banner">
+                <div><div class="lbl">Points remaining</div><b id="points-remaining">27</b></div>
+                <div style="text-align:right;">
+                  <div class="lbl">Species bonus</div>
+                  <span class="pill pill-sage" id="species-bonus-tag">Choose a species first</span>
+                </div>
+              </div>
+              <div class="ability-list" id="ability-list"></div>
+            </section>
+
+            <section class="wizard-step" data-step="4" hidden>
+              <h3 style="font-size:16px;margin-bottom:4px;">Choose skill proficiencies</h3>
+              <p style="font-size:13px;margin-bottom:18px;" id="skill-instructions">Choose skills from your class list.</p>
+              <div class="skill-check-list" id="skill-grid"></div>
+            </section>
+
+            <section class="wizard-step" data-step="5" hidden>
+              <h3 style="font-size:16px;margin-bottom:4px;">Review your hero</h3>
+              <p style="font-size:13px;margin-bottom:18px;">Everything below will be saved to your character sheet.</p>
+
+              <div class="card" style="margin-bottom:16px;">
+                <div style="display:flex;align-items:center;gap:16px;">
+                  <div class="char-portrait" id="review-portrait" style="width:56px;height:56px;font-size:20px;">?</div>
+                  <div>
+                    <div style="font-family:var(--font-display);font-size:18px;font-weight:600;" id="review-name">Unnamed Hero</div>
+                    <div style="font-size:13px;color:var(--mist);" id="review-meta">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="review-grid">
+                <div class="card"><div class="block-title">Ability scores</div><div id="review-abilities"></div></div>
+                <div class="card"><div class="block-title">Build summary</div><div id="review-summary"></div></div>
+              </div>
+
+              <div class="field" style="margin-top:18px;max-width:360px;">
+                <label for="hero-name-input">Character name</label>
+                <input class="field-input" id="hero-name-input" type="text" placeholder="Name your hero" oninput="onNameInput(this.value)">
+              </div>
+            </section>
+          </div>
+
+          <div class="wizard-foot">
+            <button class="btn btn-ghost" id="wiz-back" onclick="wizBack()">Back</button>
+            <span class="wizard-hint" id="wiz-hint"></span>
+            <button class="btn btn-primary" id="wiz-next" onclick="wizNext()">Continue</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ CHARACTER SHEET ============================================================ -->
+  <div id="page-sheet" class="page">
+    <div class="main-inner">
+      <div class="page-head">
+        <div>
+          <h1>Character sheet</h1>
+          <p>Illustrated like the sheet you'd bring to the table, in your chosen palette.</p>
+        </div>
+      </div>
+      <div class="sheet-toolbar">
+        <select class="field-input" id="sheet-picker" style="width:auto;" onchange="renderSheetPage(this.value)"></select>
+        <button class="btn btn-primary btn-sm" id="levelup-trigger" onclick="openLevelUp()">Level up this character</button>
+      </div>
+      <div id="sheet-content"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================ LEVEL UP ============================================================ -->
+  <div id="page-levelup" class="page">
+    <div class="main-inner" style="max-width:760px;">
+      <div class="page-head">
+        <div>
+          <h1 id="levelup-title">Level up</h1>
+          <p id="levelup-sub">Apply the next level's rules to your character.</p>
+        </div>
+      </div>
+      <div id="levelup-content"></div>
+      <div class="wizard-foot">
+        <button class="btn btn-ghost" onclick="goTo('sheet')">Cancel</button>
+        <span class="wizard-hint" id="levelup-hint"></span>
+        <button class="btn btn-primary" id="levelup-confirm" onclick="confirmLevelUp()">Confirm level up</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ PROFILE ============================================================ -->
+  <div id="page-profile" class="page">
+    <div class="main-inner">
+      <div class="page-head">
+        <div>
+          <h1>Profile</h1>
+          <p>Your account, your table, your look.</p>
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div class="card">
+          <div class="profile-head">
+            <div class="profile-avatar">R</div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:17px;font-weight:600;">Renaud Lavoie</div>
+              <div style="font-size:12.5px;color:var(--mist);">Game master &amp; player since 2019</div>
+            </div>
+          </div>
+          <div class="field"><label for="p-name">Display name</label><input class="field-input" id="p-name" type="text" value="Renaud Lavoie"></div>
+          <div class="field"><label for="p-email">Email</label><input class="field-input" id="p-email" type="email" value="renaud.lavoie@example.com"></div>
+          <div class="field" style="margin-bottom:0;"><label for="p-table">Home table</label><input class="field-input" id="p-table" type="text" value="The Copper Tankard, Thursdays 7pm"></div>
+          <button class="btn btn-primary btn-block" style="margin-top:18px;" onclick="alert('Profile saved.')">Save changes</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="card">
+            <div class="block-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.9L21 9.6l-4.7 4.2L17.6 20 12 16.8 6.4 20l1.3-6.2L3 9.6l6.4-.7L12 3z"/></svg>App appearance</div>
+            <p style="font-size:12.5px;margin-bottom:14px;">Choose a palette — it's applied everywhere, dashboard to character sheet, with nothing borrowed from the others.</p>
+            <div class="swatch-picker" id="theme-picker"></div>
+          </div>
+
+          <div class="card">
+            <div class="block-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/></svg>Character slots</div>
+            <p style="font-size:12.5px;">3 of 5 character slots used on this account.</p>
+            <div class="slot-bar-row">
+              <div class="slot-pips"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i></div>
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--mist);">3 / 5</span>
+            </div>
+          </div>
+
+          <div class="card danger-zone">
+            <div class="block-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L2.7 18a2 2 0 001.8 3h15a2 2 0 001.8-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Danger zone</div>
+            <p style="font-size:12.5px;margin-bottom:14px;">Deleting your account removes every saved character. This can't be undone.</p>
+            <button class="btn btn-danger btn-sm">Delete account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<nav class="mobile-nav">
+  <button data-nav="dashboard" onclick="goTo('dashboard')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+    Dashboard
+  </button>
+  <button data-nav="create" onclick="goTo('create')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+    Create
+  </button>
+  <button data-nav="sheet" onclick="goTo('sheet')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/></svg>
+    Sheet
+  </button>
+  <button data-nav="profile" onclick="goTo('profile')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>
+    Profile
+  </button>
+</nav>
+
+<script>
+/* ============================================================================
+   DATA — races, classes, abilities, point-buy costs, app-chrome themes
+   ============================================================================ */
+const RACES = [
+  { id:'human', name:'Human', sigil:'Hu', speed:30, bonuses:{STR:1,DEX:1,CON:1,INT:1,WIS:1,CHA:1},
+    blurb:'Ambitious and adaptable, with a small bonus spread across every ability.', traits:['+1 all abilities','Extra language'] },
+  { id:'elf', name:'Elf', sigil:'El', speed:30, bonuses:{DEX:2,INT:1},
+    blurb:'Graceful and keen-sighted, at home in moonlit forests and old libraries alike.', traits:['Darkvision','Fey Ancestry','Trance'] },
+  { id:'dwarf', name:'Dwarf', sigil:'Dw', speed:25, bonuses:{CON:2,WIS:1},
+    blurb:'Stout and steady, hardened by mountain holds and generations of craft.', traits:['Darkvision','Dwarven Resilience','Stonecunning'] },
+  { id:'halfling', name:'Halfling', sigil:'Ha', speed:25, bonuses:{DEX:2,CHA:1},
+    blurb:'Small, lucky, and quick to slip out of harm\u2019s way.', traits:['Lucky','Brave','Nimble'] },
+  { id:'dragonborn', name:'Dragonborn', sigil:'Dr', speed:30, bonuses:{STR:2,CHA:1},
+    blurb:'Draconic ancestry gives you a breath weapon and a proud clan name.', traits:['Breath Weapon','Damage Resistance'] },
+  { id:'gnome', name:'Gnome', sigil:'Gn', speed:25, bonuses:{INT:2,CON:1},
+    blurb:'Curious and clever, with a mind that resists magical tampering.', traits:['Darkvision','Gnome Cunning'] },
+  { id:'half-elf', name:'Half-Elf', sigil:'He', speed:30, bonuses:{CHA:2,DEX:1,CON:1},
+    blurb:'Walks between two worlds, charming and versatile in both.', traits:['Darkvision','Fey Ancestry','Skill Versatility'] },
+  { id:'half-orc', name:'Half-Orc', sigil:'Ho', speed:30, bonuses:{STR:2,CON:1},
+    blurb:'Powerful and relentless, able to shrug off blows that would fell others.', traits:['Darkvision','Relentless Endurance','Savage Attacks'] },
+  { id:'tiefling', name:'Tiefling', sigil:'Ti', speed:30, bonuses:{CHA:2,INT:1},
+    blurb:'Infernal heritage grants a sharp mind, a silver tongue, and a resistance to fire.', traits:['Darkvision','Hellish Resistance','Infernal Legacy'] },
+];
+
+const CLASSES = [
+  { id:'barbarian', name:'Barbarian', sigil:'Br', hitDie:12, primary:'Strength', saves:['STR','CON'],
+    blurb:'A furious warrior who shrugs off damage and hits harder the angrier they get.',
+    skillCount:2, skillOptions:['Animal Handling','Athletics','Intimidation','Nature','Perception','Survival'],
+    features:[ {n:'Rage', d:'Fly into a battle fury for bonus melee damage and resistance to physical damage.'}, {n:'Unarmored Defense', d:'AC equals 10 + Dexterity modifier + Constitution modifier without armor.'} ] },
+  { id:'cleric', name:'Cleric', sigil:'Cl', hitDie:8, primary:'Wisdom', saves:['WIS','CHA'],
+    blurb:'A conduit for divine power, mixing healing magic with battlefield support.',
+    skillCount:2, skillOptions:['History','Insight','Medicine','Persuasion','Religion'],
+    features:[ {n:'Spellcasting', d:'Prepare and cast divine spells using Wisdom.'}, {n:'Divine Domain', d:'Choose a domain that grants extra spells and a special feature.'} ] },
+  { id:'fighter', name:'Fighter', sigil:'Fi', hitDie:10, primary:'Strength or Dexterity', saves:['STR','CON'],
+    blurb:'A master of weapons and tactics, reliable in nearly any kind of fight.',
+    skillCount:2, skillOptions:['Acrobatics','Animal Handling','Athletics','History','Insight','Intimidation','Perception','Survival'],
+    features:[ {n:'Fighting Style', d:'Adopt a combat specialty such as Defense, Dueling or Archery.'}, {n:'Second Wind', d:'Regain a burst of hit points once per rest as a bonus action.'} ] },
+  { id:'wizard', name:'Wizard', sigil:'Wz', hitDie:6, primary:'Intelligence', saves:['INT','WIS'],
+    blurb:'A scholar of the arcane, trading raw toughness for a growing spellbook.',
+    skillCount:2, skillOptions:['Arcana','History','Insight','Investigation','Medicine','Religion'],
+    features:[ {n:'Spellcasting', d:'Prepare and cast arcane spells from a spellbook using Intelligence.'}, {n:'Arcane Recovery', d:'Recover some spell slots on a short rest, once per day.'} ] },
+  { id:'rogue', name:'Rogue', sigil:'Ro', hitDie:8, primary:'Dexterity', saves:['DEX','INT'],
+    blurb:'Quick, subtle, and lethal when the enemy least expects it.',
+    skillCount:4, skillOptions:['Acrobatics','Athletics','Deception','Insight','Intimidation','Investigation','Perception','Performance','Persuasion','Sleight of Hand','Stealth'],
+    features:[ {n:'Expertise', d:'Double the proficiency bonus for two chosen skills.'}, {n:'Sneak Attack', d:'Deal extra damage once per turn when you have advantage or an ally nearby.'}, {n:'Thieves\u2019 Cant', d:'Speak in a secret coded dialect known only to rogues.'} ] },
+];
+
+/* Level-up rules for levels 2\u20135. Kept intentionally simple: a subclass choice
+   at level 3, an Ability Score Improvement at level 4, everything else is an
+   automatic feature. MAX_LEVEL matches the project's level 1\u20135 scope. */
+const MAX_LEVEL = 5;
+const LEVEL_UP_DATA = {
+  barbarian: {
+    2: { features:[ {n:'Reckless Attack', d:'Attack with advantage this turn, at the cost of enemies having advantage against you until your next turn.'}, {n:'Danger Sense', d:'Advantage on Dexterity saving throws against effects you can see, like traps and spells.'} ] },
+    3: { subclassLabel:'Primal Path', subclassOptions:['Path of the Berserker','Path of the Totem Warrior'], features:[ {n:'Primal Path feature', d:'Your chosen path grants its level 3 feature.'} ] },
+    4: { asi:true },
+    5: { features:[ {n:'Extra Attack', d:'Attack twice, instead of once, whenever you take the Attack action on your turn.'}, {n:'Fast Movement', d:'Your speed increases by 10 feet while you aren\u2019t wearing heavy armor.'} ] },
+  },
+  cleric: {
+    2: { features:[ {n:'Channel Divinity (1/rest)', d:'Channel divine energy to fuel magical effects, including Turn Undead.'} ] },
+    3: { subclassLabel:'Divine Domain', subclassOptions:['Life Domain','Light Domain','War Domain'], features:[ {n:'Domain feature', d:'Your chosen domain grants an additional spell and class feature.'} ] },
+    4: { asi:true },
+    5: { features:[ {n:'Destroy Undead (CR \u00bd)', d:'Turned undead of low challenge rating are instantly destroyed.'}, {n:'3rd-level spells', d:'You can now prepare and cast 3rd-level divine spells.'} ] },
+  },
+  fighter: {
+    2: { features:[ {n:'Action Surge', d:'Take one additional action on your turn, once per short or long rest.'} ] },
+    3: { subclassLabel:'Martial Archetype', subclassOptions:['Champion','Battle Master','Eldritch Knight'], features:[ {n:'Martial Archetype feature', d:'Your chosen archetype grants its level 3 feature.'} ] },
+    4: { asi:true },
+    5: { features:[ {n:'Extra Attack', d:'Attack twice, instead of once, whenever you take the Attack action on your turn.'} ] },
+  },
+  wizard: {
+    2: { features:[ {n:'2nd-level spells', d:'Your spellbook and prepared spells can now include 2nd-level spells.'} ] },
+    3: { subclassLabel:'Arcane Tradition', subclassOptions:['School of Evocation','School of Abjuration','School of Illusion'], features:[ {n:'Arcane Tradition feature', d:'Your chosen school grants its level 3 feature.'} ] },
+    4: { asi:true },
+    5: { features:[ {n:'3rd-level spells', d:'Your spellbook and prepared spells can now include 3rd-level spells.'} ] },
+  },
+  rogue: {
+    2: { features:[ {n:'Cunning Action', d:'Dash, Disengage, or Hide as a bonus action on every turn.'} ] },
+    3: { subclassLabel:'Roguish Archetype', subclassOptions:['Thief','Assassin','Arcane Trickster'], features:[ {n:'Roguish Archetype feature', d:'Your chosen archetype grants its level 3 feature.'} ] },
+    4: { asi:true },
+    5: { features:[ {n:'Uncanny Dodge', d:'Halve the damage from one attack that hits you, once per turn.'} ] },
+  },
+};
+function hitDieAverage(die){ return {6:4, 8:5, 10:6, 12:7}[die] ?? Math.ceil(die/2)+1; }
+
+
+const ABILITIES = [
+  { id:'STR', name:'Strength', hint:'Melee attacks, carrying capacity' },
+  { id:'DEX', name:'Dexterity', hint:'AC, initiative, ranged attacks' },
+  { id:'CON', name:'Constitution', hint:'Hit points, endurance' },
+  { id:'INT', name:'Intelligence', hint:'Arcane knowledge, investigation' },
+  { id:'WIS', name:'Wisdom', hint:'Perception, insight, divine magic' },
+  { id:'CHA', name:'Charisma', hint:'Persuasion, force of personality' },
+];
+
+const POINT_COST = {8:0,9:1,10:2,11:3,12:4,13:5,14:7,15:9};
+const POINT_POOL = 27;
+
+// Each theme uses EXACTLY two brand hues (crimson-slot = primary, gold-slot = secondary)
+// pulled straight from the source palette sheets. "sage" is always an alias of the
+// secondary hue -- there is no third color, so nothing from one palette can leak into
+// another: Classic themes are red+gold only, Arcane themes are purple+green only.
+const THEMES = [
+  { key:'parchment-day', name:'Parchment Day', sub:'Classic \u2014 light, red & gold',
+    ink:'#F6EFDF', ink2:'#ECE1C8', ink3:'#E0D0AC', line:'#C7B58A', lineSoft:'#D8C79C',
+    ivory:'#201C14', paper:'#3A3223', mist:'#7A6F58', onAccent:'#FBF1E0',
+    crimson:'#8A2430', crimsonBright:'#A52F3F', crimsonDim:'#6B1B22', crimsonRgb:'138,36,48', crimsonText:'#8A2430',
+    gold:'#A8801C', goldBright:'#C79A2B', goldDim:'#7C5E14', goldRgb:'168,128,28', goldText:'#7C5E14',
+    headerFrom:'#3D1015', headerTo:'#8A2430', swatches:['#8A2430','#A8801C'] },
+  { key:'ink-crimson', name:'Ink & Crimson', sub:'Classic \u2014 dark, red & gold',
+    ink:'#12151D', ink2:'#1B202B', ink3:'#242B38', line:'#384154', lineSoft:'#2E3648',
+    ivory:'#F2EDE0', paper:'#E2D7BA', mist:'#8B93A5', onAccent:'#12151D',
+    crimson:'#9C2B3A', crimsonBright:'#C23A4D', crimsonDim:'#7A2029', crimsonRgb:'156,43,58', crimsonText:'#C23A4D',
+    gold:'#C9A227', goldBright:'#E4BD3D', goldDim:'#A8801C', goldRgb:'201,162,39', goldText:'#E4BD3D',
+    headerFrom:'#2A0C10', headerTo:'#9C2B3A', swatches:['#9C2B3A','#C9A227'] },
+  { key:'moonlit-grove', name:'Moonlit Grove', sub:'Arcane \u2014 light, purple & green',
+    ink:'#F3EEF9', ink2:'#E8DFF2', ink3:'#DCCFE9', line:'#C2B0D6', lineSoft:'#D4C4E4',
+    ivory:'#1C1526', paper:'#3C2F52', mist:'#6F6480', onAccent:'#F3EEF9',
+    crimson:'#6D3FD1', crimsonBright:'#8257DE', crimsonDim:'#55279E', crimsonRgb:'109,63,209', crimsonText:'#55279E',
+    gold:'#1F7D5E', goldBright:'#279973', goldDim:'#166247', goldRgb:'31,125,94', goldText:'#166247',
+    headerFrom:'#241638', headerTo:'#6D3FD1', swatches:['#6D3FD1','#1F7D5E'] },
+  { key:'arcane-night', name:'Arcane Night', sub:'Arcane \u2014 dark, purple & green',
+    ink:'#14101F', ink2:'#1E1830', ink3:'#291F3F', line:'#423655', lineSoft:'#362c4a',
+    ivory:'#F1ECFB', paper:'#D3C7EA', mist:'#9089A8', onAccent:'#150E28',
+    crimson:'#8B5CF6', crimsonBright:'#A97FF5', crimsonDim:'#6D3FD1', crimsonRgb:'139,92,246', crimsonText:'#A97FF5',
+    gold:'#2F9E7A', goldBright:'#3DBD93', goldDim:'#1F7D5E', goldRgb:'47,158,122', goldText:'#3DBD93',
+    headerFrom:'#1B1330', headerTo:'#8B5CF6', swatches:['#8B5CF6','#2F9E7A'] },
+];
+
+function applyTheme(key){
+  const t = THEMES.find(x=>x.key===key) || THEMES[0];
+  const r = document.documentElement.style;
+  r.setProperty('--ink', t.ink); r.setProperty('--ink-2', t.ink2); r.setProperty('--ink-3', t.ink3);
+  r.setProperty('--line', t.line); r.setProperty('--line-soft', t.lineSoft);
+  r.setProperty('--ivory', t.ivory); r.setProperty('--paper', t.paper); r.setProperty('--paper-2', t.paper);
+  r.setProperty('--mist', t.mist); r.setProperty('--on-accent', t.onAccent);
+  r.setProperty('--crimson', t.crimson); r.setProperty('--crimson-bright', t.crimsonBright); r.setProperty('--crimson-dim', t.crimsonDim);
+  r.setProperty('--crimson-rgb', t.crimsonRgb); r.setProperty('--crimson-text', t.crimsonText);
+  r.setProperty('--gold', t.gold); r.setProperty('--gold-bright', t.goldBright); r.setProperty('--gold-dim', t.goldDim);
+  r.setProperty('--gold-rgb', t.goldRgb); r.setProperty('--gold-text', t.goldText);
+  /* "sage" is always an alias of the secondary hue \u2014 no theme has a third color */
+  r.setProperty('--sage', t.gold); r.setProperty('--sage-bright', t.goldBright); r.setProperty('--sage-dim', t.goldDim);
+  r.setProperty('--sage-rgb', t.goldRgb); r.setProperty('--sage-text', t.goldText);
+  r.setProperty('--header-from', t.headerFrom); r.setProperty('--header-to', t.headerTo);
+  activeThemeKey = key;
+  renderThemePicker();
+}
+
+/* ============================================================================
+   NAVIGATION — single persistent top bar, plain page toggling, no hidden
+   duplicate-chrome surface (that was the source of the earlier layout bug).
+   ============================================================================ */
+let activeThemeKey = 'parchment-day';
+
+function goTo(pageId){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active', b.dataset.nav===pageId));
+  window.scrollTo({top:0, behavior:'instant'});
+
+  if(pageId==='dashboard') renderDashboard();
+  if(pageId==='sheet') renderSheetPage();
+  if(pageId==='profile') renderThemePicker();
+}
+
+/* ============================================================================
+   SAMPLE CHARACTERS
+   ============================================================================ */
+let characters = [
+  { name:'Kaelith Duskwhisper', raceId:'half-elf', classId:'rogue', level:4, hp:28, hpMax:28,
+    scores:{STR:10,DEX:17,CON:13,INT:12,WIS:11,CHA:15}, skills:['Stealth','Perception','Sleight of Hand','Deception'],
+    ac:15, initiative:3, speed:30, subclass:'Thief',
+    bonusFeatures:[
+      {n:'Cunning Action', d:'Dash, Disengage, or Hide as a bonus action on every turn.', level:2},
+      {n:'Roguish Archetype feature', d:'Your chosen archetype grants its level 3 feature.', level:3},
+      {n:'Ability Score Improvement', d:'Increased your ability scores at level 4.', level:4},
+    ],
+    inventory:[{n:'Shortsword',q:'x2'},{n:'Thieves\u2019 Tools',q:'x1'},{n:'Shortbow',q:'x1'},{n:'Leather Armor',q:'x1'},{n:'Gold Pieces',q:'47'}] },
+  { name:'Borin Emberforge', raceId:'dwarf', classId:'cleric', level:3, hp:22, hpMax:30,
+    scores:{STR:14,DEX:8,CON:16,INT:10,WIS:16,CHA:11}, skills:['Religion','Medicine'],
+    ac:18, initiative:-1, speed:25, subclass:'War Domain',
+    bonusFeatures:[
+      {n:'Channel Divinity (1/rest)', d:'Channel divine energy to fuel magical effects, including Turn Undead.', level:2},
+      {n:'Domain feature', d:'Your chosen domain grants an additional spell and class feature.', level:3},
+    ],
+    inventory:[{n:'Warhammer',q:'x1'},{n:'Shield',q:'x1'},{n:'Holy Symbol',q:'x1'},{n:'Chain Mail',q:'x1'},{n:'Healer\u2019s Kit',q:'x1'}] },
+  { name:'Vexa Nightflame', raceId:'tiefling', classId:'wizard', level:2, hp:14, hpMax:14,
+    scores:{STR:8,DEX:14,CON:12,INT:17,WIS:12,CHA:13}, skills:['Arcana','Investigation'],
+    ac:12, initiative:2, speed:30, subclass:null,
+    bonusFeatures:[
+      {n:'2nd-level spells', d:'Your spellbook and prepared spells can now include 2nd-level spells.', level:2},
+    ],
+    inventory:[{n:'Quarterstaff',q:'x1'},{n:'Spellbook',q:'x1'},{n:'Component Pouch',q:'x1'},{n:'Dagger',q:'x2'}] },
+];
+let activeSheetIndex = 0;
+
+function raceOf(id){ return RACES.find(r=>r.id===id); }
+function classOf(id){ return CLASSES.find(c=>c.id===id); }
+function mod(score){ const m = Math.floor((score-10)/2); return (m>=0?'+':'')+m; }
+function initials(name){ return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
+function portraitGradient(seedIndex){
+  // Only ever the active theme's own two hues, combined a few different ways.
+  const pairs = [ ['var(--crimson-bright)','var(--crimson-dim)'], ['var(--gold-bright)','var(--gold-dim)'], ['var(--gold-bright)','var(--crimson-dim)'] ];
+  const p = pairs[seedIndex % pairs.length];
+  return `linear-gradient(160deg,${p[0]},${p[1]})`;
+}
+
+/* ============================================================================
+   DASHBOARD
+   ============================================================================ */
+function renderDashboard(){
+  const grid = document.getElementById('char-grid');
+  document.getElementById('slots-tag').textContent = characters.length+' of 5 slots used';
+  let html = '';
+  characters.forEach((c, i)=>{
+    const race = raceOf(c.raceId), klass = classOf(c.classId);
+    const pct = Math.round((c.hp/c.hpMax)*100);
+    const warn = pct <= 40;
+    html += `
+    <div class="card char-card" onclick="openSheet(${i})">
+      <div class="char-card-art" style="background:${portraitGradient(i)};">
+        <div class="char-portrait" style="background:rgba(0,0,0,.18);">${initials(c.name)}</div>
+        <div>
+          <div class="char-name">${c.name}</div>
+          <div class="char-meta">${race.name} ${klass.name}</div>
+        </div>
+      </div>
+      <div class="char-card-body">
+        <div class="char-card-top">
+          <span class="pill pill-gold">Level ${c.level}</span>
+          <span class="pill">AC ${c.ac}</span>
+        </div>
+        <div class="hp-row">
+          <div class="hp-row-top"><span>Hit points</span><span>${c.hp} / ${c.hpMax}</span></div>
+          <div class="hp-track"><div class="hp-fill ${warn?'warn':''}" style="width:${pct}%;"></div></div>
+        </div>
+        <div class="char-tags"><span class="pill">${klass.primary.split(' ')[0]}</span></div>
+      </div>
+    </div>`;
+  });
+
+  if(characters.length < 5){
+    html += `
+    <div class="card char-card empty" onclick="goTo('create')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>Create a new character</span>
+    </div>`;
+  }
+  grid.innerHTML = html;
+}
+function openSheet(i){ activeSheetIndex = i; goTo('sheet'); }
+
+/* ============================================================================
+   CHARACTER SHEET PAGE — illustrated parchment layout (unchanged look)
+   ============================================================================ */
+const FLOURISH_SVG = `<path d="M6 6 C 6 22, 12 30, 28 30 C 16 30, 8 36, 8 50" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M12 12 C16 16 20 16 24 12" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="24" cy="12" r="1.8" fill="currentColor"/>`;
+
+function renderSheetPage(idxStr){
+  if(idxStr!==undefined) activeSheetIndex = Number(idxStr);
+  const picker = document.getElementById('sheet-picker');
+  picker.innerHTML = characters.map((c,i)=>`<option value="${i}" ${i===activeSheetIndex?'selected':''}>${c.name}</option>`).join('');
+
+  const c = characters[activeSheetIndex];
+  if(!c){ document.getElementById('sheet-content').innerHTML = '<p>No characters yet — create one to see it here.</p>'; return; }
+  const race = raceOf(c.raceId), klass = classOf(c.classId);
+  const pct = Math.round((c.hp/c.hpMax)*100);
+  const warn = pct <= 40;
+  const profBonus = 2 + Math.floor((c.level-1)/4);
+
+  let abilitiesHtml = '';
+  ABILITIES.forEach(a=>{
+    abilitiesHtml += `<div class="ability-ring"><div class="abbr">${a.id}</div><div class="score">${c.scores[a.id]}</div><div class="mod">${mod(c.scores[a.id])}</div></div>`;
+  });
+
+  const ALL_SKILLS = ['Acrobatics','Animal Handling','Arcana','Athletics','Deception','History','Insight','Intimidation','Investigation','Medicine','Nature','Perception','Performance','Persuasion','Religion','Sleight of Hand','Stealth','Survival'];
+  let skillsHtml = '';
+  ALL_SKILLS.filter(s=>klass.skillOptions.includes(s) || c.skills.includes(s)).forEach(s=>{
+    const prof = c.skills.includes(s);
+    skillsHtml += `<div class="skill-line ${prof?'prof':''}"><span class="skill-dot"></span><span class="sname">${s}</span><span class="sval">${prof?'+'+profBonus:'\u2014'}</span></div>`;
+  });
+
+  let featuresHtml = klass.features.map(f=>`<div class="feature-item"><div class="fname">${f.n}</div><div class="fdesc">${f.d}</div></div>`).join('');
+  (c.bonusFeatures||[]).forEach(f=>{
+    featuresHtml += `<div class="feature-item"><div class="fname">${f.n} <span style="font-family:var(--font-mono);font-weight:400;font-size:11px;color:var(--mist);">Lv ${f.level}</span></div><div class="fdesc">${f.d}</div></div>`;
+  });
+  featuresHtml += race.traits.map(t=>`<div class="feature-item"><div class="fname">${t}</div><div class="fdesc">Racial trait from your ${race.name} heritage.</div></div>`).join('');
+
+  let invHtml = c.inventory.map(it=>`<div class="inv-item"><span class="iname">${it.n}</span><span class="iqty">${it.q}</span></div>`).join('');
+
+  document.getElementById('sheet-content').innerHTML = `
+    <div class="sheet-doc">
+      <div class="sheet-doc-frame">
+        <svg class="flourish tl" viewBox="0 0 64 64" fill="none">${FLOURISH_SVG}</svg>
+        <svg class="flourish tr" viewBox="0 0 64 64" fill="none">${FLOURISH_SVG}</svg>
+        <svg class="flourish bl" viewBox="0 0 64 64" fill="none">${FLOURISH_SVG}</svg>
+        <svg class="flourish br" viewBox="0 0 64 64" fill="none">${FLOURISH_SVG}</svg>
+
+        <div class="sheet-id-row">
+          <div class="sheet-portrait-seal">${initials(c.name)}</div>
+          <div class="sheet-id-text">
+            <span class="banner banner-gold banner-name">${c.name}</span>
+            <div class="sheet-id-meta">${race.name} ${klass.name}${c.subclass ? ' \u2014 '+c.subclass : ''} &nbsp;\u00b7&nbsp; Level ${c.level} &nbsp;\u00b7&nbsp; Hit die d${klass.hitDie}</div>
+            <div class="sheet-id-tags">
+              <span class="sd-pill crimson">Prof. bonus +${profBonus}</span>
+              <span class="sd-pill sage">Saves ${klass.saves.join('/')}</span>
+              <span class="sd-pill">Speed ${race.speed} ft</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="max-width:420px;margin:22px auto 0;position:relative;z-index:2;">
+          <div class="hp-parchment-label"><span>Hit points</span><span>${c.hp} / ${c.hpMax}</span></div>
+          <div class="hp-parchment-track"><div class="hp-parchment-fill ${warn?'warn':''}" style="width:${pct}%;"></div></div>
+        </div>
+
+        <div class="ring-row">${abilitiesHtml}</div>
+
+        <div class="vitals-row">
+          <div class="seal-ac"><div class="num">${c.ac}</div><div class="lbl">Armor</div></div>
+          <div class="scroll-tag"><div class="num">${c.initiative>=0?'+':''}${c.initiative}</div><div class="lbl">Initiative</div></div>
+          <div class="scroll-tag"><div class="num">${c.speed}</div><div class="lbl">Speed</div></div>
+          <div class="scroll-tag"><div class="num">${race.speed>=30?'M':'S'}</div><div class="lbl">Size</div></div>
+        </div>
+
+        <div class="sheet-lower-grid">
+          <div>
+            <div class="ledger sage">
+              <div class="ledger-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Skills</div>
+              ${skillsHtml}
+            </div>
+            <div class="ledger gold" style="margin-bottom:0;">
+              <div class="ledger-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a4 4 0 018 0v2"/></svg>Inventory</div>
+              ${invHtml}
+            </div>
+          </div>
+          <div>
+            <div class="ledger" style="margin-bottom:0;">
+              <div class="ledger-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6M12 3l3 3M12 3L9 6"/><circle cx="12" cy="16" r="5"/></svg>Features &amp; traits</div>
+              ${featuresHtml}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const levelBtn = document.getElementById('levelup-trigger');
+  if(c.level >= MAX_LEVEL){
+    levelBtn.textContent = 'Max level reached';
+    levelBtn.disabled = true;
+    levelBtn.className = 'btn btn-ghost btn-sm';
+  } else {
+    levelBtn.textContent = 'Level up this character';
+    levelBtn.disabled = false;
+    levelBtn.className = 'btn btn-primary btn-sm';
+  }
+}
+
+/* ============================================================================
+   LEVEL UP
+   ============================================================================ */
+let levelUp = { charIndex:null, fromLevel:0, toLevel:0, data:{}, subclassChoice:null, asi:{} };
+
+function openLevelUp(){
+  const c = characters[activeSheetIndex];
+  if(!c || c.level >= MAX_LEVEL) return;
+  levelUp = {
+    charIndex: activeSheetIndex,
+    fromLevel: c.level,
+    toLevel: c.level + 1,
+    data: (LEVEL_UP_DATA[c.classId] && LEVEL_UP_DATA[c.classId][c.level + 1]) || {},
+    subclassChoice: null,
+    asi: {STR:0,DEX:0,CON:0,INT:0,WIS:0,CHA:0},
+  };
+  goTo('levelup');
+  renderLevelUp();
+}
+
+function asiPointsUsed(){ return Object.values(levelUp.asi).reduce((a,b)=>a+b,0); }
+
+function canConfirmLevelUp(){
+  const data = levelUp.data;
+  if(data.subclassLabel && !levelUp.subclassChoice) return false;
+  if(data.asi && asiPointsUsed() !== 2) return false;
+  return true;
+}
+
+function renderLevelUp(){
+  const c = characters[levelUp.charIndex];
+  const race = raceOf(c.raceId), klass = classOf(c.classId);
+  const data = levelUp.data;
+  const hpGain = hitDieAverage(klass.hitDie) + Math.floor((c.scores.CON - 10) / 2);
+
+  document.getElementById('levelup-title').textContent = `Level up: ${c.name}`;
+  document.getElementById('levelup-sub').textContent = `Taking this ${klass.name} from level ${levelUp.fromLevel} to level ${levelUp.toLevel}.`;
+
+  let html = `
+  <div class="card" style="margin-bottom:16px;display:flex;align-items:center;gap:16px;">
+    <div class="char-portrait" style="background:${portraitGradient(levelUp.charIndex)};width:52px;height:52px;font-size:18px;">${initials(c.name)}</div>
+    <div style="flex:1;">
+      <div style="font-family:var(--font-display);font-size:16px;font-weight:600;">${race.name} ${klass.name}${c.subclass ? ' \u2014 ' + c.subclass : ''}</div>
+      <div style="font-size:12.5px;color:var(--mist);">Level ${levelUp.fromLevel} \u2192 Level ${levelUp.toLevel}</div>
+    </div>
+    <span class="pill pill-gold">+${hpGain} HP</span>
+  </div>`;
+
+  if((data.features || []).length){
+    html += `<div class="card" style="margin-bottom:16px;">
+      <div class="block-title">New at level ${levelUp.toLevel}</div>
+      ${data.features.map(f=>`<div class="feature-item"><div class="fname">${f.n}</div><div class="fdesc">${f.d}</div></div>`).join('')}
+    </div>`;
+  }
+
+  if(data.subclassLabel){
+    html += `<div class="card" style="margin-bottom:16px;">
+      <div class="block-title">Choose your ${data.subclassLabel}</div>
+      <div class="option-grid">
+        ${data.subclassOptions.map(name=>`
+          <div class="card option-card ${levelUp.subclassChoice===name?'selected':''}" onclick="selectSubclass('${name.replace(/'/g,"\\'")}')">
+            <div class="option-card-art"></div>
+            <div class="option-card-body"><div class="option-name">${name}</div></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }
+
+  if(data.asi){
+    html += `<div class="card" style="margin-bottom:16px;">
+      <div class="block-title">Ability Score Improvement</div>
+      <p style="font-size:12.5px;margin-bottom:14px;">Distribute 2 points \u2014 put both into one ability, or split 1 and 1.</p>
+      <div class="points-banner"><div><div class="lbl">Points remaining</div><b id="asi-remaining">2</b></div></div>
+      <div class="ability-list" id="asi-list"></div>
+    </div>`;
+  }
+
+  document.getElementById('levelup-content').innerHTML = html;
+  if(data.asi) renderAsiList();
+  updateLevelUpFoot();
+}
+
+function renderAsiList(){
+  const c = characters[levelUp.charIndex];
+  document.getElementById('asi-list').innerHTML = ABILITIES.map(a=>{
+    const base = c.scores[a.id];
+    const added = levelUp.asi[a.id];
+    const total = base + added;
+    const remaining = 2 - asiPointsUsed();
+    const atCap = added >= 2 || total >= 20;
+    return `
+    <div class="card ability-row">
+      <div class="ability-name">${a.name}<small>Currently ${base} (${mod(base)})</small></div>
+      <div class="stepper-ctrl">
+        <button onclick="changeAsi('${a.id}',-1)" ${added<=0?'disabled':''} aria-label="Decrease ${a.name}">\u2212</button>
+        <span class="val">+${added}</span>
+        <button onclick="changeAsi('${a.id}',1)" ${(remaining<=0 || atCap)?'disabled':''} aria-label="Increase ${a.name}">+</button>
+      </div>
+      <div class="ability-bonus">${added ? '+'+added : '\u2014'}</div>
+      <div class="ability-total"><span class="score">${total}</span><span class="mod">${mod(total)}</span></div>
+    </div>`;
+  }).join('');
+  document.getElementById('asi-remaining').textContent = 2 - asiPointsUsed();
+}
+
+function changeAsi(id, delta){
+  const c = characters[levelUp.charIndex];
+  const next = levelUp.asi[id] + delta;
+  if(next < 0 || next > 2) return;
+  if(delta > 0){
+    if(asiPointsUsed() >= 2) return;
+    if(c.scores[id] + next > 20) return;
+  }
+  levelUp.asi[id] = next;
+  renderAsiList();
+  updateLevelUpFoot();
+}
+
+function selectSubclass(name){
+  levelUp.subclassChoice = name;
+  renderLevelUp();
+}
+
+function updateLevelUpFoot(){
+  const hint = document.getElementById('levelup-hint');
+  const confirmBtn = document.getElementById('levelup-confirm');
+  const data = levelUp.data;
+  confirmBtn.disabled = !canConfirmLevelUp();
+  const remaining = 2 - asiPointsUsed();
+  if(data.subclassLabel && !levelUp.subclassChoice) hint.textContent = `Choose a ${data.subclassLabel} to continue.`;
+  else if(data.asi && remaining !== 0) hint.textContent = `Distribute ${remaining} more point${remaining===1?'':'s'}.`;
+  else hint.textContent = 'Ready to confirm.';
+}
+
+function confirmLevelUp(){
+  if(!canConfirmLevelUp()) return;
+  const c = characters[levelUp.charIndex];
+  const klass = classOf(c.classId);
+  const data = levelUp.data;
+
+  const hpGain = hitDieAverage(klass.hitDie) + Math.floor((c.scores.CON - 10) / 2);
+  c.level = levelUp.toLevel;
+  c.hpMax += hpGain;
+  c.hp += hpGain;
+
+  if(data.subclassLabel && levelUp.subclassChoice){
+    c.subclass = levelUp.subclassChoice;
+  }
+
+  if(data.asi){
+    ABILITIES.forEach(a=>{ c.scores[a.id] += levelUp.asi[a.id]; });
+    c.ac = 10 + Math.floor((c.scores.DEX - 10) / 2);
+    c.initiative = Math.floor((c.scores.DEX - 10) / 2);
+  }
+
+  c.bonusFeatures = c.bonusFeatures || [];
+  (data.features || []).forEach(f=>{
+    c.bonusFeatures.push({ n:f.n, d:f.d, level:levelUp.toLevel });
+  });
+  if(data.subclassLabel && levelUp.subclassChoice){
+    c.bonusFeatures.push({ n:`${data.subclassLabel}: ${levelUp.subclassChoice}`, d:`Chosen at level ${levelUp.toLevel}.`, level:levelUp.toLevel });
+  }
+
+  activeSheetIndex = levelUp.charIndex;
+  goTo('sheet');
+}
+
+/* ============================================================================
+   CREATE-CHARACTER WIZARD
+   ============================================================================ */
+const STEP_LABELS = ['Species','Class','Abilities','Skills','Review'];
+let wiz = { step:1, speciesId:null, classId:null, scores:{STR:8,DEX:8,CON:8,INT:8,WIS:8,CHA:8}, skills:[], name:'' };
+
+function resetWizard(){
+  wiz = { step:1, speciesId:null, classId:null, scores:{STR:8,DEX:8,CON:8,INT:8,WIS:8,CHA:8}, skills:[], name:'' };
+  document.getElementById('hero-name-input').value = '';
+  renderWizard();
+}
+
+function renderStepper(){
+  document.getElementById('stepper').innerHTML = STEP_LABELS.map((label,i)=>{
+    const n = i+1;
+    const state = n < wiz.step ? 'done' : (n === wiz.step ? 'current' : '');
+    return `<div class="step-rail-item ${state}"><div class="step-rail-num">${n < wiz.step ? '\u2713' : n}</div><span>${label}</span></div>`;
+  }).join('');
+}
+function showStep(n){ document.querySelectorAll('.wizard-step').forEach(s=>{ s.hidden = Number(s.dataset.step) !== n; }); }
+function pointsSpent(){ return ABILITIES.reduce((sum,a)=> sum + (POINT_COST[wiz.scores[a.id]] ?? 0), 0); }
+
+function canAdvance(){
+  if(wiz.step===1) return !!wiz.speciesId;
+  if(wiz.step===2) return !!wiz.classId;
+  if(wiz.step===3) return (POINT_POOL - pointsSpent()) === 0;
+  if(wiz.step===4){ const k = classOf(wiz.classId); return k && wiz.skills.length === k.skillCount; }
+  if(wiz.step===5) return wiz.name.trim().length > 0;
+  return true;
+}
+
+function updateFoot(){
+  const backBtn = document.getElementById('wiz-back');
+  const nextBtn = document.getElementById('wiz-next');
+  const hint = document.getElementById('wiz-hint');
+  backBtn.style.visibility = wiz.step===1 ? 'hidden' : 'visible';
+  nextBtn.textContent = wiz.step===5 ? 'Create character' : 'Continue';
+  nextBtn.disabled = !canAdvance();
+
+  if(wiz.step===3){
+    const remaining = POINT_POOL - pointsSpent();
+    hint.textContent = remaining===0 ? 'All points spent \u2014 ready to continue.' : `${remaining} point${remaining===1?'':'s'} left to spend.`;
+  } else if(wiz.step===4){
+    const k = classOf(wiz.classId);
+    const left = k.skillCount - wiz.skills.length;
+    hint.textContent = left>0 ? `Choose ${left} more skill${left===1?'':'s'}.` : 'All skills chosen.';
+  } else if(wiz.step===1){
+    hint.textContent = wiz.speciesId ? '' : 'Select a species to continue.';
+  } else if(wiz.step===2){
+    hint.textContent = wiz.classId ? '' : 'Select a class to continue.';
+  } else if(wiz.step===5){
+    hint.textContent = wiz.name.trim() ? '' : 'Give your hero a name to finish.';
+  } else { hint.textContent = ''; }
+}
+
+function wizNext(){ if(!canAdvance()) return; if(wiz.step === 5){ finishCharacter(); return; } wiz.step++; renderWizard(); }
+function wizBack(){ if(wiz.step===1) return; wiz.step--; renderWizard(); }
+
+function renderWizard(){
+  renderStepper();
+  showStep(wiz.step);
+  if(wiz.step===1) renderSpeciesGrid();
+  if(wiz.step===2) renderClassGrid();
+  if(wiz.step===3) renderAbilityStep();
+  if(wiz.step===4) renderSkillStep();
+  if(wiz.step===5) renderReviewStep();
+  updateFoot();
+}
+
+function renderSpeciesGrid(){
+  document.getElementById('species-grid').innerHTML = RACES.map(r=>{
+    const bonusStr = Object.entries(r.bonuses).map(([k,v])=>`+${v} ${k}`).join(', ');
+    return `
+    <div class="card option-card ${wiz.speciesId===r.id?'selected':''}" onclick="selectSpecies('${r.id}')">
+      <div class="option-card-art"></div>
+      <div class="option-card-body">
+        <div class="option-top">
+          <div class="sigil">${r.sigil}</div>
+          <div><div class="option-name">${r.name}</div><div class="option-sub">Speed ${r.speed} ft</div></div>
+        </div>
+        <div class="option-desc">${r.blurb}</div>
+        <div class="option-tags"><span class="pill pill-sage">${bonusStr}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function selectSpecies(id){ wiz.speciesId = id; renderSpeciesGrid(); updateFoot(); }
+
+function renderClassGrid(){
+  document.getElementById('class-grid').innerHTML = CLASSES.map(k=>{
+    return `
+    <div class="card option-card ${wiz.classId===k.id?'selected':''}" onclick="selectClass('${k.id}')">
+      <div class="option-card-art"></div>
+      <div class="option-card-body">
+        <div class="option-top">
+          <div class="sigil">${k.sigil}</div>
+          <div><div class="option-name">${k.name}</div><div class="option-sub">d${k.hitDie} hit die</div></div>
+        </div>
+        <div class="option-desc">${k.blurb}</div>
+        <div class="option-tags"><span class="pill pill-gold">${k.primary}</span><span class="pill">Saves ${k.saves.join('/')}</span></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function selectClass(id){ wiz.classId = id; wiz.skills = []; renderClassGrid(); updateFoot(); }
+
+function renderAbilityStep(){
+  const race = raceOf(wiz.speciesId);
+  document.getElementById('species-bonus-tag').textContent = race
+    ? Object.entries(race.bonuses).map(([k,v])=>`+${v} ${k}`).join(', ')
+    : 'Choose a species first';
+
+  document.getElementById('ability-list').innerHTML = ABILITIES.map(a=>{
+    const base = wiz.scores[a.id];
+    const bonus = race ? (race.bonuses[a.id]||0) : 0;
+    const total = base + bonus;
+    return `
+    <div class="card ability-row">
+      <div class="ability-name">${a.name}<small>${a.hint}</small></div>
+      <div class="stepper-ctrl">
+        <button onclick="changeScore('${a.id}',-1)" ${base<=8?'disabled':''} aria-label="Decrease ${a.name}">\u2212</button>
+        <span class="val">${base}</span>
+        <button onclick="changeScore('${a.id}',1)" ${(base>=15 || (POINT_POOL-pointsSpent()) < ((POINT_COST[base+1]??99)-(POINT_COST[base]??0)))?'disabled':''} aria-label="Increase ${a.name}">+</button>
+      </div>
+      <div class="ability-bonus">${bonus? '+'+bonus+' species':'\u2014'}</div>
+      <div class="ability-total"><span class="score">${total}</span><span class="mod">${mod(total)}</span></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('points-remaining').textContent = POINT_POOL - pointsSpent();
+}
+function changeScore(id, delta){
+  const cur = wiz.scores[id];
+  const next = cur + delta;
+  if(next < 8 || next > 15) return;
+  if(delta > 0){
+    const cost = (POINT_COST[next]??99) - (POINT_COST[cur]??0);
+    if(cost > (POINT_POOL - pointsSpent())) return;
+  }
+  wiz.scores[id] = next;
+  renderAbilityStep();
+  updateFoot();
+}
+
+function renderSkillStep(){
+  const k = classOf(wiz.classId);
+  if(!k) return;
+  document.getElementById('skill-instructions').textContent = `Choose ${k.skillCount} skills from the ${k.name} list.`;
+  document.getElementById('skill-grid').innerHTML = k.skillOptions.map(s=>{
+    const checked = wiz.skills.includes(s);
+    const disabled = !checked && wiz.skills.length >= k.skillCount;
+    return `
+    <div class="skill-check ${checked?'checked':''} ${disabled?'disabled':''}" onclick="${disabled?'':`toggleSkill('${s}')`}">
+      <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+      <span class="name">${s}</span>
+    </div>`;
+  }).join('');
+}
+function toggleSkill(s){
+  const k = classOf(wiz.classId);
+  const i = wiz.skills.indexOf(s);
+  if(i>-1) wiz.skills.splice(i,1);
+  else if(wiz.skills.length < k.skillCount) wiz.skills.push(s);
+  renderSkillStep();
+  updateFoot();
+}
+
+function renderReviewStep(){
+  const race = raceOf(wiz.speciesId), k = classOf(wiz.classId);
+  document.getElementById('review-portrait').style.background = portraitGradient(characters.length);
+  document.getElementById('review-portrait').textContent = wiz.name ? initials(wiz.name) : '?';
+  document.getElementById('review-name').textContent = wiz.name || 'Unnamed Hero';
+  document.getElementById('review-meta').textContent = `${race.name} ${k.name} \u00b7 Level 1`;
+
+  document.getElementById('review-abilities').innerHTML = ABILITIES.map(a=>{
+    const total = wiz.scores[a.id] + (race.bonuses[a.id]||0);
+    return `<div class="review-row"><span>${a.name}</span><span>${total} (${mod(total)})</span></div>`;
+  }).join('');
+
+  const hpMax = k.hitDie + Math.floor((wiz.scores.CON + (race.bonuses.CON||0) - 10)/2);
+  const ac = 10 + Math.floor((wiz.scores.DEX + (race.bonuses.DEX||0) - 10)/2);
+  document.getElementById('review-summary').innerHTML = `
+    <div class="review-row"><span>Species</span><span>${race.name}</span></div>
+    <div class="review-row"><span>Class</span><span>${k.name}</span></div>
+    <div class="review-row"><span>Hit points</span><span>${hpMax}</span></div>
+    <div class="review-row"><span>Armor class</span><span>${ac}</span></div>
+    <div class="review-row"><span>Speed</span><span>${race.speed} ft</span></div>
+    <div class="review-row"><span>Skills</span><span>${wiz.skills.join(', ')}</span></div>
+  `;
+}
+function onNameInput(v){ wiz.name = v; updateFoot(); }
+
+function finishCharacter(){
+  const race = raceOf(wiz.speciesId), k = classOf(wiz.classId);
+  const conTotal = wiz.scores.CON + (race.bonuses.CON||0);
+  const dexTotal = wiz.scores.DEX + (race.bonuses.DEX||0);
+  const hpMax = k.hitDie + Math.floor((conTotal-10)/2);
+  const ac = 10 + Math.floor((dexTotal-10)/2);
+  const finalScores = {};
+  ABILITIES.forEach(a=>{ finalScores[a.id] = wiz.scores[a.id] + (race.bonuses[a.id]||0); });
+
+  characters.push({
+    name: wiz.name.trim(), raceId: race.id, classId: k.id, level: 1,
+    hp: hpMax, hpMax: hpMax, scores: finalScores, skills: [...wiz.skills],
+    ac: ac, initiative: Math.floor((dexTotal-10)/2), speed: race.speed,
+    subclass: null, bonusFeatures: [],
+    inventory: [{n:'Adventurer\u2019s Pack', q:'x1'},{n:'Gold Pieces', q:'25'}],
+  });
+
+  activeSheetIndex = characters.length - 1;
+  resetWizard();
+  goTo('sheet');
+}
+
+/* ============================================================================
+   PROFILE — THEME PICKER
+   ============================================================================ */
+function renderThemePicker(){
+  const el = document.getElementById('theme-picker');
+  if(!el) return;
+  el.innerHTML = THEMES.map(t=>`
+    <div class="swatch-opt ${activeThemeKey===t.key?'active':''}" onclick="applyTheme('${t.key}')">
+      <div class="swatch-dots">${t.swatches.map(sw=>`<i style="background:${sw}"></i>`).join('')}</div>
+      <div><div class="sname">${t.name}</div><div class="ssub">${t.sub}</div></div>
+    </div>
+  `).join('');
+}
+
+/* ============================================================================
+   INIT
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', ()=>{
+  applyTheme('parchment-day');
+  renderWizard();
+  renderDashboard();
+  goTo('landing');
+});
+</script>
+</body>
+</html>

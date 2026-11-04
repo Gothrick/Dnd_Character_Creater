@@ -1,0 +1,13 @@
+{
+  "source": {
+    "include": ["src"],
+    "includePattern": "\\.(js|jsx)$",
+    "excludePattern": "(\\.test\\.jsx?$|setupTests\\.js$)"
+  },
+  "plugins": ["plugins/markdown", "./jsdoc-ts-types.cjs", "./jsdoc-default-exports.cjs"],
+  "opts": {
+    "destination": "../docs/generated/jsdoc",
+    "recurse": true,
+    "readme": "README.md"
+  }
+}

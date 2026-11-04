@@ -1,0 +1,38 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('languages', function (Blueprint $table) {
+            $table->id();
+            $table->string('name')->unique();
+            $table->timestamps();
+        });
+
+        // Languages a race always speaks (e.g. Dwarf -> Common + Dwarvish).
+        // Player-chosen extra languages are stored per-character instead,
+        // in character_language.
+        Schema::create('race_language', function (Blueprint $table) {
+            $table->foreignId('race_id')->constrained('races')->cascadeOnDelete();
+            $table->foreignId('language_id')->constrained('languages')->cascadeOnDelete();
+            $table->primary(['race_id', 'language_id']);
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('race_language');
+        Schema::dropIfExists('languages');
+    }
+};
