@@ -1,169 +1,234 @@
 /* ---------- landing page ---------- */
-/* The hero band cancels .main-inner's own 40px top padding with a negative
-   margin so its red background sits flush against the navbar's bottom
-   edge, instead of leaving a strip of beige page background between them.
-   It also bleeds to the viewport edges (margin-inline trick) — a full
-   width band, not a floating card — and stops right after the hook text,
-   with no entrance animation (a transform-animated ancestor here made the
-   full-bleed edge paint with a visible seam for the first frame or two). */
+/* The hero is the one loud moment in the app: a full-height black field,
+   the engraved emblem, and the wordmark cut in brushed metal. Everything
+   after it stays quiet. It cancels .main-inner's top padding and bleeds to
+   the viewport edges (margin-inline trick). No transform on any ancestor:
+   a transformed ancestor makes the full-bleed edge paint with a seam. */
 .hero-banner {
-  @apply relative text-center;
-  padding: 56px 32px 44px;
-  margin-top: -40px;
-  margin-bottom: 56px;
+  @apply relative flex items-center justify-center text-center overflow-hidden;
+  min-height: calc(100svh - 66px);
+  padding: 72px 24px 88px;
+  margin-top: -56px;
+  margin-bottom: 72px;
   margin-inline: calc(50% - 50vw);
   background:
-    radial-gradient(480px 320px at 22% 15%, rgba(255, 255, 255, 0.1), transparent 70%),
-    linear-gradient(160deg, var(--header-to), var(--header-from));
+    radial-gradient(60% 50% at 50% 38%, rgba(var(--gold-rgb), 0.09), transparent 70%),
+    linear-gradient(180deg, var(--header-to), var(--ink) 85%);
+}
+/* Slow-drifting smoke: two soft blurred blobs, one pass every ~40s. */
+.hero-banner::before,
+.hero-banner::after {
+  content: '';
+  @apply absolute pointer-events-none rounded-full;
+  filter: blur(60px);
+  opacity: 0.5;
+}
+.hero-banner::before {
+  width: 60vw;
+  height: 30vw;
+  left: -10vw;
+  bottom: 4%;
+  background: radial-gradient(closest-side, rgba(var(--gold-rgb), 0.12), transparent);
+  animation: smoke-drift 42s ease-in-out infinite alternate;
+}
+.hero-banner::after {
+  width: 50vw;
+  height: 26vw;
+  right: -12vw;
+  top: 10%;
+  background: radial-gradient(closest-side, rgba(var(--gold-rgb), 0.09), transparent);
+  animation: smoke-drift 36s ease-in-out infinite alternate-reverse;
+}
+@keyframes smoke-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(12vw);
+  }
 }
 .hero-inner {
-  @apply relative max-w-[720px] mx-auto;
+  @apply relative z-[1] flex flex-col items-center max-w-[860px] mx-auto;
 }
-.hero-banner .eyebrow {
-  @apply inline-block mb-4;
-  color: var(--gold-bright);
+.hero-emblem {
+  @apply mb-7;
+  filter: drop-shadow(0 0 18px rgba(var(--gold-rgb), 0.25));
+  animation: hero-rise 1.4s ease-out both;
+}
+.hero-eyebrow {
+  @apply mb-6;
+  animation: hero-rise 1.4s 0.15s ease-out both;
 }
 .hero-banner h1 {
-  @apply font-wordmark tracking-[0.01em];
-  font-size: clamp(36px, 6vw, 60px);
-  line-height: 1.06;
-  color: #fbf1e0;
+  @apply flex flex-col items-center gap-5 font-normal normal-case tracking-normal;
+  animation: hero-rise 1.4s 0.3s ease-out both;
 }
-.hero-banner h1 em {
-  @apply not-italic bg-clip-text text-transparent;
-  background-image: linear-gradient(120deg, var(--gold-bright), #fbf1e0);
+.hero-wordmark {
+  @apply block font-display font-semibold uppercase bg-clip-text text-transparent;
+  font-size: clamp(42px, 8.4vw, 104px);
+  letter-spacing: 0.12em;
+  line-height: 1;
+  /* Optical centring: tracking adds trailing space after the last letter. */
+  margin-right: -0.12em;
+  background-image: linear-gradient(180deg, var(--gold-bright) 20%, var(--gold) 55%, var(--gold-dim) 100%);
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6));
+}
+.hero-kicker {
+  @apply block font-body italic text-paper;
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.35;
+}
+.hero-rule {
+  @apply mt-8 mb-7;
 }
 .hero-sub {
-  @apply mx-auto mt-5 max-w-[500px] text-[15.5px];
-  color: #d9c9ae;
+  @apply mx-auto max-w-[540px] text-[18px] text-mist;
+  animation: hero-rise 1.4s 0.45s ease-out both;
 }
 .hero-cta {
-  @apply flex gap-3 justify-center mt-[30px] flex-wrap;
+  @apply flex gap-4 justify-center mt-10 flex-wrap;
+  animation: hero-rise 1.4s 0.6s ease-out both;
 }
-.hero-cta .btn {
-  @apply text-sm;
-  padding: 12px 24px;
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
-.hero-cta .btn-ghost {
-  color: #f1e6cc;
-  border-color: rgba(255, 255, 255, 0.3);
-}
-.hero-cta .btn-ghost:hover {
-  @apply border-white;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.class-strip {
-  @apply flex justify-center gap-2.5 mt-11 flex-wrap relative;
-}
-.class-chip {
-  @apply inline-flex items-center rounded-full text-xs font-medium;
-  padding: 8px 15px;
-  color: #d9c9ae;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-.class-chip:hover {
-  @apply -translate-y-0.5 text-white border-white;
-  background: rgba(255, 255, 255, 0.08);
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner::before,
+  .hero-banner::after,
+  .hero-emblem,
+  .hero-eyebrow,
+  .hero-banner h1,
+  .hero-sub,
+  .hero-cta {
+    animation: none;
+  }
 }
 
 .section {
   @apply max-w-[1080px] mx-auto;
-  padding: 0 0 64px;
+  padding: 0 0 88px;
 }
 .section-head {
-  @apply max-w-[560px] mb-8;
+  @apply max-w-[640px] mx-auto mb-12 text-center;
 }
 .section-head .eyebrow {
-  @apply mb-3 block;
+  @apply mb-4 block;
 }
 .section-head h2 {
-  @apply text-[26px] mb-3;
+  @apply font-normal mb-4;
+  font-size: clamp(24px, 3vw, 32px);
+  letter-spacing: 0.1em;
 }
 .section-head p {
-  @apply text-[14.5px];
+  @apply text-[18px];
 }
 
+/* Four virtues in a row, separated by engraved vertical rules rather than
+   boxed into cards. */
 .feature-grid {
-  @apply grid gap-3.5;
+  @apply grid;
   grid-template-columns: repeat(4, 1fr);
 }
-.feature-card {
-  @apply transition-transform duration-200;
-  padding: 20px;
+.feature-grid .feature-card {
+  @apply flex flex-col items-center text-center bg-transparent border-0 rounded-none;
+  padding: 8px 26px;
+  box-shadow: none;
+  background-image: none;
 }
-.feature-card:hover {
-  @apply -translate-y-[3px] border-gold-dim;
+.feature-grid .feature-card + .feature-card {
+  border-left: 1px solid;
+  border-image: linear-gradient(180deg, transparent, rgba(var(--gold-rgb), 0.45), transparent) 1;
 }
-.feature-card .ico {
-  @apply flex items-center justify-center rounded-[9px] mb-3.5 text-base transition-transform duration-200;
-  width: 36px;
-  height: 36px;
-}
-.feature-card:hover .ico {
-  @apply scale-110 -rotate-[4deg];
+.feature-mark {
+  @apply block mb-5;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px rgba(var(--gold-rgb), 0.35);
 }
 .feature-card h3 {
-  @apply text-[15px] mb-[7px];
+  @apply text-[14px] font-semibold mb-3;
+  letter-spacing: 0.12em;
 }
 .feature-card p {
-  @apply text-[12.5px];
-}
-.ico-crimson {
-  @apply text-crimson-text;
-  background: rgba(var(--crimson-rgb), 0.12);
-}
-.ico-gold {
-  @apply text-gold-text;
-  background: rgba(var(--gold-rgb), 0.14);
-}
-.ico-sage {
-  @apply text-sage-text;
-  background: rgba(var(--sage-rgb), 0.14);
+  @apply text-[16px];
 }
 
 .preview-split {
-  @apply grid gap-11 items-center;
+  @apply grid gap-14 items-center;
   grid-template-columns: 1fr 1.1fr;
 }
+.preview-split .copy .eyebrow {
+  @apply block mb-4;
+}
 .preview-split .copy h2 {
-  @apply text-2xl mb-3.5;
+  @apply font-normal mb-4;
+  font-size: clamp(22px, 2.6vw, 28px);
+  letter-spacing: 0.1em;
 }
 .preview-split .copy p {
-  @apply text-sm mb-3;
+  @apply text-[17px] mb-3;
 }
 .preview-split .copy ul {
-  @apply list-none p-0 mt-5 flex flex-col gap-[11px];
+  @apply list-none p-0 mt-6 flex flex-col gap-3;
 }
 .preview-split .copy li {
-  @apply text-[13px] text-paper;
+  @apply relative text-[16.5px] text-paper;
+  padding-left: 22px;
 }
 .preview-split .copy li::before {
-  content: '✓ ';
-  color: var(--sage-text);
-  font-weight: 700;
+  content: '';
+  @apply absolute;
+  left: 2px;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold);
 }
 
 .land-footer {
-  @apply flex items-center justify-between flex-wrap gap-3 max-w-[1080px] mx-auto border-t border-line-soft;
-  padding: 26px 0 10px;
+  @apply flex flex-col items-center text-center gap-3 max-w-[1080px] mx-auto;
+  padding: 36px 0 8px;
+}
+.land-footer::before {
+  content: '';
+  @apply block w-full mb-3;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--gold-rgb), 0.4), transparent);
 }
 .land-footer span {
-  @apply text-xs text-mist;
+  @apply text-[15px] text-mist;
 }
 
 @media (max-width: 900px) {
   .feature-grid {
     grid-template-columns: repeat(2, 1fr);
+    row-gap: 40px;
+  }
+  .feature-grid .feature-card:nth-child(3) {
+    border-left: 0;
   }
   .preview-split {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 560px) {
+  .hero-banner {
+    margin-top: -36px;
+    padding: 56px 16px 72px;
+    min-height: calc(100svh - 60px);
+  }
   .feature-grid {
     grid-template-columns: 1fr;
+  }
+  .feature-grid .feature-card + .feature-card {
+    border-left: 0;
   }
 }

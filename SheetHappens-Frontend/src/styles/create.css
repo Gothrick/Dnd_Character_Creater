@@ -15,21 +15,21 @@
   @apply text-base mb-1;
 }
 .wizard-step-hint {
-  @apply text-[13px] mb-4.5;
+  @apply text-[15.5px] mb-4.5;
 }
 .wizard-foot {
   @apply flex justify-between items-center;
   margin-top: 28px;
 }
 .wizard-hint {
-  @apply text-[12.5px] text-mist;
+  @apply text-[15px] text-mist;
 }
 .wizard-substep {
   @apply mt-6 pt-5;
   border-top: 1px dashed var(--line-soft);
 }
 .wizard-substep-title {
-  @apply text-[15px] mb-1;
+  @apply text-[17.5px] mb-1;
 }
 .wizard-name-field {
   @apply mt-4.5;
@@ -47,7 +47,7 @@
   top: 78px;
 }
 .step-rail-item {
-  @apply flex items-center gap-2.75 rounded-md text-[13.5px] font-semibold text-mist;
+  @apply flex items-center gap-2.75 rounded-md text-[16px] font-semibold text-mist;
   padding: 10px 12px;
   border-left: 3px solid transparent;
 }
@@ -67,24 +67,28 @@
 }
 .step-rail-item.current {
   @apply text-ivory;
-  border-left-color: var(--crimson);
-  background: rgba(var(--crimson-rgb), 0.07);
+  border-left-color: var(--gold);
+  background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.12), transparent);
 }
 .step-rail-item.current .step-rail-num {
-  @apply text-crimson-text;
-  border-color: var(--crimson);
-  background: rgba(var(--crimson-rgb), 0.15);
+  @apply text-on-accent;
+  border-color: var(--gold-bright);
+  background: var(--metal);
 }
 @media (max-width: 800px) {
   .step-rail {
     @apply flex-row overflow-x-auto static gap-1.5 pb-1;
   }
   .step-rail-item {
-    @apply shrink-0 border-b-[3px];
+    @apply shrink-0 rounded-none;
     border-left: none;
+    border-bottom: 1px solid var(--line-soft);
   }
   .step-rail-item.current {
-    border-bottom-color: var(--crimson);
+    background: linear-gradient(0deg, rgba(var(--gold-rgb), 0.12), transparent);
+  }
+  .step-rail-item.current {
+    border-bottom-color: var(--gold);
   }
 }
 
@@ -108,8 +112,9 @@
   box-shadow: 0 1px 2px rgba(20, 10, 0, 0.05), 0 14px 26px -18px rgba(20, 10, 0, 0.4);
 }
 .option-card.selected {
-  border-color: var(--crimson);
-  box-shadow: 0 0 0 1px var(--crimson);
+  border-color: var(--gold-bright);
+  background-image: linear-gradient(180deg, rgba(var(--gold-rgb), 0.1), transparent 60%);
+  box-shadow: 0 0 0 1px var(--gold-bright), 0 0 24px -8px rgba(var(--gold-rgb), 0.5);
 }
 .option-card-body {
   @apply flex flex-1 flex-col;
@@ -128,10 +133,10 @@
   @apply font-display text-[14.5px] font-semibold;
 }
 .option-sub {
-  @apply text-[11px] text-mist;
+  @apply text-[13px] text-mist;
 }
 .option-desc {
-  @apply text-[12.5px] text-paper mb-2.75;
+  @apply text-[15px] text-paper mb-2.75;
 }
 .option-tags {
   @apply mt-auto flex gap-1.5 flex-wrap;
@@ -152,7 +157,7 @@
   @apply flex gap-1.5 flex-wrap mb-4.5;
 }
 .method-switcher-tab {
-  @apply rounded-full border border-line bg-transparent text-[13px] font-semibold text-mist;
+  @apply rounded-full border border-line bg-transparent text-[15.5px] font-semibold text-mist;
   padding: 8px 16px;
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
@@ -161,8 +166,8 @@
 }
 .method-switcher-tab.active {
   @apply text-on-accent;
-  border-color: var(--crimson);
-  background: linear-gradient(180deg, var(--crimson-bright), var(--crimson));
+  border-color: var(--gold-dim);
+  background: var(--metal);
 }
 
 /* ---------- point buy / manual / pool assignment ---------- */
@@ -175,7 +180,7 @@
   @apply font-mono text-[22px] text-gold-text;
 }
 .points-banner .lbl {
-  @apply text-xs text-mist;
+  @apply text-[14.5px] text-mist;
 }
 .ability-list {
   @apply flex flex-col gap-2.5;
@@ -189,7 +194,7 @@
   @apply font-display text-[14.5px] font-semibold;
 }
 .ability-name small {
-  @apply block font-body text-[11.5px] text-mist font-normal;
+  @apply block font-body text-[14px] text-mist font-normal;
   margin-top: 2px;
 }
 .stepper-ctrl {
@@ -201,7 +206,7 @@
   height: 29px;
 }
 .stepper-ctrl button:hover:not(:disabled) {
-  @apply border-crimson text-crimson-text;
+  @apply border-gold text-ivory;
 }
 .stepper-ctrl button:disabled {
   @apply opacity-30 cursor-not-allowed;
@@ -278,7 +283,7 @@
   @apply block;
 }
 .skill-check .name {
-  @apply text-[13.5px] font-medium;
+  @apply text-[16px] font-medium;
 }
 .skill-check.disabled {
   @apply opacity-40 cursor-not-allowed;
@@ -299,7 +304,7 @@
   @apply flex flex-col gap-4;
 }
 .weapon-category-label {
-  @apply font-mono text-[10px] uppercase tracking-[0.08em] text-crimson-text;
+  @apply font-mono text-[10.5px] uppercase tracking-[0.14em] text-gold-text;
   margin: 0 0 8px;
 }
 .weapon-row {
@@ -343,16 +348,16 @@
   @apply flex flex-col;
 }
 .weapon-name {
-  @apply text-[13.5px] font-medium;
+  @apply text-[16px] font-medium;
 }
 .weapon-meta {
-  @apply text-[11.5px] text-mist;
+  @apply text-[14px] text-mist;
 }
 .weapon-row-controls {
   @apply flex items-center gap-4 shrink-0;
 }
 .weapon-equip-toggle {
-  @apply flex items-center gap-1.5 text-[12.5px] text-mist;
+  @apply flex items-center gap-1.5 text-[15px] text-mist;
 }
 @media (max-width: 600px) {
   .weapon-row {
@@ -377,14 +382,14 @@
   @apply font-display text-lg font-semibold;
 }
 .review-meta {
-  @apply text-[13px] text-mist;
+  @apply text-[15.5px] text-mist;
 }
 .review-grid {
   @apply grid gap-4.5;
   grid-template-columns: 1.1fr 1fr;
 }
 .review-row {
-  @apply flex justify-between text-[13px];
+  @apply flex justify-between text-[15.5px];
   padding: 9px 0;
   border-bottom: 1px solid var(--line-soft);
 }

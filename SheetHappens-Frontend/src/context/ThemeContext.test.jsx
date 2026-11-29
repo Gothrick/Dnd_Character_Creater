@@ -23,7 +23,7 @@ function Consumer() {
       <span data-testid="theme">{theme}</span>
       <span data-testid="saving">{String(isSaving)}</span>
       <span data-testid="error">{error ? 'error' : 'none'}</span>
-      <button onClick={() => setTheme('ink-crimson')}>pick ink-crimson</button>
+      <button onClick={() => setTheme('parchment-day')}>pick parchment-day</button>
       <button onClick={() => setTheme('moonlit-grove')}>pick moonlit-grove</button>
       <button onClick={() => logout()}>logout</button>
     </div>
@@ -58,21 +58,21 @@ describe('ThemeProvider', () => {
     document.documentElement.removeAttribute('style');
   });
 
-  it('applies the parchment-day default for a guest', async () => {
-    renderWithProviders();
-
-    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
-    await expectCrimson('#a8342a');
-  });
-
-  it("applies the signed-in user's saved palette on session restore", async () => {
-    setStoredToken('existing-token');
-    authApi.fetchCurrentUser.mockResolvedValue({ user: { id: 1, name: 'Rin', preferences: { theme: 'ink-crimson' } } });
-
+  it('applies the default (ink-crimson) palette for a guest', async () => {
     renderWithProviders();
 
     await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson'));
     await expectCrimson('#9c2b3a');
+  });
+
+  it("applies the signed-in user's saved palette on session restore", async () => {
+    setStoredToken('existing-token');
+    authApi.fetchCurrentUser.mockResolvedValue({ user: { id: 1, name: 'Rin', preferences: { theme: 'parchment-day' } } });
+
+    renderWithProviders();
+
+    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
+    await expectCrimson('#a8342a');
   });
 
   it('falls back to the default when the account has no saved preference yet', async () => {
@@ -81,7 +81,7 @@ describe('ThemeProvider', () => {
 
     renderWithProviders();
 
-    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
+    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson'));
   });
 
   it('picking a palette applies it immediately and persists it to the backend', async () => {
@@ -90,7 +90,7 @@ describe('ThemeProvider', () => {
     usersApi.updateUserPreferences.mockResolvedValue({ preferences: { theme: 'moonlit-grove', language: null } });
     const user = userEvent.setup();
     renderWithProviders();
-    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
+    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson'));
 
     await user.click(screen.getByText('pick moonlit-grove'));
 
@@ -106,16 +106,16 @@ describe('ThemeProvider', () => {
     usersApi.updateUserPreferences.mockRejectedValue(new Error('network down'));
     const user = userEvent.setup();
     renderWithProviders();
-    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
+    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson'));
 
-    await user.click(screen.getByText('pick ink-crimson'));
+    await user.click(screen.getByText('pick parchment-day'));
 
     await waitFor(() => expect(screen.getByTestId('error')).toHaveTextContent('error'));
-    expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day');
-    await expectCrimson('#a8342a');
+    expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson');
+    await expectCrimson('#9c2b3a');
   });
 
-  it('resets to the parchment-day default when the user logs out', async () => {
+  it('resets to the default (ink-crimson) palette when the user logs out', async () => {
     setStoredToken('existing-token');
     authApi.fetchCurrentUser.mockResolvedValue({ user: { id: 1, name: 'Rin', preferences: { theme: 'arcane-night' } } });
     authApi.logout.mockResolvedValue(null);
@@ -125,8 +125,8 @@ describe('ThemeProvider', () => {
 
     await user.click(screen.getByText('logout'));
 
-    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('parchment-day'));
-    await expectCrimson('#a8342a');
+    await waitFor(() => expect(screen.getByTestId('theme')).toHaveTextContent('ink-crimson'));
+    await expectCrimson('#9c2b3a');
   });
 
   it('useTheme() throws when used outside a <ThemeProvider>', () => {

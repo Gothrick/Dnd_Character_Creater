@@ -19,19 +19,19 @@
   @apply flex items-center justify-center shrink-0 rounded-md font-display font-bold text-[22px] text-on-accent;
   width: 60px;
   height: 60px;
-  background: linear-gradient(160deg, var(--sage-bright), var(--crimson-dim));
+  background: var(--metal);
 }
 .profile-name {
   @apply font-display text-[17px] font-semibold;
 }
 .profile-sub {
-  @apply text-[12.5px] text-mist;
+  @apply text-[15px] text-mist;
 }
 .settings-status {
-  @apply block mt-3 text-[12.5px] text-sage-text;
+  @apply block mt-3 text-[15px] text-sage-text;
 }
 .card-note {
-  @apply text-[12.5px] mb-3.5;
+  @apply text-[15px] mb-3.5;
 }
 .block-title-row {
   @apply flex items-center justify-between gap-3;
@@ -49,8 +49,9 @@
   padding: 12px;
 }
 .swatch-opt.active {
-  @apply border-crimson;
-  background: rgba(var(--crimson-rgb), 0.08);
+  @apply border-gold-bright;
+  background: linear-gradient(180deg, rgba(var(--gold-rgb), 0.12), transparent);
+  box-shadow: 0 0 0 1px var(--gold-bright);
 }
 .swatch-opt:disabled {
   @apply cursor-not-allowed opacity-50;
@@ -64,10 +65,10 @@
   height: 16px;
 }
 .swatch-name {
-  @apply block text-[12.5px] font-semibold text-ivory;
+  @apply block text-[15px] font-semibold text-ivory;
 }
 .swatch-sub {
-  @apply block text-[11px] text-mist;
+  @apply block text-[13px] text-mist;
 }
 
 .slot-bar-row {
@@ -85,7 +86,7 @@
   @apply bg-sage;
 }
 .slot-count {
-  @apply font-mono text-xs text-mist;
+  @apply font-mono text-[12px] text-mist;
 }
 
 .danger-zone {

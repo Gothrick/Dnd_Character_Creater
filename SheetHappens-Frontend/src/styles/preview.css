@@ -35,7 +35,7 @@
   transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .preview-arrow:hover {
-  @apply scale-105 border-crimson text-crimson-text;
+  @apply border-gold text-ivory;
 }
 
 /* Each card reads its slot's position/scale/tilt from CSS custom
@@ -114,16 +114,16 @@
   @apply font-display text-base font-bold mb-0.5;
 }
 .preview-card-meta {
-  @apply text-xs text-mist mb-3;
+  @apply text-[14.5px] text-mist mb-3;
 }
 .preview-card-pills {
   @apply flex gap-1.5 mb-3;
 }
 .preview-card-cta {
-  @apply mt-3.5 font-mono text-[11.5px] font-semibold text-crimson-text text-center;
+  @apply mt-3.5 font-mono text-[11.5px] font-semibold text-gold-text text-center uppercase tracking-[0.14em];
 }
 .preview-hint {
-  @apply relative text-center text-[12.5px];
+  @apply relative text-center text-[15px];
 }
 @media (max-width: 760px) {
   .preview-carousel-track {

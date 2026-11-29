@@ -2,40 +2,55 @@
 .rules-page {
   @apply pb-4;
 }
+/* Always a dark iron panel (header tokens), in every palette, so its text
+   and metal are fixed light values like the top bar's. */
 .rules-hero {
   @apply relative flex items-center justify-between gap-8 overflow-hidden rounded-md;
-  padding: 42px 48px;
-  margin: -8px 0 38px;
-  color: var(--on-accent);
+  padding: 44px 48px;
+  margin: -8px 0 44px;
+  color: #ecebe7;
   background:
-    radial-gradient(circle at 82% 30%, rgba(var(--gold-rgb), 0.38), transparent 26%),
+    radial-gradient(circle at 84% 40%, rgba(220, 224, 230, 0.14), transparent 32%),
     linear-gradient(120deg, var(--header-from), var(--header-to));
-  box-shadow: 0 18px 32px -24px rgba(20, 10, 0, 0.6);
+  border: 1px solid rgba(220, 224, 230, 0.35);
+  box-shadow: inset 0 0 0 4px var(--header-from), inset 0 0 0 5px rgba(220, 224, 230, 0.12), 0 18px 40px -26px #000;
 }
 .rules-hero h1 {
-  @apply mt-2 text-[34px] text-on-accent;
-  max-width: 620px;
+  @apply mt-3 font-normal;
+  font-size: clamp(26px, 3.4vw, 36px);
+  letter-spacing: 0.1em;
+  color: #f1f0ec;
+  max-width: 640px;
 }
 .rules-hero p {
-  @apply mt-3 max-w-[650px] text-[15px];
-  color: rgba(255, 255, 255, 0.78);
+  @apply mt-4 max-w-[650px] text-[18px];
+  color: rgba(225, 226, 228, 0.78);
 }
 .rules-hero .eyebrow {
-  color: var(--gold-bright);
+  color: #d2d5da;
 }
 .rules-hero-die {
-  @apply flex shrink-0 flex-col items-center justify-center rounded-md border-2 border-gold-bright font-display;
-  width: 108px;
-  height: 108px;
-  transform: rotate(8deg);
-  color: var(--gold-bright);
-  background: rgba(0, 0, 0, 0.18);
+  @apply flex shrink-0 flex-col items-center justify-center font-display;
+  width: 104px;
+  height: 104px;
+  border-radius: 9999px;
+  color: #e6e8eb;
+  border: 1px solid rgba(230, 232, 235, 0.7);
+  box-shadow: inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(230, 232, 235, 0.25);
 }
 .rules-hero-die span {
-  @apply font-mono text-[18px] leading-none;
+  @apply font-mono text-[14px] leading-none;
 }
 .rules-hero-die strong {
-  @apply text-[38px] leading-none;
+  @apply text-[34px] font-normal leading-none;
+}
+@media (max-width: 700px) {
+  .rules-hero {
+    padding: 32px 22px;
+  }
+  .rules-hero-die {
+    display: none;
+  }
 }
 .rules-layout {
   @apply grid items-start gap-10;
@@ -46,20 +61,20 @@
 }
 .rules-toc-title,
 .rules-section-kicker {
-  @apply font-mono text-[10.5px] font-semibold tracking-[0.13em] uppercase text-crimson-text;
+  @apply font-mono text-[10.5px] font-semibold tracking-[0.2em] uppercase text-gold-text;
 }
 .rules-toc nav {
   @apply mt-3 flex flex-col gap-1 border-l border-line;
 }
 .rules-toc a {
-  @apply flex items-center gap-2.5 border-l-2 border-transparent py-1.5 pl-3 text-[12px] text-mist transition-colors;
+  @apply flex items-center gap-2.5 border-l-2 border-transparent py-1.5 pl-3 text-[14.5px] text-mist transition-colors;
   margin-left: -1px;
 }
 .rules-toc a span {
-  @apply font-mono text-[10px] text-gold-text;
+  @apply font-mono text-[10.5px] text-gold-text;
 }
 .rules-toc a:hover {
-  @apply border-crimson text-ivory;
+  @apply border-gold text-ivory;
 }
 .rules-content {
   @apply min-w-0;
@@ -74,7 +89,7 @@
 }
 .rules-intro p,
 .rules-next p {
-  @apply mt-2 max-w-[720px] text-[14px];
+  @apply mt-2 max-w-[720px] text-[17px];
 }
 .rules-pill-row {
   @apply mt-5 flex flex-wrap gap-2;
@@ -92,7 +107,7 @@
   @apply mt-1 text-[25px];
 }
 .rules-lead {
-  @apply mt-3 max-w-[760px] text-[14px];
+  @apply mt-3 max-w-[760px] text-[17px];
 }
 .rules-card-grid {
   @apply mt-5 grid gap-3;
@@ -103,17 +118,17 @@
   padding: 18px;
 }
 .rules-card-icon {
-  @apply flex items-center justify-center rounded-sm bg-ink-3 font-mono text-[11px] font-bold text-crimson-text;
+  @apply flex items-center justify-center rounded-sm bg-ink-3 font-mono text-[11px] font-bold text-gold-text;
   width: 34px;
   height: 34px;
 }
 .rules-card h3,
 .rules-steps h3 {
-  @apply text-[15px];
+  @apply text-[17.5px];
 }
 .rules-card p,
 .rules-steps p {
-  @apply text-[12.5px];
+  @apply text-[15px];
 }
 .rules-steps {
   @apply mt-5 grid gap-2;
@@ -123,7 +138,7 @@
   @apply flex items-start gap-3 rounded-sm border border-line-soft bg-ink-2 p-3;
 }
 .rules-steps li > span {
-  @apply flex shrink-0 items-center justify-center rounded-full bg-sage text-[11px] font-bold text-on-accent;
+  @apply flex shrink-0 items-center justify-center rounded-full bg-sage text-[13px] font-bold text-on-accent;
   width: 25px;
   height: 25px;
 }
@@ -139,10 +154,10 @@
   @apply flex shrink-0 flex-col items-center gap-3;
 }
 .rules-source {
-  @apply text-center font-mono text-[10.5px] text-crimson-text underline decoration-line;
+  @apply text-center font-mono text-[10.5px] text-gold-text underline decoration-line;
 }
 .rules-source:hover {
-  @apply text-crimson;
+  @apply text-ivory;
 }
 @media (max-width: 800px) {
   .rules-layout {

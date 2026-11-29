@@ -4,14 +4,14 @@
   @apply rounded-[10px];
   padding: 6px;
   background:
-    radial-gradient(120% 90% at 8% -10%, rgba(var(--crimson-rgb), 0.16), transparent 55%),
-    radial-gradient(110% 90% at 105% 110%, rgba(var(--gold-rgb), 0.16), transparent 55%),
+    radial-gradient(120% 90% at 50% -10%, rgba(var(--gold-rgb), 0.08), transparent 60%),
     linear-gradient(155deg, var(--ink-3), var(--ink-2));
 }
 .sheet-doc-frame {
-  @apply relative rounded-lg;
-  border: 2px solid var(--mist);
-  padding: 20px;
+  @apply relative rounded-md;
+  border: 1px solid rgba(var(--gold-rgb), 0.55);
+  box-shadow: inset 0 0 0 4px var(--ink-2), inset 0 0 0 5px rgba(var(--gold-rgb), 0.18);
+  padding: 22px;
 }
 .sheet-id-row {
   @apply flex items-center gap-[26px] flex-wrap justify-center mb-3.5;
@@ -21,7 +21,8 @@
   width: 60px;
   height: 60px;
   background: radial-gradient(circle at 35% 28%, var(--gold-bright), var(--gold) 62%, var(--gold-dim) 100%);
-  border: 3px solid var(--mist);
+  border: 2px solid var(--ink-2);
+  box-shadow: 0 0 0 1px var(--gold), 0 6px 16px -6px rgba(0, 0, 0, 0.8);
 }
 .sheet-id-text {
   @apply flex flex-col gap-2.5 items-start;
@@ -49,11 +50,11 @@
   width: 56px;
   height: 56px;
   background: radial-gradient(circle at 50% 32%, var(--ink-2), var(--ink-3));
-  border: 3px solid var(--gold);
-  box-shadow: 0 0 0 2px var(--mist), inset 0 2px 5px rgba(0, 0, 0, 0.12);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px var(--ink-2), 0 0 0 4px rgba(var(--gold-rgb), 0.35), inset 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 .ability-ring .abbr {
-  @apply font-mono text-[9.5px] tracking-[0.08em] font-bold text-crimson-text;
+  @apply font-mono text-[10.5px] tracking-[0.12em] font-semibold text-gold-text;
 }
 .ability-ring .score {
   @apply font-display text-base font-bold text-ivory;

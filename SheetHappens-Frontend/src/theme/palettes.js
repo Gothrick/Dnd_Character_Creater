@@ -1,22 +1,22 @@
-// The four interface palettes from the mock-up (design/maquette/html/sheet-happens.html,
-// THEMES + applyTheme()) and their exact colour values, kept in one place so
-// ThemeContext and SettingsPage read the same data instead of duplicating it.
+// The four interface palettes and their exact colour values, kept in one
+// place so ThemeContext and SettingsPage read the same data instead of
+// duplicating it.
 //
-// "parchment-day" is the palette src/styles/tokens.css already ships as the
-// static :root default, so its tokens below are copied 1:1 from that file —
-// switching to it is a no-op. The other three reuse the mock-up's hex values
-// as-is. The mock-up aliases "sage" (the app's third, success/positive hue)
-// to the same value as "gold" for every non-default palette, since neither
-// Classic (red & gold) nor Arcane (purple & green) themes have a genuine
-// third colour beyond the primary/secondary pair — only the shipped default
-// has its own hand-picked sage green.
+// The two "Nordic" palettes carry the app's main look: near-black stone
+// with silver and pewter metalwork ("ink-crimson", the default, mirrored
+// as the static :root fallback in src/styles/tokens.css) and its light
+// twin, aged vellum with iron ink ("parchment-day"). In both, the "gold"
+// token family is the metal accent (silver on dark, iron on light) and
+// "crimson" is a sparing blood-red for primary emphasis and danger. The
+// two Arcane palettes keep their purple & green values; the mock-up
+// aliases their "sage" to "gold" since they have no third hue.
 
 /**
  * Key of the theme used when the user hasn't picked one.
  *
  * @type {string}
  */
-export const DEFAULT_THEME = 'parchment-day';
+export const DEFAULT_THEME = 'ink-crimson';
 
 /**
  * Interface colour themes: key, display name, subtitle, preview swatches and the CSS custom properties they set.
@@ -27,69 +27,69 @@ export const THEMES = [
   {
     key: 'parchment-day',
     name: 'Parchment Day',
-    sub: 'Classic — light, red & gold',
-    swatches: ['#8A2430', '#A8801C'],
+    sub: 'Nordic — light, vellum & iron',
+    swatches: ['#A8342A', '#4A4D52'],
     tokens: {
-      '--ink': '#f4ecd8',
-      '--ink-2': '#fffcf3',
-      '--ink-3': '#f1e4c4',
-      '--line': '#d8c79c',
-      '--line-soft': '#e4d7b8',
-      '--ivory': '#2b1d12',
-      '--paper': '#4a3b29',
-      '--mist': '#8a7a5e',
-      '--on-accent': '#fbf1e0',
+      '--ink': '#e6dfcc',
+      '--ink-2': '#f1ecdf',
+      '--ink-3': '#d9cfb6',
+      '--line': '#827863',
+      '--line-soft': '#cbc0a5',
+      '--ivory': '#1c1a16',
+      '--paper': '#37332b',
+      '--mist': '#5c5547',
+      '--on-accent': '#f1ecdf',
       '--crimson': '#a8342a',
-      '--crimson-bright': '#c7453a',
-      '--crimson-dim': '#7c231b',
+      '--crimson-bright': '#96302a',
+      '--crimson-dim': '#561616',
       '--crimson-rgb': '168, 52, 42',
-      '--crimson-text': '#8a2420',
-      '--gold': '#b5892b',
-      '--gold-bright': '#d4a72c',
-      '--gold-dim': '#8a6a16',
-      '--gold-rgb': '181, 137, 43',
-      '--gold-text': '#8a6a16',
-      '--sage': '#4b6b4e',
-      '--sage-bright': '#5c7a5e',
-      '--sage-dim': '#37503a',
-      '--sage-rgb': '75, 107, 78',
-      '--sage-text': '#37503a',
-      '--header-from': '#5c1a16',
-      '--header-to': '#a8342a',
+      '--crimson-text': '#7a2020',
+      '--gold': '#4a4d52',
+      '--gold-bright': '#6b6f76',
+      '--gold-dim': '#2f3236',
+      '--gold-rgb': '74, 77, 82',
+      '--gold-text': '#3b3e43',
+      '--sage': '#3f5a4a',
+      '--sage-bright': '#4f6e5b',
+      '--sage-dim': '#2c4034',
+      '--sage-rgb': '63, 90, 74',
+      '--sage-text': '#2f4a3b',
+      '--header-from': '#0e0f11',
+      '--header-to': '#1b1d20',
     },
   },
   {
     key: 'ink-crimson',
     name: 'Ink & Crimson',
-    sub: 'Classic — dark, red & gold',
-    swatches: ['#9C2B3A', '#C9A227'],
+    sub: 'Nordic — dark, steel & crimson',
+    swatches: ['#C9CDD3', '#9C2B3A'],
     tokens: {
-      '--ink': '#12151d',
-      '--ink-2': '#1b202b',
-      '--ink-3': '#242b38',
-      '--line': '#384154',
-      '--line-soft': '#2e3648',
-      '--ivory': '#f2ede0',
-      '--paper': '#e2d7ba',
-      '--mist': '#8b93a5',
-      '--on-accent': '#12151d',
+      '--ink': '#0c0d0f',
+      '--ink-2': '#141619',
+      '--ink-3': '#1d2024',
+      '--line': '#5b6068',
+      '--line-soft': '#2b2e33',
+      '--ivory': '#ecebe7',
+      '--paper': '#cbc8c1',
+      '--mist': '#a29e96',
+      '--on-accent': '#0c0d0f',
       '--crimson': '#9c2b3a',
-      '--crimson-bright': '#c23a4d',
-      '--crimson-dim': '#7a2029',
+      '--crimson-bright': '#b23a36',
+      '--crimson-dim': '#5e1b1b',
       '--crimson-rgb': '156, 43, 58',
-      '--crimson-text': '#c23a4d',
-      '--gold': '#c9a227',
-      '--gold-bright': '#e4bd3d',
-      '--gold-dim': '#a8801c',
-      '--gold-rgb': '201, 162, 39',
-      '--gold-text': '#e4bd3d',
-      '--sage': '#c9a227',
-      '--sage-bright': '#e4bd3d',
-      '--sage-dim': '#a8801c',
-      '--sage-rgb': '201, 162, 39',
-      '--sage-text': '#e4bd3d',
-      '--header-from': '#2a0c10',
-      '--header-to': '#9c2b3a',
+      '--crimson-text': '#e0726a',
+      '--gold': '#b9bdc4',
+      '--gold-bright': '#e6e8eb',
+      '--gold-dim': '#7c818a',
+      '--gold-rgb': '185, 189, 196',
+      '--gold-text': '#d2d5da',
+      '--sage': '#7f9aa6',
+      '--sage-bright': '#9fb8c2',
+      '--sage-dim': '#4f6670',
+      '--sage-rgb': '127, 154, 166',
+      '--sage-text': '#a9c0ca',
+      '--header-from': '#08090a',
+      '--header-to': '#131518',
     },
   },
   {

@@ -12,8 +12,8 @@
   inset: -20px 10% auto;
   height: 260px;
   background:
-    radial-gradient(closest-side, rgba(var(--crimson-rgb), 0.16), transparent),
-    radial-gradient(closest-side, rgba(var(--gold-rgb), 0.14), transparent);
+    radial-gradient(closest-side, rgba(var(--gold-rgb), 0.08), transparent),
+    radial-gradient(closest-side, rgba(var(--gold-rgb), 0.06), transparent);
   background-position: 15% 0, 85% 30%;
   background-repeat: no-repeat;
   background-size: 55% 100%, 55% 100%;
@@ -54,8 +54,8 @@
   content: '';
   @apply absolute inset-0 rounded-[10px] pointer-events-none;
   background:
-    radial-gradient(38% 30% at 12% 12%, rgba(var(--gold-rgb), 0.12), transparent 70%),
-    radial-gradient(42% 34% at 90% 88%, rgba(var(--crimson-rgb), 0.1), transparent 70%),
+    radial-gradient(38% 30% at 12% 12%, rgba(var(--gold-rgb), 0.07), transparent 70%),
+    radial-gradient(42% 34% at 90% 88%, rgba(var(--gold-rgb), 0.05), transparent 70%),
     repeating-radial-gradient(circle at 30% 60%, rgba(0, 0, 0, 0.03) 0px, transparent 1.5px, transparent 4px),
     radial-gradient(120% 90% at 50% 50%, transparent 60%, rgba(0, 0, 0, 0.14) 100%);
 }
@@ -231,7 +231,7 @@
   font-size: 9px;
 }
 .dnd-tooltip > span {
-  @apply mt-1.5 block text-[12px] leading-[1.45] text-ivory;
+  @apply mt-1.5 block text-[14.5px] leading-[1.45] text-ivory;
 }
 /* InfoTip: an inline "?" next to a heading or label, with its tooltip. */
 .dnd-tooltip-anchor.info-tip {
@@ -278,7 +278,7 @@
   border-top: 1px dashed rgba(var(--gold-rgb), 0.35);
 }
 .dnd-tooltip > .dnd-tooltip-sections-title {
-  @apply mt-2 pt-2 font-mono text-[9.5px] font-bold uppercase tracking-[0.1em] text-gold-text;
+  @apply mt-2 pt-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold-text;
   border-top: 1px dashed rgba(var(--gold-rgb), 0.35);
 }
 /* Under a heading, the first entry needs no separator of its own. */
@@ -290,7 +290,7 @@
   @apply block font-display text-[12px] font-bold tracking-[0.03em] text-crimson-text;
 }
 .dnd-tooltip-section-text {
-  @apply mt-0.5 block text-[12px] leading-[1.45] text-ivory;
+  @apply mt-0.5 block text-[14.5px] leading-[1.45] text-ivory;
 }
 /* "Affects" chips: the stats a hovered feature changes. */
 .dnd-tooltip > .dnd-tooltip-chips {
@@ -300,10 +300,10 @@
   border-top: 1px dashed rgba(var(--gold-rgb), 0.35);
 }
 .dnd-tooltip-chips-title {
-  @apply w-full font-mono text-[9.5px] font-bold uppercase tracking-[0.1em] text-gold-text;
+  @apply w-full font-mono text-[10.5px] font-bold uppercase tracking-[0.1em] text-gold-text;
 }
 .dnd-tooltip-chip {
-  @apply rounded-full text-[10.5px] font-bold;
+  @apply rounded-full text-[12.5px] font-bold;
   padding: 2px 9px;
   color: #fff;
   background: linear-gradient(180deg, var(--gold-bright), var(--gold-dim));
@@ -363,7 +363,7 @@
   @apply flex items-center justify-between gap-3;
 }
 .death-save-caption {
-  @apply font-mono text-[9px] uppercase tracking-[0.08em] text-mist;
+  @apply font-mono text-[10.5px] uppercase tracking-[0.08em] text-mist;
 }
 .death-pip-row {
   @apply flex gap-1;
@@ -408,9 +408,10 @@
   margin: 26px 0;
 }
 .seal-ac {
-  @apply flex flex-col items-center justify-center shrink-0 rounded-full text-on-accent;
-  width: 74px;
-  height: 74px;
+  @apply flex flex-col items-center justify-center shrink-0 rounded-full;
+  color: #f4f1ec;
+  width: 84px;
+  height: 84px;
   background: radial-gradient(circle at 35% 28%, var(--crimson-bright), var(--crimson) 60%, var(--crimson-dim) 100%);
   border: 3px solid var(--gold);
   box-shadow: 0 0 0 2px var(--mist), 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -419,11 +420,11 @@
   @apply font-display text-[23px] font-extrabold leading-none;
 }
 .seal-ac .lbl {
-  @apply font-mono text-[8.5px] tracking-[0.1em] uppercase opacity-90 mt-0.5;
+  @apply font-mono text-[8.5px] tracking-[0.02em] uppercase opacity-90 mt-1;
 }
 .scroll-tag {
   @apply text-center rounded-md bg-ink-3;
-  border: 1.5px solid var(--line);
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
   padding: 9px 16px;
   min-width: 74px;
 }
@@ -431,7 +432,7 @@
   @apply font-mono font-bold text-[16px] text-ivory;
 }
 .scroll-tag .lbl {
-  @apply font-mono text-[9.5px] uppercase tracking-[0.07em] text-mist;
+  @apply font-mono text-[10.5px] uppercase tracking-[0.07em] text-mist;
 }
 /* Hit points: a standalone bar (no card) between the ability rings and the
    vitals row, above the race art. The value sits inside the bar; the fill
@@ -446,25 +447,35 @@
 .hp-label {
   @apply font-mono text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold-text;
 }
+/* A long gauge with pointed ends, framed in metal. */
 .hp-bar {
-  @apply relative w-full overflow-hidden rounded-full;
-  height: 26px;
-  border: 2px solid var(--gold);
-  background: rgba(0, 0, 0, 0.35);
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(var(--gold-rgb), 0.18);
+  @apply relative w-full overflow-hidden;
+  height: 24px;
+  clip-path: polygon(0 50%, 14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%);
+  background: var(--metal);
+  padding: 2px;
+}
+.hp-bar::before {
+  content: '';
+  @apply absolute;
+  inset: 2px;
+  clip-path: polygon(0 50%, 13px 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 13px 100%);
+  background: #08090a;
 }
 .hp-fill {
-  @apply absolute inset-y-0 left-0 block;
+  @apply absolute inset-y-[3px] left-[3px] block;
+  max-width: calc(100% - 6px);
+  clip-path: polygon(0 50%, 12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%);
   /* Diagonal sheen over the fill so it reads as a gauge, not a flat block. */
   background:
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 12px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 45%),
     linear-gradient(180deg, var(--sage-bright), var(--sage-dim));
   transition: width 0.4s ease;
 }
 .hp-bar.low .hp-fill {
   background:
-    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.12) 0 6px, transparent 6px 12px),
-    linear-gradient(180deg, #c7453a, #a8342a);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent 45%),
+    linear-gradient(180deg, #c7453a, #8e2a2a);
 }
 .hp-value {
   @apply relative flex h-full items-center justify-center font-mono text-[13px] font-bold;
@@ -480,40 +491,59 @@
     grid-template-columns: 1fr;
   }
 }
+/* Ledger panels: a dark slab with an engraved double frame and a fading
+   metal hairline along the top edge, instead of a coloured side bar. */
 .ledger {
   @apply relative bg-ink-2 rounded-md mb-[18px];
-  border: 1.5px solid var(--line);
-  padding: 16px 18px 16px 24px;
+  border: 1px solid rgba(var(--gold-rgb), 0.3);
+  box-shadow: inset 0 0 0 3px var(--ink-2), inset 0 0 0 4px rgba(var(--gold-rgb), 0.08);
+  padding: 20px 22px;
 }
 .ledger::before {
   content: '';
-  @apply absolute left-0 rounded-l-md;
-  top: 2px;
-  bottom: 2px;
-  width: 9px;
-  background: linear-gradient(180deg, var(--crimson-bright), var(--crimson));
+  @apply absolute pointer-events-none;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
 }
 .ledger.gold::before,
 .ledger.sage::before {
-  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 .ledger-title {
-  @apply font-display font-bold text-sm text-ivory;
-  margin: 0 0 12px;
+  @apply font-display font-semibold text-[13.5px] text-ivory uppercase;
+  letter-spacing: 0.14em;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid;
+  border-image: linear-gradient(90deg, rgba(var(--gold-rgb), 0.45), transparent 80%) 1;
 }
 .skill-line {
-  @apply flex items-center gap-2.5 text-[13px] border-b border-dashed border-line-soft;
+  @apply flex items-center gap-2.5 text-[15.5px] border-b border-dashed border-line-soft;
   padding: 6px 2px;
 }
 .skill-line:last-child {
   @apply border-b-0;
 }
+/* Proficiency marks are small diamonds: hollow when untrained, a filled
+   crimson stone when proficient. */
 .skill-dot {
-  @apply w-2 h-2 rounded-full bg-line shrink-0;
+  @apply shrink-0;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--line);
 }
 .skill-line.prof .skill-dot {
-  background: var(--crimson);
-  box-shadow: 0 0 0 3px rgba(var(--crimson-rgb), 0.16);
+  background: var(--crimson-bright);
+  border-color: var(--crimson-text);
+  box-shadow: 0 0 6px rgba(var(--crimson-rgb), 0.6);
+}
+.skill-line .pill,
+.skill-line .sd-pill {
+  margin-left: 4px;
 }
 .skill-line .sname {
   @apply flex-1 text-mist;
@@ -522,7 +552,7 @@
   @apply text-ivory font-semibold;
 }
 .skill-line .sval {
-  @apply font-mono text-xs text-mist;
+  @apply font-mono text-[12px] text-mist;
 }
 .feature-item {
   @apply border-b border-dashed border-line-soft;
@@ -535,10 +565,10 @@
   @apply font-display font-bold text-[13px] text-ivory mb-0.5;
 }
 .feature-item .fdesc {
-  @apply text-xs text-mist;
+  @apply text-[14.5px] text-mist;
 }
 .inv-item {
-  @apply flex justify-between text-[13px] border-b border-dashed border-line-soft;
+  @apply flex justify-between text-[15.5px] border-b border-dashed border-line-soft;
   padding: 7px 2px;
 }
 .inv-item:last-child {
@@ -548,7 +578,7 @@
   @apply text-ivory;
 }
 .inv-item .iqty {
-  @apply font-mono text-mist text-xs;
+  @apply font-mono text-mist text-[12px];
 }
 .weapon-equipped-pill {
   margin-left: 8px;
@@ -561,7 +591,7 @@
   @apply mb-0;
 }
 .skill-group-label {
-  @apply font-mono text-[10px] uppercase tracking-[0.08em] text-crimson-text;
+  @apply font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold-text;
   margin: 10px 0 2px;
 }
 .skill-group:first-child .skill-group-label {
@@ -569,13 +599,13 @@
 }
 
 .ledger-empty-note {
-  @apply text-xs text-mist;
+  @apply text-[14.5px] text-mist;
 }
 /* Weapon the character isn't proficient with (sheet and wizard). A fixed
    red, not var(--crimson): two palettes redefine crimson as purple, and a
    rule violation must read as red in every theme. */
 .not-proficient-pill {
-  @apply ml-2 inline-block rounded-full font-mono text-[10px] font-bold uppercase tracking-[0.06em];
+  @apply ml-2 inline-block rounded-full font-mono text-[10.5px] font-bold uppercase tracking-[0.06em];
   padding: 1px 8px;
   color: #fff;
   background: #b93a30;
@@ -586,10 +616,10 @@
 }
 
 .combat-table {
-  @apply w-full text-[12.5px] border-collapse;
+  @apply w-full text-[15px] border-collapse;
 }
 .combat-table th {
-  @apply text-left font-mono text-[10px] uppercase tracking-[0.06em] text-mist font-normal;
+  @apply text-left font-mono text-[10.5px] uppercase tracking-[0.06em] text-mist font-normal;
   padding: 0 6px 6px 2px;
 }
 .combat-table td {
@@ -613,7 +643,7 @@
   background: rgba(var(--sage-rgb), 0.12);
 }
 .equip-prof-line {
-  @apply text-[12.5px] text-paper mb-1.5;
+  @apply text-[15px] text-paper mb-1.5;
 }
 .equip-prof-line b {
   @apply text-ivory;

@@ -4,6 +4,7 @@
 // <ProtectedRoute>.
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import Emblem from '../components/layout/Emblem';
 
 /**
  * Public home page (/) presenting the app, with links to the dashboard and the sample characters.
@@ -17,12 +18,15 @@ export default function LandingPage() {
     <div className="landing-page">
       <section className="hero-banner">
         <div className="hero-inner">
-          <span className="eyebrow">{t('landing.hero.eyebrow')}</span>
+          <Emblem size={120} className="hero-emblem" />
+          <span className="eyebrow hero-eyebrow">{t('landing.hero.eyebrow')}</span>
           <h1>
-            {t('landing.hero.titleLine1')}
-            <br />
-            {t('landing.hero.titleLine2')} <em>Sheet Happens.</em>
+            <span className="hero-wordmark">Sheet Happens.</span>
+            <span className="hero-kicker">
+              {t('landing.hero.titleLine1')} {t('landing.hero.titleLine2')}
+            </span>
           </h1>
+          <span className="rule-engraved hero-rule" aria-hidden="true" />
           <p className="hero-sub">{t('landing.hero.subtitle')}</p>
           <div className="hero-cta">
             <Link to="/dashboard" className="btn btn-primary">
@@ -32,14 +36,6 @@ export default function LandingPage() {
               {t('landing.hero.ctaSecondary')}
             </Link>
           </div>
-        </div>
-
-        <div className="class-strip">
-          <span className="class-chip">Barbarian</span>
-          <span className="class-chip">Cleric</span>
-          <span className="class-chip">Fighter</span>
-          <span className="class-chip">Wizard</span>
-          <span className="class-chip">Rogue</span>
         </div>
       </section>
 
@@ -51,30 +47,22 @@ export default function LandingPage() {
         </div>
         <div className="feature-grid">
           <div className="card feature-card">
-            <div className="ico ico-crimson" aria-hidden="true">
-              ✦
-            </div>
+            <span className="feature-mark" aria-hidden="true" />
             <h3>{t('landing.features.guided.title')}</h3>
             <p>{t('landing.features.guided.description')}</p>
           </div>
           <div className="card feature-card">
-            <div className="ico ico-gold" aria-hidden="true">
-              ▤
-            </div>
+            <span className="feature-mark" aria-hidden="true" />
             <h3>{t('landing.features.automatic.title')}</h3>
             <p>{t('landing.features.automatic.description')}</p>
           </div>
           <div className="card feature-card">
-            <div className="ico ico-sage" aria-hidden="true">
-              ▲
-            </div>
+            <span className="feature-mark" aria-hidden="true" />
             <h3>{t('landing.features.levelUp.title')}</h3>
             <p>{t('landing.features.levelUp.description')}</p>
           </div>
           <div className="card feature-card">
-            <div className="ico ico-crimson" aria-hidden="true">
-              ▥
-            </div>
+            <span className="feature-mark" aria-hidden="true" />
             <h3>{t('landing.features.anywhere.title')}</h3>
             <p>{t('landing.features.anywhere.description')}</p>
           </div>
@@ -141,6 +129,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="land-footer">
+        <Emblem size={28} className="land-footer-mark" />
         <span>{t('landing.footer.tagline')}</span>
         <span>{t('landing.footer.courseCredit')}</span>
       </footer>

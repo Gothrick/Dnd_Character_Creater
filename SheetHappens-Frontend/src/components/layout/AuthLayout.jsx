@@ -2,6 +2,7 @@
 // centered card, no top nav (there's nothing to navigate to yet).
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import Emblem from './Emblem';
 import PageTransition from './PageTransition';
 
 /**
@@ -18,7 +19,7 @@ export default function AuthLayout() {
         &larr; {t('nav.backToHome')}
       </Link>
       <Link to="/" className="auth-brand">
-        <div className="brand-mark">SH</div>
+        <Emblem size={64} className="brand-mark" />
         <span>Sheet Happens</span>
       </Link>
       <PageTransition />

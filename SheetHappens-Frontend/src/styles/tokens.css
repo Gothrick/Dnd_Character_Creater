@@ -1,19 +1,23 @@
 /* Design tokens + base element resets.
-   Fonts/radii are static Tailwind theme values. Colors are different: they
-   are meant to support a runtime light/dark palette later, so each
-   Tailwind color token below just aliases a plain custom property rather
-   than a literal value — the documented Tailwind v4 pattern for runtime/
-   JS-driven theming, where the utility classes (bg-ink, text-crimson-text,
-   …) stay static at build time while the actual color values can change
-   live in the browser later. */
-@theme {
-  --font-display: 'Cinzel', serif;
-  --font-wordmark: 'Cinzel Decorative', serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+   Fonts/radii are static Tailwind theme values. Colors alias plain custom
+   properties so the runtime palette switch (src/theme/palettes.js →
+   applyTheme) can change them live while the utility classes (bg-ink,
+   text-crimson-text, …) stay static at build time.
 
-  --radius-sm: 4px;
-  --radius-md: 8px;
+   The look is "Nordic": near-black smoky stone, silver/pewter metalwork,
+   thin engraved rules and a Trajan-like capital serif (Cinzel) for titles
+   over a book serif (EB Garamond) for reading text. Both fonts are
+   self-hosted from @fontsource (SIL Open Font License), see main.jsx. */
+@theme {
+  --font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-wordmark: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'EB Garamond', Garamond, Georgia, serif;
+  /* Small labels and numbers: carved capitals rather than a typewriter
+     face — reads as inscription, and Cinzel's lining figures align. */
+  --font-mono: 'Cinzel', Georgia, serif;
+
+  --radius-sm: 2px;
+  --radius-md: 3px;
 
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -44,65 +48,93 @@
   --color-header-to: var(--header-to);
 }
 
+/* Static fallback = the default "ink-crimson" palette, so the first paint
+   (before ThemeProvider runs) is already the dark stone look. */
 :root {
-  --ink: #f4ecd8;
-  --ink-2: #fffcf3;
-  --ink-3: #f1e4c4;
-  --line: #d8c79c;
-  --line-soft: #e4d7b8;
+  --ink: #0c0d0f;
+  --ink-2: #141619;
+  --ink-3: #1d2024;
+  --line: #5b6068;
+  --line-soft: #2b2e33;
 
-  --ivory: #2b1d12;
-  --paper: #4a3b29;
-  --mist: #8a7a5e;
-  --on-accent: #fbf1e0;
+  --ivory: #ecebe7;
+  --paper: #cbc8c1;
+  --mist: #a29e96;
+  --on-accent: #0c0d0f;
 
-  --crimson: #a8342a;
-  --crimson-bright: #c7453a;
-  --crimson-dim: #7c231b;
-  --crimson-rgb: 168, 52, 42;
-  --crimson-text: #8a2420;
+  --crimson: #9c2b3a;
+  --crimson-bright: #b23a36;
+  --crimson-dim: #5e1b1b;
+  --crimson-rgb: 156, 43, 58;
+  --crimson-text: #e0726a;
 
-  --gold: #b5892b;
-  --gold-bright: #d4a72c;
-  --gold-dim: #8a6a16;
-  --gold-rgb: 181, 137, 43;
-  --gold-text: #8a6a16;
+  --gold: #b9bdc4;
+  --gold-bright: #e6e8eb;
+  --gold-dim: #7c818a;
+  --gold-rgb: 185, 189, 196;
+  --gold-text: #d2d5da;
 
-  --sage: #4b6b4e;
-  --sage-bright: #5c7a5e;
-  --sage-dim: #37503a;
-  --sage-rgb: 75, 107, 78;
-  --sage-text: #37503a;
+  --sage: #7f9aa6;
+  --sage-bright: #9fb8c2;
+  --sage-dim: #4f6670;
+  --sage-rgb: 127, 154, 166;
+  --sage-text: #a9c0ca;
 
-  --header-from: #5c1a16;
-  --header-to: #a8342a;
+  --header-from: #08090a;
+  --header-to: #131518;
+
+  /* Brushed-metal gradient used for engraved rules, rings and the emblem.
+     Built from the theme's own metal tokens so it follows the palette. */
+  --metal: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-dim) 100%);
+  /* Fine stone grain: an inline SVG noise tile (no image file, no package). */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+html {
+  background: var(--ink);
+}
+/* Full-bleed bands use the margin-inline: calc(50% - 50vw) trick, which
+   overshoots by the scrollbar width; clip (not hidden) so sticky still works. */
+html,
+body {
+  overflow-x: clip;
+}
 body {
   @apply relative m-0 bg-ink text-ivory antialiased font-body;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
 }
-/* A woven-fiber crosshatch + two soft corner glows instead of a flat page
-   color, applied app-wide. Built entirely from the active theme's own rgb
-   tokens (no image, no package) so it stays correct if the app ever gets
-   a runtime theme switch later. */
+/* Smoke and stone: two slow drifts of lighter haze over the page colour,
+   a dark vignette at the edges, and a fine grain on top. Everything is
+   theme tokens or neutral black, so the light palette gets the same
+   structure as worn vellum instead of stone. */
 body::before {
   content: '';
   @apply fixed inset-0 pointer-events-none;
   z-index: -2;
   background:
-    repeating-linear-gradient(115deg, rgba(var(--crimson-rgb), 0.035) 0px, transparent 1.5px, transparent 5px),
-    repeating-linear-gradient(25deg, rgba(var(--gold-rgb), 0.035) 0px, transparent 1.5px, transparent 5px),
-    radial-gradient(60% 45% at 12% 8%, rgba(var(--crimson-rgb), 0.08), transparent 70%),
-    radial-gradient(55% 40% at 88% 95%, rgba(var(--gold-rgb), 0.08), transparent 70%);
+    radial-gradient(70% 55% at 50% -5%, rgba(var(--gold-rgb), 0.07), transparent 70%),
+    radial-gradient(45% 40% at 8% 70%, rgba(var(--gold-rgb), 0.04), transparent 70%),
+    radial-gradient(50% 45% at 95% 40%, rgba(var(--gold-rgb), 0.035), transparent 70%),
+    radial-gradient(130% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.35) 100%);
+}
+body::after {
+  content: '';
+  @apply fixed inset-0 pointer-events-none;
+  z-index: -1;
+  background-image: var(--grain);
+  opacity: 0.09;
+  mix-blend-mode: overlay;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  @apply font-display font-semibold tracking-[0.01em] m-0 text-ivory;
+  @apply font-display font-semibold m-0 text-ivory uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
 }
 p {
   @apply m-0 text-mist;
@@ -114,9 +146,37 @@ button {
   @apply cursor-pointer;
 }
 :focus-visible {
-  @apply outline outline-2 outline-crimson outline-offset-2;
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
 }
 
 .eyebrow {
-  @apply font-mono text-[11px] tracking-[0.14em] uppercase text-crimson-text;
+  @apply font-mono text-[12px] font-semibold uppercase text-gold-text;
+  letter-spacing: 0.22em;
+}
+
+/* Engraved divider: a hairline that fades out at both ends with a small
+   diamond at its centre. Used under centred page titles. */
+.rule-engraved {
+  @apply relative block mx-auto;
+  height: 9px;
+  width: min(320px, 70%);
+  background:
+    linear-gradient(90deg, transparent, var(--gold-dim) 30%, var(--gold) 50%, var(--gold-dim) 70%, transparent) center / 100% 1px no-repeat;
+}
+.rule-engraved::after {
+  content: '';
+  @apply absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--ink);
+  border: 1px solid var(--gold);
+}
+
+.sr-only {
+  @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+  clip: rect(0, 0, 0, 0);
 }
