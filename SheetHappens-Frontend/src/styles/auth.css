@@ -1,40 +1,54 @@
 /* ---------- auth pages (login / signup) ---------- */
+/* A single lit slab in a black hall: the emblem and name centred above the
+   card, a halo of cold light behind them. */
 .auth-page {
-  @apply relative min-h-screen flex flex-col items-center gap-7;
-  padding: 48px 20px;
-  background: radial-gradient(480px 320px at 50% 0%, rgba(var(--crimson-rgb), 0.08), transparent 70%), var(--ink);
+  @apply relative min-h-screen flex flex-col items-center gap-8;
+  padding: 40px 20px 64px;
+  background: radial-gradient(520px 380px at 50% 12%, rgba(var(--gold-rgb), 0.1), transparent 70%);
 }
 .auth-back {
-  @apply self-start text-[13px] font-medium text-mist transition-colors duration-150;
+  @apply self-start font-display text-[11.5px] font-semibold uppercase text-mist transition-colors duration-150;
+  letter-spacing: 0.14em;
 }
 .auth-back:hover {
-  @apply text-crimson-text;
+  @apply text-ivory;
 }
 .auth-brand {
-  @apply flex items-center gap-2.5 font-display font-bold text-[17px] text-ivory;
+  @apply flex flex-col items-center gap-4 font-display font-semibold text-[20px] uppercase text-ivory;
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+}
+.auth-brand .brand-mark {
+  filter: drop-shadow(0 0 14px rgba(var(--gold-rgb), 0.25));
 }
 .auth-card {
-  @apply w-full max-w-[400px];
+  @apply w-full max-w-[420px];
+  padding: 32px 30px;
 }
 .auth-card h1 {
-  @apply text-[22px] mb-2;
+  @apply text-center font-normal text-[22px] mb-3;
+  letter-spacing: 0.14em;
 }
-.auth-card > p {
-  @apply text-[13.5px] mb-6;
+.auth-card > p:not(.auth-switch) {
+  @apply text-center italic text-[17px] mb-7;
 }
 .auth-card form {
   @apply mt-2;
 }
 .auth-switch {
-  @apply mt-5 text-[13px] text-center;
+  @apply mt-6 text-[16px] text-center;
 }
 .auth-switch a {
-  @apply text-crimson-text font-semibold;
+  @apply text-gold-text font-semibold underline underline-offset-4;
+  text-decoration-color: rgba(var(--gold-rgb), 0.4);
+}
+.auth-switch a:hover {
+  text-decoration-color: var(--gold);
 }
 .auth-error {
-  @apply rounded-sm text-crimson-text text-[13px] mb-[18px];
-  background: rgba(var(--crimson-rgb), 0.1);
-  border: 1px solid rgba(var(--crimson-rgb), 0.4);
+  @apply rounded-sm text-crimson-text text-[15.5px] mb-[18px];
+  background: rgba(var(--crimson-rgb), 0.12);
+  border: 1px solid rgba(var(--crimson-rgb), 0.55);
   padding: 10px 12px;
 }
 .auth-loading {

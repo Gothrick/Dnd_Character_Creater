@@ -293,13 +293,13 @@ describe('SettingsPage', () => {
   });
 
   describe('app appearance', () => {
-    it('shows every palette, with the account\'s saved theme (or parchment-day by default) marked active', async () => {
+    it('shows every palette, with the account\'s saved theme (or the ink-crimson default) marked active', async () => {
       await renderSettings();
 
       for (const name of ['Parchment Day', 'Ink & Crimson', 'Moonlit Grove', 'Arcane Night']) {
         expect(screen.getByRole('button', { name: new RegExp(name) })).toBeEnabled();
       }
-      expect(screen.getByRole('button', { name: /Parchment Day/ })).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('button', { name: /Ink & Crimson/ })).toHaveAttribute('aria-pressed', 'true');
       expect(screen.getByRole('button', { name: /Arcane Night/ })).toHaveAttribute('aria-pressed', 'false');
     });
 
@@ -329,12 +329,12 @@ describe('SettingsPage', () => {
       const user = userEvent.setup();
       await renderSettings();
 
-      await user.click(screen.getByRole('button', { name: /Ink & Crimson/ }));
+      await user.click(screen.getByRole('button', { name: /Parchment Day/ }));
 
       const appearanceCard = screen.getByText('App appearance', { selector: '.block-title' }).closest('.card');
       expect(await within(appearanceCard).findByText('Something went wrong.')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: /Parchment Day/ })).toHaveAttribute('aria-pressed', 'true');
-      expect(screen.getByRole('button', { name: /Ink & Crimson/ })).toHaveAttribute('aria-pressed', 'false');
+      expect(screen.getByRole('button', { name: /Ink & Crimson/ })).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByRole('button', { name: /Parchment Day/ })).toHaveAttribute('aria-pressed', 'false');
     });
   });
 

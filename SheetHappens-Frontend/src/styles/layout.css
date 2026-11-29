@@ -1,113 +1,183 @@
 /* ---------- top bar ---------- */
-/* The header is always a dark crimson banner regardless of anything else on
-   the page, so it uses hardcoded near-white text rather than page tokens. */
+/* A band of black iron across the top in every palette (the header tokens
+   stay dark even in the light theme), so its text is fixed near-white. The
+   bottom edge is an engraved silver hairline that fades out at both ends. */
 .topbar {
-  @apply sticky top-0 z-[100] flex items-center gap-7;
-  padding: 0 28px;
-  height: 62px;
-  background: linear-gradient(120deg, var(--header-from), var(--header-to));
-  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
-  box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.4);
+  @apply sticky top-0 z-[100] flex items-center gap-8;
+  padding: 0 32px;
+  height: 66px;
+  background: linear-gradient(180deg, var(--header-from), var(--header-to));
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.9);
+}
+.topbar::after {
+  content: '';
+  @apply absolute left-0 right-0 bottom-0 pointer-events-none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(220, 224, 230, 0.55) 25%, rgba(220, 224, 230, 0.75) 50%, rgba(220, 224, 230, 0.55) 75%, transparent);
 }
 .topbar-brand {
-  @apply flex items-center gap-2.5 cursor-pointer shrink-0;
+  @apply flex items-center gap-3 cursor-pointer shrink-0;
+  --gold-bright: #eef0f2;
+  --gold: #b9bdc4;
+  --gold-dim: #7c818a;
 }
 .brand-mark {
-  @apply flex items-center justify-center shrink-0 rounded-full text-on-accent font-wordmark font-bold text-sm;
-  width: 34px;
-  height: 34px;
-  background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold-dim) 65%, var(--crimson-dim) 100%);
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.15);
+  @apply shrink-0 block;
 }
 .brand-text {
-  @apply flex flex-col leading-[1.1];
+  @apply flex flex-col leading-[1.15];
 }
 .brand-text b {
-  @apply font-display text-[15px] font-bold;
-  color: #fbf1e0;
+  @apply font-display text-[15px] font-semibold uppercase;
+  letter-spacing: 0.16em;
+  color: #f1f0ec;
 }
 .brand-text span {
-  @apply font-mono text-[9.5px] tracking-[0.12em] uppercase;
-  color: rgba(255, 255, 255, 0.65);
+  @apply font-body italic text-[15.5px];
+  color: rgba(225, 226, 228, 0.62);
 }
 
 .topbar-nav {
-  @apply flex items-center gap-1 flex-1;
+  @apply flex items-center justify-center gap-1 flex-1;
 }
 .topbar-nav-link {
-  @apply flex items-center gap-[7px] bg-transparent border-none rounded-md text-[13.5px] font-semibold;
-  padding: 9px 13px;
-  color: rgba(255, 255, 255, 0.75);
+  @apply relative flex items-center bg-transparent border-none font-display text-[12px] font-semibold uppercase;
+  letter-spacing: 0.16em;
+  padding: 10px 14px;
+  color: rgba(225, 226, 228, 0.66);
+  transition: color 0.2s ease;
+}
+.topbar-nav-link::after {
+  content: '';
+  @apply absolute pointer-events-none;
+  left: 14px;
+  right: 14px;
+  bottom: 3px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d9dce0, transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 .topbar-nav-link:hover {
-  @apply text-white;
-  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f2;
 }
 .topbar-nav-link.active {
-  @apply text-white;
-  background: rgba(0, 0, 0, 0.22);
+  color: #ffffff;
+}
+.topbar-nav-link.active::after,
+.topbar-nav-link:hover::after {
+  opacity: 1;
 }
 
 .topbar-right {
-  @apply flex items-center gap-2.5 shrink-0;
+  @apply flex items-center gap-3 shrink-0;
 }
 .topbar .btn-ghost {
-  @apply text-white;
-  border-color: rgba(255, 255, 255, 0.35);
+  color: #eceef0;
+  border-color: rgba(220, 224, 230, 0.35);
 }
 .topbar .btn-ghost:hover {
-  @apply border-white;
-  background: rgba(255, 255, 255, 0.12);
+  border-color: #d9dce0;
+  background: rgba(255, 255, 255, 0.06);
+}
+.topbar .btn-primary {
+  color: #0c0d0f;
+  background: linear-gradient(180deg, #eef0f2 0%, #b9bdc4 45%, #7c818a 100%);
+  border-color: #7c818a;
 }
 .topbar-avatar {
-  @apply flex items-center justify-center shrink-0 rounded-full font-display font-bold text-[13px] text-on-accent;
-  width: 32px;
-  height: 32px;
-  background: linear-gradient(160deg, var(--sage-bright), var(--sage-dim));
-  border: 2px solid rgba(255, 255, 255, 0.3);
+  @apply flex items-center justify-center shrink-0 rounded-full font-display font-semibold text-[13px];
+  width: 34px;
+  height: 34px;
+  color: #eceef0;
+  background: radial-gradient(circle at 50% 35%, #2a2d32, #111214);
+  border: 1px solid rgba(220, 224, 230, 0.5);
+  box-shadow: inset 0 0 0 2px #0c0d0f, inset 0 0 0 3px rgba(220, 224, 230, 0.25);
 }
 /* The avatar links to /settings — highlight it like an active nav link. */
 .topbar-avatar:hover,
 .topbar-avatar.active {
-  @apply border-white;
+  border-color: #eef0f2;
+}
+.topbar :focus-visible {
+  outline-color: #eef0f2;
+}
+@media (max-width: 900px) {
+  .brand-text span {
+    @apply hidden;
+  }
 }
 @media (max-width: 760px) {
   .topbar-nav {
     @apply hidden;
   }
   .topbar {
-    @apply gap-3;
+    @apply gap-3 justify-between;
     padding: 0 16px;
+    height: 60px;
+  }
+  .brand-text b {
+    @apply text-[13px];
+    letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 480px) {
+  .brand-text {
+    @apply hidden;
+  }
+  .topbar-right {
+    @apply gap-2;
   }
 }
 
 .app-main {
-  min-height: calc(100vh - 62px);
+  min-height: calc(100vh - 66px);
 }
 .main-inner {
   @apply max-w-[1080px] mx-auto;
-  padding: 40px 32px 90px;
+  padding: 56px 32px 96px;
 }
+/* Centred, inscribed page titles: the heading sits over a fading engraved
+   rule, the lede in italic book serif beneath, actions centred below. */
 .page-head {
-  @apply flex items-end justify-between gap-5 mb-7 flex-wrap;
+  @apply flex flex-col items-center text-center gap-5 mb-10;
 }
 .page-head h1 {
-  @apply text-[26px] mb-1.5;
+  @apply font-normal mb-3;
+  font-size: clamp(26px, 3.6vw, 36px);
+  letter-spacing: 0.14em;
+}
+.page-head h1::after {
+  content: '';
+  @apply block mx-auto;
+  margin-top: 16px;
+  height: 1px;
+  width: min(260px, 60vw);
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 .page-head p {
-  @apply text-[13.5px];
+  @apply italic text-[17px];
 }
 .page-head-actions {
-  @apply flex items-center gap-3.5;
+  @apply flex items-center justify-center gap-3.5 flex-wrap;
+}
+@media (max-width: 600px) {
+  .main-inner {
+    padding: 36px 16px 72px;
+  }
 }
 
 /* ---------- card ---------- */
 /* Shadow kept deliberately light — cards should read as flat surfaces on
    the page, not as "floating islands" stacked on top of it. */
+/* A dark slab with an engraved double frame: an outer metal hairline and,
+   3px inside it, a fainter second line. */
 .card {
-  @apply relative bg-ink-2 border border-line rounded-md transition-shadow duration-200;
-  padding: 22px;
-  box-shadow: 0 1px 2px rgba(20, 10, 0, 0.04);
+  @apply relative bg-ink-2 rounded-md transition-shadow duration-200;
+  padding: 24px;
+  border: 1px solid rgba(var(--gold-rgb), 0.32);
+  background-image: linear-gradient(180deg, rgba(var(--gold-rgb), 0.035), transparent 40%);
+  box-shadow: inset 0 0 0 3px var(--ink-2), inset 0 0 0 4px rgba(var(--gold-rgb), 0.1), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
 }
 
 /* ---------- page load / route transitions ---------- */
@@ -139,17 +209,21 @@
   @apply mb-4;
 }
 .field label {
-  @apply block text-[11.5px] text-mist mb-1.5 uppercase tracking-[0.06em];
+  @apply block font-display text-[11.5px] font-semibold text-paper mb-2 uppercase;
+  letter-spacing: 0.14em;
 }
 .field-input {
-  @apply w-full bg-ink border border-line rounded-sm text-ivory text-[13.5px] font-body;
+  @apply w-full bg-ink border border-line rounded-sm text-ivory text-[16px] font-body;
   padding: 10px 12px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .field-input:focus {
-  @apply border-crimson outline-none;
+  @apply outline-none border-gold;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(var(--gold-rgb), 0.18);
 }
 .field-error {
-  @apply block mt-1.5 text-xs text-crimson-text;
+  @apply block mt-1.5 text-[14.5px] text-crimson-text;
 }
 
 .password-field-wrap {
@@ -169,7 +243,7 @@
 }
 .password-toggle:hover {
   @apply text-ivory;
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(var(--gold-rgb), 0.08);
 }
 .password-toggle svg {
   width: 18px;

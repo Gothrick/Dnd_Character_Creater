@@ -4,6 +4,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
+import Emblem from './Emblem';
 
 /**
  * Top navigation bar with the brand, the page links and either the log in / sign up buttons or the user's avatar and log out button.
@@ -41,7 +42,7 @@ export default function TopBar() {
   return (
     <header className="topbar">
       <NavLink to="/" className="topbar-brand" end>
-        <div className="brand-mark">SH</div>
+        <Emblem size={36} className="brand-mark" />
         <div className="brand-text">
           <b>Sheet Happens</b>
           <span>{t('nav.brandTagline')}</span>
