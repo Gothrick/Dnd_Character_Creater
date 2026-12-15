@@ -97,7 +97,7 @@ cd Dnd_Character_Creater
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed      # creates database/database.sqlite and loads the D&D data
+php artisan migrate --seed      # answer yes to create database/database.sqlite; loads the D&D data
 php artisan serve               # http://127.0.0.1:8000
 ```
 
