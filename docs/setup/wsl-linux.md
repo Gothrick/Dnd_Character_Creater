@@ -1,6 +1,6 @@
 # Installation sous WSL / Linux (Ubuntu/Debian)
 
-> **Autre système ?** [Windows (natif)](windows.md) · [macOS](macos.md) · [Retour au README](../../README.md#installation-local)
+> **Autre système ?** [Windows (natif)](windows.md) · [macOS](macos.md) · [Retour au README](../../README.md#getting-started)
 
 Ce guide installe PHP, Composer et Node.js dans Ubuntu/Debian (y compris Ubuntu sous WSL2) et lance le backend avec [Laravel Sail](https://laravel.com/docs/sail) (Docker).
 
@@ -91,7 +91,7 @@ cd Dnd_Character_Creater
    cp .env.example .env
    php artisan key:generate
    ```
-4. Ajouter `APP_PORT=8000` dans `SheetHappens-Backend/.env`. Sans cette ligne, Sail expose l'application sur le port 80 (voir `compose.yaml`), alors que le frontend est configuré pour appeler le port 8000. SQLite est utilisé par défaut, aucune autre config DB n'est nécessaire (voir [Configuration](../../README.md#configuration--env)).
+4. Ajouter `APP_PORT=8000` dans `SheetHappens-Backend/.env`. Sans cette ligne, Sail expose l'application sur le port 80 (voir `compose.yaml`), alors que le frontend est configuré pour appeler le port 8000. SQLite est utilisé par défaut, aucune autre config DB n'est nécessaire (voir [Getting started](../../README.md#getting-started) dans le README).
 5. Ajouter un alias `sail` dans votre `~/.bashrc` (ou `~/.zshrc`) pour ne pas avoir à taper `./vendor/bin/sail` à chaque commande :
    ```bash
    echo "alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'" >> ~/.bashrc
@@ -110,7 +110,7 @@ cp .env.example .env
 
 Le fichier `.env` du frontend contient `VITE_API_URL=http://127.0.0.1:8000/api`, ce qui correspond à l'adresse du backend : rien à modifier.
 
-Installation terminée : pour lancer l'application (backend, base de données, frontend en mode développement ou release), suivez la section [Déploiement](../../README.md#déploiement) du README.
+Installation terminée : pour lancer l'application (backend, base de données, frontend en mode développement ou release), suivez la section [Getting started](../../README.md#getting-started) du README (base de données, serveur API, frontend).
 
 ## Problèmes courants
 

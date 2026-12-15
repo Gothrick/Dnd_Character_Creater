@@ -1,7 +1,8 @@
 // Persistent top navigation bar, shown on every page inside <MainLayout>.
 // Its right-hand side swaps between "Log in / Sign up" and an
 // avatar (a link to /settings) + "Log out" depending on auth state.
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 import Emblem from './Emblem';
@@ -15,6 +16,11 @@ export default function TopBar() {
   const { isAuthenticated, user, logout } = useAuth();
   const { t } = useLanguage();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  // On narrow screens the page links collapse behind a menu button. The menu
+  // remembers the route it was opened on, so it closes itself on navigation.
+  const [menuOpenedOn, setMenuOpenedOn] = useState(null);
+  const menuOpen = menuOpenedOn === pathname;
 
   /**
    * Sends the user to the landing page, then ends the session.
@@ -49,7 +55,18 @@ export default function TopBar() {
         </div>
       </NavLink>
 
-      <nav className="topbar-nav">
+      <button
+        type="button"
+        className="topbar-menu-toggle"
+        aria-expanded={menuOpen}
+        aria-controls="topbar-nav"
+        aria-label={t('nav.menu')}
+        onClick={() => setMenuOpenedOn(menuOpen ? null : pathname)}
+      >
+        <span aria-hidden="true" />
+      </button>
+
+      <nav id="topbar-nav" className={`topbar-nav${menuOpen ? ' open' : ''}`}>
         <NavLink to="/" className={navLinkClass} end>
           {t('nav.home')}
         </NavLink>

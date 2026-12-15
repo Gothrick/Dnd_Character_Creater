@@ -12,6 +12,7 @@ export default {
   rules: 'Rules',
   dashboard: 'Dashboard',
   newCharacter: 'New character',
+  menu: 'Menu',
   settings: 'Settings',
   logOut: 'Log out',
   logIn: 'Log in',

@@ -20,7 +20,7 @@ export default {
       "Sheet Happens suit le Guide du joueur étape par étape pour que votre personnage soit toujours conforme — des caractéristiques jusqu'au niveau 5.",
     guided: {
       title: 'Création guidée',
-      description: "Un parcours en cinq étapes vous mène de l'espèce aux compétences, une décision claire à la fois.",
+      description: "Un parcours en huit étapes vous mène de l'espèce à la révision finale, une décision claire à la fois.",
     },
     automatic: {
       title: 'Règles appliquées automatiquement',

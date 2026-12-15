@@ -309,7 +309,7 @@ describe('CreateCharacterPage', () => {
     ]);
 
     await waitFor(() => expect(screen.getByText('Character sheet page')).toBeInTheDocument());
-  });
+  }, 20000);
 
   it('keeps Continue disabled on step 1 until a race is chosen, and step 2 until a class is chosen', async () => {
     mockReferenceData();

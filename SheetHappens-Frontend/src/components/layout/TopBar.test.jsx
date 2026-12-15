@@ -59,4 +59,23 @@ describe('TopBar', () => {
     expect(screen.queryByRole('link', { name: 'Settings' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Log in' })).toHaveAttribute('href', '/login');
   });
+
+  it('opens the page links from the menu button and closes them after navigating', async () => {
+    useAuth.mockReturnValue({ isAuthenticated: false, user: null, logout: vi.fn() });
+    const user = userEvent.setup();
+    renderTopBar();
+
+    const toggle = screen.getByRole('button', { name: 'Menu' });
+    const nav = screen.getByRole('navigation');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(nav).not.toHaveClass('open');
+
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(nav).toHaveClass('open');
+
+    await user.click(screen.getByRole('link', { name: 'Home' }));
+    expect(screen.getByText('Landing page')).toBeInTheDocument();
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
 });

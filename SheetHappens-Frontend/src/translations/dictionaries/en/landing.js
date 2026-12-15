@@ -23,7 +23,7 @@ export default {
       "Sheet Happens follows the Player's Handbook step by step so your character is always legal — from ability scores to level 5.",
     guided: {
       title: 'Guided creation',
-      description: 'A five-step flow walks you from species to skills, one clear decision at a time.',
+      description: 'An eight-step flow walks you from species to final review, one clear decision at a time.',
     },
     automatic: {
       title: 'Rules applied automatically',

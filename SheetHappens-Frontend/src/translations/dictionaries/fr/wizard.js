@@ -6,7 +6,7 @@
 export default {
   createPage: {
     title: 'Créer un personnage',
-    subtitle: 'Six étapes, toutes les règles appliquées pour vous.',
+    subtitle: 'Huit étapes, toutes les règles appliquées pour vous.',
     loading: 'Chargement des données de création de personnage…',
     loadError: "Impossible de charger les données de création de personnage. Veuillez réessayer.",
     nameRequired: 'Donnez un nom à votre héros avant de sauvegarder.',

@@ -10,6 +10,7 @@ export default {
   rules: 'Règles',
   dashboard: 'Tableau de bord',
   newCharacter: 'Nouveau personnage',
+  menu: 'Menu',
   settings: 'Paramètres',
   logOut: 'Déconnexion',
   logIn: 'Connexion',

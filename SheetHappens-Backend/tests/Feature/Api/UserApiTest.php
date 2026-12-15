@@ -9,8 +9,8 @@ use Laravel\Sanctum\Sanctum;
 function profilePayload(array $overrides = []): array
 {
     return array_merge([
-        'name' => 'Renaud Lavoie',
-        'email' => 'renaud@example.com',
+        'name' => 'Tamsin Vale',
+        'email' => 'tamsin@example.com',
         'home_table' => 'The Copper Tankard, Thursdays 7pm',
     ], $overrides);
 }
@@ -28,15 +28,15 @@ test('a user can update their name, email and home table', function () {
 
     $this->patchJson("/api/users/{$user->id}", profilePayload())
         ->assertOk()
-        ->assertJsonPath('user.name', 'Renaud Lavoie')
-        ->assertJsonPath('user.email', 'renaud@example.com')
+        ->assertJsonPath('user.name', 'Tamsin Vale')
+        ->assertJsonPath('user.email', 'tamsin@example.com')
         ->assertJsonPath('user.home_table', 'The Copper Tankard, Thursdays 7pm')
         ->assertJsonMissingPath('user.password');
 
     $this->assertDatabaseHas('users', [
         'id' => $user->id,
-        'name' => 'Renaud Lavoie',
-        'email' => 'renaud@example.com',
+        'name' => 'Tamsin Vale',
+        'email' => 'tamsin@example.com',
         'home_table' => 'The Copper Tankard, Thursdays 7pm',
     ]);
 });

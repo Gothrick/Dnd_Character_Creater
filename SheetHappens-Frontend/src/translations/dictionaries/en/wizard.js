@@ -11,7 +11,7 @@
 export default {
   createPage: {
     title: 'Create a character',
-    subtitle: 'Six steps, every rule applied for you.',
+    subtitle: 'Eight steps, every rule applied for you.',
     loading: 'Loading character-creation data…',
     loadError: "Couldn't load character-creation data. Please try again.",
     nameRequired: 'Give your hero a name before saving.',

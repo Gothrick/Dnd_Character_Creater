@@ -12,8 +12,8 @@ use Laravel\Sanctum\Sanctum;
  */
 test('registering returns a user with no preferences yet', function () {
     $this->postJson('/api/auth/register', [
-        'name' => 'Renaud Lavoie',
-        'email' => 'renaud@example.com',
+        'name' => 'Tamsin Vale',
+        'email' => 'tamsin@example.com',
         'password' => 'password',
         'password_confirmation' => 'password',
     ])

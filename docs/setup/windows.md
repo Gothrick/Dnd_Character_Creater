@@ -1,6 +1,6 @@
 # Installation sous Windows (natif)
 
-> **Autre système ?** [WSL / Linux](wsl-linux.md) · [macOS](macos.md) · [Retour au README](../../README.md#installation-local)
+> **Autre système ?** [WSL / Linux](wsl-linux.md) · [macOS](macos.md) · [Retour au README](../../README.md#getting-started)
 
 Ce guide installe tout directement sous Windows (PowerShell), **sans Docker** : le backend est lancé avec `php artisan serve` et utilise SQLite. Si vous préférez [Laravel Sail](https://laravel.com/docs/sail) (Docker), Sail ne fonctionne sous Windows que via WSL2 : suivez plutôt le guide [WSL / Linux](wsl-linux.md).
 
@@ -53,7 +53,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-SQLite est utilisé par défaut : aucune configuration de base de données n'est nécessaire (voir [Configuration](../../README.md#configuration--env)).
+SQLite est utilisé par défaut : aucune configuration de base de données n'est nécessaire (voir [Getting started](../../README.md#getting-started) dans le README).
 
 ### 3) Frontend (React)
 Depuis la racine du dépôt :
@@ -65,7 +65,7 @@ cp .env.example .env
 
 Le fichier `.env` du frontend contient `VITE_API_URL=http://127.0.0.1:8000/api`, ce qui correspond à l'adresse du backend : rien à modifier.
 
-Installation terminée : pour lancer l'application (backend, base de données, frontend en mode développement ou release), suivez la section [Déploiement](../../README.md#déploiement) du README.
+Installation terminée : pour lancer l'application (backend, base de données, frontend en mode développement ou release), suivez la section [Getting started](../../README.md#getting-started) du README (base de données, serveur API, frontend).
 
 ## Problèmes courants
 
